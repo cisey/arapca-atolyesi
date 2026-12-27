@@ -41,7 +41,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Yakındaki bir kadını ya da dişil adı göster: bu.",
       "sourceAr": "هَذِهِ",
-      "sourceGloss": "bu (kadın)"
+      "sourceGloss": "bu (kadın)",
+      "learningCounterpart": "bu — yakındaki dişil tekil isim için",
+      "learningNote": "هَذِهِ yakın dişil tekil işaret zamiridir; kadınla sınırlı değildir. İnsan dışı çoğullar da dişil tekil uyumuyla aynı biçimi alabilir (ayrı kart)."
     },
     {
       "id": "p6-004",
@@ -112,7 +114,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Bir kadını yaptığı işle tanıt: o ki okuyor.",
       "sourceAr": "الَّتِي",
-      "sourceGloss": "kendisi, o ki (kadın)"
+      "sourceGloss": "kendisi, o ki (kadın)",
+      "learningCounterpart": "ki/o ki — dişil tekil isim için ilgi zamiri",
+      "learningNote": "الَّتِي dişil tekil ilgi zamiridir; kadınla sınırlı değildir. İnsan dışı çoğul isimlerde de dişil tekil uyumu görülebilir (ayrı kart)."
     },
     {
       "id": "p6-009",
@@ -140,7 +144,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Cansız çoğul kitaplardaki yakınlık: bu kitaplar; dişil tekil uyumu.",
       "sourceAr": "هَذِهِ",
-      "sourceGloss": "bunlar (çoğul)"
+      "sourceGloss": "bunlar (çoğul)",
+      "learningCounterpart": "bu/bunlar — yakındaki insan dışı çoğul isim için",
+      "learningNote": "هَذِهِ dişil tekil biçimdir; insan dışı çoğul isimler dilbilgisinde dişil tekil uyum gösterebilir. İnsan çoğulu için genel çoğul işaret zamiri olarak öğretilmez."
     },
     {
       "id": "p6-011",
@@ -154,7 +160,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Uzakta bulunan cansız çoğulu düşün: şu kitaplar.",
       "sourceAr": "تِلْكَ",
-      "sourceGloss": "şunlar (çoğul)"
+      "sourceGloss": "şunlar (çoğul)",
+      "learningCounterpart": "şu/şunlar — uzaktaki insan dışı çoğul isim için",
+      "learningNote": "تِلْكَ uzak dişil tekil biçimdir; insan dışı çoğul isimlerde dişil tekil uyumuyla kullanılır. Genel insan çoğulu karşılığı değildir."
     },
     {
       "id": "p6-012",
@@ -168,7 +176,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Cansız çoğulu niteleyen ilgi zamirini dişil tekil biçimiyle hatırla.",
       "sourceAr": "الَّتِي",
-      "sourceGloss": "o ki (çoğul)"
+      "sourceGloss": "o ki (çoğul)",
+      "learningCounterpart": "ki/o ki — insan dışı çoğul isim için ilgi zamiri",
+      "learningNote": "الَّتِي dişil tekil ilgi zamiri biçimidir; insan dışı çoğul isimlerde dişil tekil uyumuyla kullanılır. Genel insan çoğulu anlamına gelmez."
     },
     {
       "id": "p6-013",
@@ -252,7 +262,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Şu an bir şeyin olmamasını düşün; bağlama göre başka görevleri de vardır.",
       "sourceAr": "مَا",
-      "sourceGloss": "olumsuzluk ön eki (şimdiki zmn)"
+      "sourceGloss": "olumsuzluk ön eki (şimdiki zmn)",
+      "learningCounterpart": "olumsuzluk edatı (bağlama göre)",
+      "learningNote": "مَا yalnız şimdiki zaman ön eki değildir; bağımsız olumsuzluk edatı olarak geçmiş, muzâri veya isim cümlesinde bulunabilir. Soru ve ilgi zamiri olarak kullanımları ayrıca ayrılır."
     },
     {
       "id": "p6-019",
@@ -323,7 +335,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Herkes geldi, Ali hariç: istisna.",
       "sourceAr": "إِلَّا",
-      "sourceGloss": "ancak, aksi halde"
+      "sourceGloss": "ancak, aksi halde",
+      "learningCounterpart": "hariç; ancak (istisna bağlamında)",
+      "learningNote": "إِلَّا istisna edatıdır. Olumsuz bağlamda sınırlayıcı “ancak/sadece” olabilir. Tek başına “aksi halde” anlamı öğretilmez."
     },
     {
       "id": "p6-024",
@@ -987,7 +1001,8 @@ const COURSE_DATA={
       "mnemonic": "Bir koşul olmazsa ne olur diye düşün.",
       "sourceAr": "لَوْ لَا",
       "sourceGloss": "aksi halde",
-      "learningNote": "Standart birleşik yazım لَوْلَا. Kitapta arada boşluk vardır."
+      "learningNote": "لَوْلَا karşı-olgusal koşulda “... olmasaydı”; teşvik veya kınama bağlamında “neden ...mıyor/madı?” anlamı taşır. Salt “aksi halde” değildir. Standart birleşik yazım لَوْلَا; kaynakta arada boşluk vardır.",
+      "learningCounterpart": "… olmasaydı; neden …mıyor/madı? (bağlama göre)"
     },
     {
       "id": "p9-071",
@@ -1199,7 +1214,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Geçmişte bir olay gerçekleştiğinde diye başla.",
       "sourceAr": "إِذْ",
-      "sourceGloss": "ne zaman (geçmiş zaman)"
+      "sourceGloss": "ne zaman (geçmiş zaman)",
+      "learningCounterpart": "…dığı zaman; geçmişteki olayın zamanında",
+      "learningNote": "إِذْ geçmiş olayın zamanını veya bağlamını belirten edattır; burada soru sözcüğü “ne zaman?” olarak öğretilmez."
     },
     {
       "id": "p9-086",
@@ -1213,7 +1230,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Gelecekte kapı açıldığında diye düşün.",
       "sourceAr": "إِذَا",
-      "sourceGloss": "ne zaman (gelecek zaman)"
+      "sourceGloss": "ne zaman (gelecek zaman)",
+      "learningCounterpart": "…dığı zaman; …ınca (geleceğe/koşula yönelik zaman)",
+      "learningNote": "إِذَا zaman/koşul ilişkisi kurabilir, çoğunlukla geleceğe yönelik “...ınca” anlamındadır. Burada soru sözcüğü “ne zaman?” olarak öğretilmez."
     },
     {
       "id": "p9-087",
@@ -1443,7 +1462,8 @@ const COURSE_DATA={
       "mnemonic": "Bir anlatımın devamındaki ‘… olduğunu’ açıklamasını düşün.",
       "sourceAr": "أَنَّمَا",
       "sourceGloss": "şu",
-      "learningNote": "İşaret zamiri değil; ‘şu ki/… olduğunu’ gibi bağlama göre."
+      "learningNote": "أَنَّمَا işaret zamiri “şu” değildir. Yan cümle bağlamında “… olduğunu/ki” anlamı taşıyabilir ve sınırlama kurabilir; bağlama göre değerlendirilir.",
+      "learningCounterpart": "… olduğunu/ki; bağlama göre sınırlama"
     },
     {
       "id": "p10-103",
@@ -1457,7 +1477,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Bunu vurgulayıp başkasını dışlayan bir ifade düşün.",
       "sourceAr": "إِنَّمَا",
-      "sourceGloss": "doğrusu, aslında"
+      "sourceGloss": "doğrusu, aslında",
+      "learningCounterpart": "ancak; sadece (sınırlama/vurgu)",
+      "learningNote": "إِنَّمَا sınırlama bildirebilir: “ancak/sadece”. Kaynaktaki “doğrusu, aslında” vurgusu tek başına sınırlama işlevini açıklamaz."
     },
     {
       "id": "p10-104",
@@ -1471,7 +1493,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Bir oyuncu sanki kahramanmış gibi davranıyor.",
       "sourceAr": "كَأَنَّمَا",
-      "sourceGloss": "sözde"
+      "sourceGloss": "sözde",
+      "learningCounterpart": "sanki; …miş gibi",
+      "learningNote": "كَأَنَّمَا benzetme edatıdır; “sanki, ...miş gibi”. “Sözde” ifadesinin olumsuz çağrışımı her kullanımda geçerli değildir."
     },
     {
       "id": "p10-105",
@@ -1954,7 +1978,9 @@ const COURSE_DATA={
       "note": "",
       "mnemonic": "Bir olay gerçekleştiğinde başlayan ikinci olayı düşün.",
       "sourceAr": "لَمَّا",
-      "sourceGloss": "her ne zaman"
+      "sourceGloss": "her ne zaman",
+      "learningCounterpart": "…dığı zaman (zaman bağlacı); henüz …madı (olumsuzluk)",
+      "learningNote": "لَمَّا geçmiş olayla “...dığı zaman” bağlacı olabilir; cezmli muzâri ile “henüz ...madı” anlamı ayrı bir kullanımdır. “Her ne zaman” genellemesi değildir."
     },
     {
       "id": "p11-139",

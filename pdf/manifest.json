@@ -1,0 +1,51 @@
+{
+  "sourceBlobSha": {
+    "course-data.js": "1081a351f2944644fe458b1a61e739abfe73e4ff",
+    "course.js": "bb46888a9e67f173725dffb450ab44c820f005b3",
+    "lessons.js": "43b258c4e9b62eb428f8e248c13ea9a515474a97"
+  },
+  "documents": [
+    {
+      "file": "kelime-kartlari.pdf",
+      "title": "Kelime kartları",
+      "pages": 28,
+      "bytes": 474519,
+      "sha256": "709d117a15044b5aeac9dfe94004f271fde3ee000675625dd63d7982141bc1d9"
+    },
+    {
+      "file": "temel-dilbilgisi.pdf",
+      "title": "Temel dilbilgisi",
+      "pages": 8,
+      "bytes": 169096,
+      "sha256": "24992917a95fa041df4b64d9a941d0438689d3ffc6758b7768696e66a101e93a"
+    },
+    {
+      "file": "fiil-aileleri.pdf",
+      "title": "Fiil aileleri",
+      "pages": 19,
+      "bytes": 251042,
+      "sha256": "dfbe0002afe30b29e7388c7efa2011dbea706dda309da4be83a7b82c0b335009"
+    },
+    {
+      "file": "fiil-edat.pdf",
+      "title": "Fiil + edat",
+      "pages": 3,
+      "bytes": 107598,
+      "sha256": "d3cdd670f63013442273649ee4afbe51341eb01041e4dfb48358feb874f3e61d"
+    },
+    {
+      "file": "fatiha.pdf",
+      "title": "Fâtiha",
+      "pages": 7,
+      "bytes": 151906,
+      "sha256": "4f09b41b70919c93a5134d679a8e4b20ea3a449d64d4e9596a688589ae37021c"
+    },
+    {
+      "file": "ihlas-kevser.pdf",
+      "title": "İhlâs ve Kevser",
+      "pages": 7,
+      "bytes": 144299,
+      "sha256": "16ab81e57de885ea0f7d3e7fcfbb0dd67e7f97176c25625369961008a5351b23"
+    }
+  ]
+}

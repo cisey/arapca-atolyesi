@@ -47,3 +47,11 @@ Depo, proje belgeleri ve bağımsız hazırlanmış kamuya açık öğrenme uygu
 ---
 
 **Arabic Workshop:** A Turkish-first learning-tool project for Qur’anic Arabic, moving from vocabulary practice to grammar, verb families and guided passage analysis. The public learning app contains permission-based vocabulary and verb study cards, original grammar exercises, and selected passage analysis; original source PDFs and private files are not redistributed.
+
+## PDF çalışma notları
+
+Üst menüdeki PDF düğmesinden veya ana sayfadaki PDF bölümünden 6 özgün, güncel A4 çalışma notu indirilebilir. Bunlar izinli eğitim uyarlamalarıdır; kaynak kitabın orijinali/taraması değildir. İndirme çevrimiçi yapılır, indirilen dosyalar çevrimdışı kullanılabilir.
+
+### PDF üretimi
+
+Yerel Python 3.11 + Playwright/Chromium ve pypdf gerektirir. `python scripts/generate_print_pdfs.py --ref HEAD --out <ayrı-çalışma-dizini>` komutu kamusal ders verisinden 6 PDF ve bütünlük manifestini üretir. HTML ara dosyaları yalnız görsel denetim içindir; özgün kaynak kitabı okumaz veya kopyalamaz. Her sayfayı gerçek PDF görüntüsünde denetleyin; yalnız 6 PDF ve manifest.json dosyasını `pdf/` dizinine aktarın. `python test_pdf.py` içerik kaynağı/blob doğrulaması, dosya boyutu/karma, sayfa sayısı, tüm kayıt kimlikleri, cevap anahtarları, klavye/menü ve tarayıcı indirmelerini kontrol eder. Ders verisi değiştiğinde PDF'leri yeniden üretmeden doğrulama başarılı olmaz.

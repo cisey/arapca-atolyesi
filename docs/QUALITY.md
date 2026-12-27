@@ -26,9 +26,13 @@
 
 ## Kabul durumu
 
-- Aşama 2 özel fiil aileleri ve fiil-edat birliktelikleri paketi bağımsız denetimden geçti. Dinleme desteği henüz geliştirilmedi ve gerçek cihazda doğrulanmadı.
+- Aşama 2 özel fiil aileleri ve fiil-edat birliktelikleri paketi bağımsız denetimden geçti. Aşama 2 paketine TTS eklenmedi.
 - Aşama 3 Fâtiha, İhlâs ve Kevser özel öğrenme paketlerinin bağımsız denetimleri geçti. Bu kabul, uzman dil doğruluğu veya gerçek cihaz garantisi değildir.
 - Aşama 4 özel dinleme ön-kabul pilotu hazır; bağımsız teknik ve dil örneği denetimleri ile taklit (mock) testleri geçti. Gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı; bu denetimler gerçek cihaz ve uzman kabulünün yerine geçmez. Mevcut öğrenme dosyalarına TTS eklenmedi.
-- Bu kabul durumu yalnızca toplu proje ilerlemesini bildirir; kaynak tabloları, ders verileri veya özel HTML/PDF dosyaları bu kamusal depoya eklenmez.
+- Kamuya açık başlangıç yalnız seçilmiş özgün gramer notlarını ve soruları içerir; özel kaynak tabloları, özel HTML/PDF ve ham görseller yayımlanmaz.
+
+Uzman incelemesi için ayet yazımı/harekeleri, kelime görevleri, i‘râb, bağlamsal açıklamalar ve 43 soru-cevap anahtarı kontrol edilmelidir. Ses desteği bu sürümde yoktur.
 
 Bu belge hedefler, kabul ölçütleri ve doğrulanan ilerleme durumunu içerir. Doğrulanmamış yetenekler hayata geçirilmiş olarak kabul edilmez.
+
+Kamuya açık uygulamada site dosyaları değiştiğinde çevrimdışı önbellek sürümü de değiştirilir. Chromium testi, üç ekran genişliğinde iki temayı, tüm cevapları ve proje alt yolunda çevrimdışı yenilemeyi kontrol eder.

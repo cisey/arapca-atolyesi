@@ -2,7 +2,7 @@
 
 Kur’an Arapçasını öğrenmek için kelime çalışmasını temel dilbilgisi, fiil biçimleri ve kısa ayet çözümlemeleriyle birleştiren, Türkçe odaklı kişisel öğrenme araçları projesi.
 
-**Durum:** Aşama 1, 2 ve 3 kişisel öğrenme paketleri hazır. Aşama 4 dinleme ön-kabul pilotu hazır; gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Henüz kamuya açık bir uygulama veya ders veri seti yayımlanmamıştır.
+**Durum:** Aşama 1, 2 ve 3 kişisel öğrenme paketleri hazır. Aşama 4 dinleme ön-kabul pilotu hazır; gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Kamuya açık başlangıç uygulaması Fâtiha, İhlâs ve Kevser için özgün dilbilgisi notları ve 43 alıştırma içerir. Özel çalışma paketleri dağıtılmaz.
 
 ## Neyi hedefliyoruz?
 
@@ -27,8 +27,8 @@ Bu öğrenme fikrine temel olan **İlim Talibi** ekibinin *Kur’an-ı Kerim’d
 
 ## License / Lisans
 
-Bu aşamada depo yalnızca bağımsız yazılmış proje belgelerinden oluşur. Bir yazılım lisansı henüz belirlenmemiştir. İleride kod için seçilecek lisans, üçüncü taraf kitapçığını, özgün tabloları, görselleri veya başka kaynaklara ait içerikleri kapsamayacaktır.
+Depo, proje belgeleri ve bağımsız hazırlanmış kamuya açık öğrenme uygulamasını içerir. Bir yazılım lisansı henüz belirlenmemiştir. İleride kod için seçilecek lisans, üçüncü taraf kitapçığını, özgün tabloları, görselleri veya başka kaynaklara ait içerikleri kapsamayacaktır.
 
 ---
 
-**Arabic Workshop:** A Turkish-first learning-tool project for Qur’anic Arabic, moving from vocabulary practice to grammar, verb families and guided passage analysis. This is a documentation-only initial repository; no third-party teaching material has been redistributed.
+**Arabic Workshop:** A Turkish-first learning-tool project for Qur’anic Arabic, moving from vocabulary practice to grammar, verb families and guided passage analysis. The public starter contains selected original grammar exercises and educational Arabic text; private source materials are not redistributed.

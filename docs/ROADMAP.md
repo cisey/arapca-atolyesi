@@ -25,11 +25,11 @@ Yerelde kullanılan V5 kişisel kelime çalışma aracından edinilen deneyim, b
 - Bağımsız hazırlanmış alıştırma, cevap açma ve açıklama; uzun bölümlere kademeli geçiş.
 - Çıktıların PDF ve ekran gösterimini aynı kaynak veriye bağlama.
 
-## Aşama 4 – Okunuş ve telaffuz desteği (sonraki aşama)
+## Aşama 4 – Arapça dinleme ve telaffuz desteği (sonraki aşama)
 
-- İsteğe bağlı yaklaşık Türkçe harflerle okunuş; bu gösterimin Arapça seslerin tam karşılığı olmadığını açıkça belirtme. Özellikle ح, ع ve ق gibi sesler Türkçe harflerle birebir aktarılamaz.
+- Arapça kelime ve biçimleri doğrulanmış sesli örneklerle dinlemeye dayalı öğrenme; Türkçe okunuş/transliterasyon kullanılmaz.
 - Uygun olduğunda cihazın yerleşik, çevrimdışı kullanılabilen Arapça metin okuma özelliğini (TTS) değerlendirme. Destek cihazdan cihaza değişir; bu sesin doğru mahreç, tecvid veya Kur’an tilaveti sağladığı iddia edilmez.
-- Okunuşların ve sesli örneklerin Arapça telaffuzu bilen bağımsız, yetkin bir kişi tarafından doğrulanması; doğrulanmayan okunuşlar için açık uyarı.
+- Arapça sesli örneklerin Arapça telaffuzu bilen bağımsız, yetkin bir kişi tarafından doğrulanması; doğrulanmayan sesler için açık uyarı.
 - Ücretli API veya lisans izni bulunmayan ses kayıtları kullanılmaz; kişisel veri dışarı gönderilmez.
 
 ## Aşamalı kabul

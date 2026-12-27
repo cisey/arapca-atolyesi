@@ -40,5 +40,7 @@ Kamuya açık uygulamada site dosyaları değiştiğinde çevrimdışı önbelle
 ## Geniş öğrenme modülü
 
 - 340 kelime kartı ve 28 konu; 206 fiil ailesinden 205 etkin, 779 uygun biçim sorusu. Test dışı biçimler etiketlenir; 24 fiil-edat satırından 23 anlam ve 10 bağlam sorusu. 8 dilbilgisi konusu ve 40 çoktan seçmeli soru.
-- Seçilmiş 20 dil örneği ve 6 karşıtlık kontrol edilmiştir; bütün veri seti için uzman doğruluğu iddia edilmez. Telaffuz ve cihaz kabulü beklenir; TTS eklenmez.
+- Seçilmiş 20 örneğin anlamları ve iç harekeleri Arapça bilen bir kişiyle kontrol edildi; son harekeler dilbilgisi kaynaklarıyla ayrıca değerlendirildi. 6 ses karşıtlığı yalnız teknik/dil örneği ön-kabulünden geçti. Tüm veri için uzman doğruluğu veya insan ses onayı iddia edilmez. Telaffuz ve cihaz kabulü beklenir; TTS eklenmez.
 - Kullanım izni 27 Aralık 2026 tarihinde verilmiştir; orijinal PDF, özel yazışma veya kişisel bilgi yayımlanmaz.
+
+- 340 kelimenin tamamı katalogda korunur. 23 anlam/bağlam çatışmalı kart iki yönde; Türkçe karşılığı çakışan diğer 21 satır ters yönde test dışıdır. Kalan 613 kaynak odaklı öz değerlendirme, tek geçerli çeviri veya tam uzman onayı değildir. Öğrenme/denetim notu cevapta kaynak karşılığından ayrı gösterilir.

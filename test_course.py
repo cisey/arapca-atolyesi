@@ -28,7 +28,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
             page.locator('a[href="course.html#vocab"]').first.click()
             page.locator('#study-card .card-ar').wait_for()
             assert page.title().startswith('Arapça Atölyesi')
-            expected={'vocab':(340,680),'verbs':(206,779),'edat':(24,33),'grammar':(8,40)}
+            expected={'vocab':(340,613),'verbs':(206,779),'edat':(24,33),'grammar':(8,40)}
             for theme in ('light','dark'):
                 if theme=='dark': page.locator('#theme').click()
                 assert page.locator('html').get_attribute('data-theme')==theme
@@ -56,13 +56,19 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
             # All questions, including every excluded/restricted field, independently mapped
             if width==1366:
                 result=page.evaluate("""()=>{const result={};for(const [m,cards] of Object.entries(D)){if(!["vocab","verbs","edat","grammar"].includes(m))continue;const qq=cards.flatMap(c=>questions(m,c));result[m]={count:qq.length,ids:new Set(qq.map(q=>q.id)).size,valid:qq.every(q=>q.prompt&&q.answer&&(!q.options||q.options[q.correct]===q.answer))};if(m==="verbs")result[m].excluded=qq.filter(q=>q.c.studyExcluded||q.c.studyRestricted||flagged(q.c,q.id.split(":").at(-1))).length}return result}""")
-                assert result=={'vocab':{'count':680,'ids':680,'valid':True},'verbs':{'count':779,'ids':779,'valid':True,'excluded':0},'edat':{'count':33,'ids':33,'valid':True},'grammar':{'count':40,'ids':40,'valid':True}},result
+                assert result=={'vocab':{'count':613,'ids':613,'valid':True},'verbs':{'count':779,'ids':779,'valid':True,'excluded':0},'edat':{'count':33,'ids':33,'valid':True},'grammar':{'count':40,'ids':40,'valid':True}},result
+                # Reviewed semantic conflicts, duplicate reverse entries and note display.
+                assert page.evaluate("""()=>{const vocab=D.vocab,find=id=>vocab.find(c=>c.id===id),ids=["p6-002","p6-004","p10-094","p10-095","p10-096","p10-098","p10-099","p11-136"];return vocabReviewOnly.size===23&&ids.every(id=>questions("vocab",find(id)).length===0)&&vocab.filter(c=>!vocabReviewOnly.has(c.id)&&ambiguousReverse(c)).length===21&&questions("vocab",find("p14-218")).length===1&&questions("vocab",find("p6-019")).every(q=>q.review.includes("dişil"))}""")
+                assert page.evaluate("""()=>{selectModule("vocab");changeMode("learn");pos=items.findIndex(c=>c.id==="p10-094");render();const t=document.querySelector("#study-card").textContent;return t.includes("Soru biçimi بِمَ")&&t.includes("test dışı")&&t.includes("Kaynakta verilen karşılık")&&!t.includes("Öğrenme karşılığı:")}""")
+                assert page.evaluate("""()=>{changeMode("quiz");for(const direction of ["ar","tr"]){pos=items.findIndex(q=>q.id.endsWith("p6-019:"+direction));if(pos<0)return false;render();[...document.querySelectorAll("#study-card button")].find(x=>x.textContent==="Cevabı göster").click();const t=document.querySelector(".answer-panel").textContent;if(!t.includes("Öğrenme / denetim notu")||!t.includes("dişil")||!t.includes("Kaynakta verilen karşılık"))return false}return true}""")
+                assert page.evaluate("""()=>{selectModule("verbs");changeMode("quiz");pos=items.findIndex(q=>q.c.id==="v25-03");render();document.querySelector("#study-card button").click();const t=document.querySelector(".answer-panel").textContent;return t.includes("Kaynakta verilen karşılık")&&t.includes("zannetmek")&&t.includes("test dışında")}""")
+                assert page.evaluate("""()=>{selectModule("edat");changeMode("quiz");pos=items.findIndex(q=>q.c.id==="e40-L01");render();document.querySelector("#study-card button").click();const t=document.querySelector(".answer-panel").textContent;return t.includes("darbe, vuruş")&&t.includes("vurdu")&&t.includes("etken mâzi")}""")
                 # All source cards render, followed by every question and answer.
                 count=page.evaluate("""()=>{let total=0;for(const m of ["vocab","verbs","edat","grammar"]){selectModule(m);changeMode("learn");for(pos=0;pos<items.length;pos++){render();if(!document.querySelector("#study-card").textContent.trim())throw Error(m+pos);total++}}return total}""")
                 assert count==578,count
                 # Every question is rendered and answer is checked, without serial UI IPC.
                 result=page.evaluate("""()=>{let total=0;for(const m of ["vocab","verbs","edat","grammar"]){selectModule(m);changeMode("quiz");for(pos=0;pos<items.length;pos++){const q=items[pos];render();if(q.options){document.querySelectorAll(".option")[q.correct].click()}else{[...document.querySelectorAll("#study-card button")].find(x=>x.textContent==="Cevabı göster").click();[...document.querySelectorAll(".quiz-actions button")].find(x=>x.textContent==="Bildim").click()}if(document.querySelector(".answer-panel").hidden||!mark.get(q.id)||!document.querySelector(".answer-panel").textContent.includes(q.answer))throw Error(q.id);total++}}return total}""")
-                assert result==1532,result
+                assert result==1465,result
             page.locator('[data-module="vocab"]').click();page.locator('#learn').click()
             page.locator('#group').select_option(index=1)
             assert page.locator('#counts').inner_text()!='1 / 340 kart'
@@ -80,4 +86,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
             ctx.close()
         b.close()
     server.shutdown()
-print('1532 generated quiz items and answers checked, all source exceptions excluded')
+print('1465 generated quiz items and answers checked, all source exceptions excluded')

@@ -30,3 +30,9 @@ Kitapçık ücretsiz erişimi ve çalışmanın yayılmasını teşvik eder. İn
 Kaynak, yaklaşık 500 sözcüğün tekrarlarıyla Kur’an’daki kelimelerin yaklaşık %82,6’sını oluşturduğunu bildirir. Bu, kaynağın kendi sıklık hesabıdır; bu projede bağımsız olarak yeniden hesaplanmamıştır. Kelimelerin metinde görülme sıklığı, tüm ayetlerin anlamını aynı oranda kavramak demek değildir.
 
 Bir eğitim maddesinde kaynak anlamı, öğretim amaçlı açıklama ve standartlaştırılmış Arapça yazım birbirinden ayırt edilecektir. Kök ve fiil biçimleri, ekler ve bağlam anlamları kontrol edilmeden kesin bilgi olarak sunulmayacaktır.
+
+## Kamuya açık başlangıç uygulaması
+
+- Fâtiha 1–7, İhlâs 112:1–4 ve Kevser 108:1–3 için standart Arapça öğretim yazımı, Diyanet Kur’an Platformu ile metin ve University of Leeds Quranic Arabic Corpus ile gramer karşılaştırması temelinde kullanılır. Özel mushaf yazımı/işaretleri, üçüncü taraf açıklamaları ve kaynak kitaptan alıntı tablolar yayımlanmaz.
+- Türkçe gramer notları ve 43 alıştırma bağımsız öğretim açıklamalarıdır; resmî meal veya tefsir değildir. Kaynak kitaptaki sıralı kelime ve fiil ailesi listeleri, özel referansları, PDF/HTML, görseller ve ses pilotu kamuya açık uygulamaya dahil edilmez.
+- Diyanet ve Leeds bağlantıları ders sitesinde yer alır. Uzman dil ve telaffuz doğrulaması tamamlanana kadar açıkça belirtilen öğrenme amaçlı başlangıç sürümüdür.

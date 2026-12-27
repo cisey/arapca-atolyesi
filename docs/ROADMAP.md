@@ -11,7 +11,7 @@ Yerelde kullanılan V5 kişisel kelime çalışma aracından edinilen deneyim, b
 - **Aşama 3 — özel öğrenme paketleri hazır:** Fâtiha için 7 ayet, 29 kelime, 22 soru ve 7 A4 sayfası; İhlâs ve Kevser için toplam 7 ayet, 25 kelime, 21 soru ve 7 A4 sayfası hazırlandı. İki paketin bağımsız denetimleri geçti.
 - **Aşama 4 — özel dinleme ön-kabul pilotu hazır:** 6 karşıtlık ve 12 kelime içeren pilot, bağımsız teknik ve dil örneği denetimlerinden ve taklit (mock) testlerinden geçti. Gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Pilot kişisel kullanım için iletildi; mevcut öğrenme dosyalarına TTS eklenmedi.
 
-Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, toplu kaynak verileri ve kişisel bilgiler bu kamusal depoda paylaşılmamıştır. Depo yalnızca proje belgelerini içerir; kamusal web uygulaması yayını değildir.
+Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, toplu kaynak verileri ve kişisel bilgiler bu kamusal depoda paylaşılmamıştır. Kamuya açık başlangıç uygulaması yalnız Fâtiha, İhlâs ve Kevser için bağımsız öğretim notları ile alıştırmaları sunar. Özel paketler, kaynak sözlük/tablo ve ses pilotu dağıtılmaz.
 
 ## Aşama 1 – Temel dilbilgisi
 

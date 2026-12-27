@@ -31,6 +31,16 @@ with sync_playwright() as p:
         for theme in ('light','dark'):
             if theme=='dark': page.locator('#theme').click()
             assert page.locator('html').get_attribute('data-theme')==theme
+            assert page.locator('.path-card').count()==4
+            assert page.locator('.flash').count()==4
+            for card in page.locator('.flash').all():
+                assert not card.locator('p').is_visible()
+                card.locator('summary').focus()
+                page.keyboard.press('Enter')
+                assert card.locator('p').is_visible()
+                page.keyboard.press('Enter')
+                assert not card.locator('p').is_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             for idx,name in enumerate(('Fâtiha','İhlâs','Kevser')):
                 page.locator('#surahs button').nth(idx).click()
                 group=[l for l in lessons if l['sura']==name]

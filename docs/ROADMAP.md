@@ -45,4 +45,6 @@ Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, topl
 
 Her aşama ayrı bir değişiklik paketi olarak hazırlanır; önce kaynak ve Arapça uzmanlık kontrolü, ardından otomatik testler, mobil/masaüstü ve çift yönlü yazım doğrulaması yapılır. Kullanıcı onayı verilmeden yayına geçilmez. Hedef ücretsiz, çevrimdışı ve hesap gerektirmeyen öğrenme aracıdır; zorunlu ücretli API, takip veya dışarıya kişisel veri gönderimi planlanmamaktadır.
 
+Kamuya açık vitrin; öğrenme yolunu, iki kelime ve iki fiil örneğini gösterir. 27 Aralık 2026 tarihinde kaynak sahibinden geniş kelime/fiil listeleri için izin istenmiştir. Yanıt ve kullanım kapsamı doğrulanmadan özel kaynak paketleri dağıtılmaz.
+
 Sonraki adım: Aşama 4 ön-kabul pilotunu gerçek Android/Windows cihazlarda yerel Arapça ses ve uçak modu açısından, telaffuzu ise yetkin bir kişiyle doğrulamak. Bu kontroller tamamlanmadan mevcut öğrenme dosyalarına TTS eklenmez.

@@ -1,0 +1,31 @@
+# Kaynaklar ve teşekkür
+
+## Ana başvuru kaynağı
+
+| Alan | Bilgi |
+|---|---|
+| Kaynak / hazırlayan | İlim Talibi (bireysel yazar adı belirtilmemiştir) |
+| Eser | Kur’an-ı Kerim’de En Sık Geçen 500 Kelime (Dilimizde olmayan 275 kelime) |
+| Resmî listede yayın/yükleme tarihi | 13 Aralık 2012 |
+| Dosya | `kuran_500_kelime_v3_p.pdf` |
+| İncelenen yerel nüsha | 56 PDF sayfası |
+| Resmî kaynak | [İlim Talibi – Kur’an dosyaları](https://www.ilimtalibi.com/?Id=76296&Syf=5) |
+
+Dosya adındaki `v3` bir sürüm işareti olmakla birlikte eser içinde ayrıntılı bir baskı beyanı tespit edilmemiştir. Yerel PDF’nin belge bilgisi de 13 Aralık 2012 tarihini ve “ilimtalibi” hazırlayan bilgisini gösterir.
+
+Bu kaynağı hazırlayan ve Arapça öğrenimini kolaylaştırmak için emek veren İlim Talibi ekibine gönülden teşekkür ederiz. Ayrıca kitapçığın önsözünde başvurulan Arapça sözlük ve sıklık kaynaklarının, Türkçe sözlüklerin ve önceki eğitim çalışmalarının da haklarına saygı duyuyoruz. Bu proje herhangi bir kurumun desteği, onayı veya ortaklığı varmış gibi sunulmayacaktır.
+
+## Erişim ve yeniden kullanım
+
+Kitapçık ücretsiz erişimi ve çalışmanın yayılmasını teşvik eder. İncelenen kapak, önsöz ve resmî indirme sayfasında, içeriğin yeniden yayımlanmasına veya değiştirilmesine izin veren açık bir lisans tespit edilmemiştir. Ücretsiz indirme imkânı tek başına kapsamlı yeniden dağıtım lisansı değildir.
+
+- Özgün PDF, taranmış sayfalar, kaynak tabloları ve toplu veri çıkarımları depoya eklenmez.
+- Öğrenen kişi özgün kitapçığı resmî bağlantıdan kendisi edinir ve yerel çalışma alanında kullanır.
+- Kamusal eğitim içerikleri bağımsız hazırlanır. Kaynaktan belirli bir veri veya tabloyu yeniden kullanmak gerekirse, kapsamı ve kullanım izni önceden doğrulanır.
+- Yazılım lisansı ile kaynak içeriklerin hakları birbirinden ayrılır.
+
+## Verileri yorumlamak
+
+Kaynak, yaklaşık 500 sözcüğün tekrarlarıyla Kur’an’daki kelimelerin yaklaşık %82,6’sını oluşturduğunu bildirir. Bu, kaynağın kendi sıklık hesabıdır; bu projede bağımsız olarak yeniden hesaplanmamıştır. Kelimelerin metinde görülme sıklığı, tüm ayetlerin anlamını aynı oranda kavramak demek değildir.
+
+Bir eğitim maddesinde kaynak anlamı, öğretim amaçlı açıklama ve standartlaştırılmış Arapça yazım birbirinden ayırt edilecektir. Kök ve fiil biçimleri, ekler ve bağlam anlamları kontrol edilmeden kesin bilgi olarak sunulmayacaktır.

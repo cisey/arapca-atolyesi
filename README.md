@@ -1,0 +1,34 @@
+# Arapça Atölyesi
+
+Kur’an Arapçasını öğrenmek için kelime çalışmasını temel dilbilgisi, fiil biçimleri ve kısa ayet çözümlemeleriyle birleştiren, Türkçe odaklı kişisel öğrenme araçları projesi.
+
+**Durum:** Proje başlangıç belgeleri. Henüz kamuya açık bir uygulama veya ders veri seti yayımlanmamıştır.
+
+## Neyi hedefliyoruz?
+
+- Kelimeleri ezberlemekle kalmayıp bir cümledeki işlevlerini anlayabilmek.
+- Kök, fiil biçimi, şahıs ve edat ilişkilerini örnekler üzerinden öğrenmek.
+- Kısa, tanıdık metinlerden daha uzun metinlere adım adım ilerlemek.
+- Türkçe açıklamalar, sağdan sola düzgün Arapça gösterim, sade arayüz ve çevrimdışı kullanım.
+
+## Kaynağımıza teşekkür
+
+Bu öğrenme fikrine temel olan **İlim Talibi** ekibinin *Kur’an-ı Kerim’de En Sık Geçen 500 Kelime (Dilimizde olmayan 275 kelime)* başlıklı çalışmasını saygıyla anıyor, Kur’an Arapçasını öğrenmek isteyenlere sundukları emek ve katkıları için içtenlikle teşekkür ediyoruz.
+
+Özgün kitapçığı [İlim Talibi’nin resmî dosya sayfasından](https://www.ilimtalibi.com/?Id=76296&Syf=5) edinebilirsiniz. Kaynağın PDF’si, taranmış sayfaları ve özgün sözcük tabloları bu depoda dağıtılmamaktadır. Bu proje, kaynak sahibinin resmî ürünü değildir.
+
+## Belgeler
+
+- [Kaynak ve kullanım sınırları](SOURCES.md)
+- [Geliştirme ve çalışma planı](docs/ROADMAP.md)
+- [Doğruluk, erişilebilirlik ve yayın kontrolleri](docs/QUALITY.md)
+
+İçerik, dil öğrenimini destekler; meal veya tefsirin yerine geçmez. Kaynak metindeki sıklık oranları, her okuyucunun aynı oranda anlama başarısı göstereceği anlamına gelmez.
+
+## License / Lisans
+
+Bu aşamada depo yalnızca bağımsız yazılmış proje belgelerinden oluşur. Bir yazılım lisansı henüz belirlenmemiştir. İleride kod için seçilecek lisans, üçüncü taraf kitapçığını, özgün tabloları, görselleri veya başka kaynaklara ait içerikleri kapsamayacaktır.
+
+---
+
+**Arabic Workshop:** A Turkish-first learning-tool project for Qur’anic Arabic, moving from vocabulary practice to grammar, verb families and guided passage analysis. This is a documentation-only initial repository; no third-party teaching material has been redistributed.

@@ -1,0 +1,27 @@
+# Kalite ve doğrulama ilkeleri
+
+## Dil ve öğrenme
+
+1. Her özgün ders verisinin kaynağı, sürümü, ilgili sayfası ve kontrol durumu kayıtlı olmalıdır. Kaynağın kullanım hakkı belirsizse yeniden dağıtım yapılmaz.
+2. Arapça yazım ve harekeler, kök, çekim ve Türkçe karşılık ayrı kontrol edilir. Yalnızca otomatik metin çıkarımına güvenilmez.
+3. Kaynak anlamı, bağımsız öğretim notu ve standart yazım ayrı alanlarda tutulur. Bağlama göre farklı anlamlar gösterilebilir; belirsizlik korunur.
+4. Cümle çözümlemeleri dilbilgisi alıştırmasıdır. Meal, tefsir veya dinî hüküm yerine geçmez. Ayet referansı ve bağlam doğrulanmadan yorum yapılmaz.
+5. İçerikler bağımsız ikinci göz tarafından Arapça bilgisi ve kaynak uyumu bakımından denetlenir. Kontrol görmeyen içerik geçici olarak işaretlenir; kusursuzluk garantisi verilmez.
+
+## Arayüz ve erişilebilirlik
+
+- Türkçe arayüz; Arapça satırlarda doğru RTL yönü, Unicode normalizasyonunu bozmadan harekelerin korunması.
+- Arapça ve Türkçe metinlerin birlikte bulunduğu ekranlarda noktalama, sayı ve yön geçişlerinin doğru yerleşimi.
+- Mobil ve masaüstü için ortak tasarım dili; açık/koyu temada okunaklı kontrast ve yeterli dokunma alanı.
+- Font dosyası kullanılırsa yazı tipinin lisansı doğrulanır.
+- PDF çıktısı oluşturulursa metin çıkarımı, sağdan sola yerleşim, sayfa taşması ve örnek sayfaların görsel kontrolü birlikte yapılır.
+
+## Yayın öncesi
+
+- Kaynak izin ve içerik listesi denetlenir; özel dosyalar ve kimlik bilgileri Git'e eklenmez.
+- Her değişiklikte otomatik birim/veri şeması testleri ile gerçek ekran senaryoları çalıştırılır.
+- Çevrimdışı erişim ve kayıtların korunması test edilir.
+- CI başarısı tek başına gerçek cihaz ve Arapça içerik doğruluğunun kanıtı sayılmaz.
+- Yeni aşama veya yayın için kullanıcı onayı alınır; yalnızca doğrulanan kapsam bildirilir.
+
+Bu belge bir hedefler ve kabul ölçütleri listesidir. Uygulamanın bu nitelikleri henüz hayata geçirdiğini iddia etmez.

@@ -19,3 +19,4 @@ jobs:
       - run: python test_public.py
       - run: python test_course.py
       - run: python test_pdf.py
+      - run: python test_path.py

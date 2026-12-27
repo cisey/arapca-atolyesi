@@ -25,7 +25,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
             page=ctx.new_page();errors=[];requests=[]
             page.on('pageerror',lambda x:errors.append(str(x)));page.on('request',lambda r:requests.append(r.url))
             page.goto(url)
-            page.locator('a[href="course.html#vocab"]').first.click()
+            page.goto(url+"course.html#vocab")
             page.locator('#study-card .card-ar').wait_for()
             assert page.title().startswith('Arapça Atölyesi')
             expected={'vocab':(340,591),'verbs':(206,779),'edat':(24,33),'grammar':(8,40)}

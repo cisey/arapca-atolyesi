@@ -32,7 +32,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
    page.goto(base+'dilbilgisi.html#grammar')
    assert page.locator('#modules button:visible').count()==1
    assert page.locator('#counts').inner_text().startswith('1 / 8 kart')
-   for old,target in [('#study','sureler.html#study'),('#examples','sureler.html#examples'),('#pdf-notlari','pdf-notlari.html#pdf-notlari'),('#grammar','dilbilgisi.html#grammar')]:
+   for old,target in [('#study','sureler.html#study'),('#examples','sureler.html#examples'),('#pdf-notlari','pdf-notlari.html#pdf-notlari'),('#grammar','dilbilgisi.html#grammar'),('#lesson','sureler.html#lesson'),('#progress','sureler.html#progress'),('#surahs','sureler.html#surahs'),('#verses','sureler.html#verses'),('#study-title','sureler.html#study-title'),('#demo-title','sureler.html#demo-title'),('#pdf-title','pdf-notlari.html#pdf-title')]:
     page.goto(base+old);page.wait_for_url(base+target)
    page.goto(base+'gunluk.html')
    page.wait_for_function("document.getElementById('daily-stage').textContent.includes('Kelimeler')")
@@ -50,15 +50,15 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
    assert page.locator('#counts').inner_text()=='1 / 1 soru'
    page.locator('#review-all').click();assert page.locator('#counts').inner_text()=='1 / 5 soru'
    page.reload();page.wait_for_function("document.getElementById('review-summary').textContent.includes('1 soru')")
-   # Mid-week spacing, no same-day duplicate credit, and wrong answer reset.
-   page.evaluate('''()=>{const rec=ArapcaPath.state.records;const id=Object.keys(rec).find(i=>rec[i].ok);let row=rec[id];let today=ArapcaPath.day();if(row.streak!==1||row.due!==ArapcaPath.day(1))throw Error("initial record");ArapcaPath.record(id,true);if(rec[id].streak!==1)throw Error("same-day double credit");rec[id].last=ArapcaPath.day(-1);ArapcaPath.record(id,true);if(rec[id].streak!==2||rec[id].due!==ArapcaPath.day(3))throw Error("second day");rec[id].last=ArapcaPath.day(-3);ArapcaPath.record(id,true);if(rec[id].streak!==3||rec[id].due!==ArapcaPath.day(7))throw Error("third day");ArapcaPath.record(id,false);if(rec[id].streak!==0||rec[id].due!==today)throw Error("wrong reset")}''')
+   # Same-day duplicate credit and a wrong answer reset.
+   page.evaluate('''()=>{const id=Object.keys(ArapcaPath.state.records).find(i=>ArapcaPath.state.records[i].ok);const row=ArapcaPath.state.records[id];if(row.streak!==1||row.due!==ArapcaPath.day(1))throw Error("initial record");ArapcaPath.record(id,true);if(ArapcaPath.state.records[id].streak!==1)throw Error("same-day double credit");ArapcaPath.record(id,false);if(ArapcaPath.state.records[id].streak!==0||ArapcaPath.state.records[id].due!==ArapcaPath.day())throw Error("wrong reset");ArapcaPath.record(id,true);if(ArapcaPath.state.records[id].streak!==1)throw Error("same-day retry")}''')
    if width==1366:
     page.goto(base+'gunluk.html')
     vb=page.evaluate('Math.ceil(D.vocab.filter(c=>questions("vocab",c).length>0).length/5)')
     eb=page.evaluate('Math.ceil(D.verbs.filter(c=>questions("verbs",c).length>0).length/5)')
     total=page.evaluate('Math.ceil(D.edat.filter(c=>questions("edat",c).length>0).length/5)')+vb+eb
     for batch,label in [(vb,'Fiil aileleri'),(vb+eb,'Fiil + edat'),(total,'tamamı bitti')]:
-     page.evaluate('(v)=>{ArapcaPath.state.batch=v;ArapcaPath.save()}',batch);page.reload()
+     page.evaluate('(v)=>{ArapcaPath.advanceBatch(v)}',batch);page.reload()
      page.wait_for_function('(v)=>document.getElementById("daily-stage").textContent.includes(v)',arg=label)
     assert page.locator('#daily-finish').is_visible()
    ctx.set_offline(True)
@@ -69,5 +69,50 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
    assert all(u.startswith(base) for u in requests),requests
    print(f'{width}px: all new routes, both themes, old anchors, daily lesson, persisted review and offline passed')
    ctx.close()
+  # Independent regression: tabs opened before either answer, each edits a
+  # different query. No overwritten question or completed batch.
+  c=b.new_context();a=c.new_page();v=c.new_page()
+  a.goto(base+'kelimeler.html#vocab');v.goto(base+'kelimeler.html#verbs')
+  assert a.evaluate('new Set(ArapcaActiveIds).size===1443 && [...ArapcaActiveIds].sort().join()===["vocab","verbs","edat","grammar"].flatMap(m=>D[m].flatMap(x=>questions(m,x).map(q=>q.id))).sort().join()')
+  a.locator('#quiz').click();a.get_by_role('button',name='Cevabı göster').click();a.get_by_role('button',name='Bildim',exact=True).click()
+  v.locator('#quiz').click();v.get_by_role('button',name='Cevabı göster').click();v.get_by_role('button',name='Bildim',exact=True).click()
+  a.wait_for_function('Object.keys(ArapcaPath.state.records).length===2')
+  v.wait_for_function('Object.keys(ArapcaPath.state.records).length===2')
+  a.evaluate('ArapcaPath.advanceBatch(2)');v.evaluate('ArapcaPath.advanceBatch(1)')
+  a.reload();v.reload()
+  assert a.evaluate('Object.keys(ArapcaPath.state.records).length===2&&ArapcaPath.state.batch===2')
+  assert v.evaluate('Object.keys(ArapcaPath.state.records).length===2&&ArapcaPath.state.batch===2')
+  # Legacy seeds: impossible dates and retired IDs are rejected consistently;
+  # valid dates still feed review, and v1 is never erased/replaced.
+  a.evaluate('''()=>{const yesterday=ArapcaPath.day(-1);localStorage.setItem("arapca-learning-path-v1",JSON.stringify({version:1,batch:0,records:{"vocab:retired:ar":{last:yesterday,due:yesterday,streak:0,ok:false},"vocab:p6-001:tr":{last:"2026-99-99",due:"2026-99-99",streak:0,ok:false},"vocab:p6-005:ar":{last:yesterday,due:ArapcaPath.day(),streak:1,ok:true}}}))}''')
+  a.goto(base+'index.html');assert a.evaluate('ArapcaPath.dueCount()')==1
+  assert a.evaluate('!ArapcaPath.state.records["vocab:retired:ar"]&&!ArapcaPath.state.records["vocab:p6-001:tr"]')
+  a.goto(base+'tekrar.html');assert a.locator('#counts').inner_text()=='1 / 1 soru'
+  a.evaluate('ArapcaPath.record("vocab:p6-005:ar",true)')
+  assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].streak===2&&ArapcaPath.state.records["vocab:p6-005:ar"].due===ArapcaPath.day(3)')
+  # Time progression uses real persisted events, not an artificial mutable record.
+  third=a.evaluate('(Date.now()+4*86400000)')
+  from datetime import datetime,timezone
+  a.clock.set_fixed_time(datetime.fromtimestamp(third/1000,timezone.utc))
+  a.evaluate('ArapcaPath.record("vocab:p6-005:ar",true)')
+  assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].streak===3&&ArapcaPath.state.records["vocab:p6-005:ar"].due===ArapcaPath.day(7)')
+  a.reload();assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].streak===3')
+  assert a.evaluate('JSON.parse(localStorage.getItem("arapca-learning-path-v1")).records["vocab:retired:ar"]!==undefined')
+  c.close()
+  # Disk-full persistence failure: visible warning on same screen, no false
+  # durability claim after finishing a daily lesson; old storage preserved.
+  c=b.new_context();q=c.new_page();q.add_init_script('''()=>{}'''.replace('()=>{}','const real=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.startsWith("arapca-learning-path-v2:event:"))throw new DOMException("Full","QuotaExceededError");return real.call(this,k,v)}'))
+  q.goto(base+'gunluk.html');q.wait_for_function("document.getElementById('daily-stage').textContent.includes('Kelimeler')")
+  for _ in range(6):q.locator('#next').click()
+  for j in range(5):
+   q.get_by_role('button',name='Cevabı göster').click()
+   q.get_by_role('button',name='Tekrar et' if j==0 else 'Bildim',exact=True).click()
+   assert q.locator('#path-storage-warning').is_visible()
+   q.locator('#next').click()
+  assert 'kalıcı olarak kaydedilemedi' in q.locator('#daily-finish').inner_text()
+  assert 'Kaydetmeden ana sayfaya dön' in q.locator('#daily-finish').inner_text()
+  q.reload();q.wait_for_function("document.getElementById('daily-stage').textContent.includes('Ders 1')")
+  c.close()
+  print("Concurrent tabs, monotonic batch, active-ID/real-date validation, 1/3/7-day events and quota failure passed")
   b.close()
  srv.shutdown()

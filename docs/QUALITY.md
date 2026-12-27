@@ -54,3 +54,10 @@ Kamuya açık uygulamada site dosyaları değiştiğinde çevrimdışı önbelle
 - Yerel Chrome: 578 kart, 1.443 uygun soru, 14 ayet, 43 sure sorusu, altı PDF/72 A4; mevcut testler başarılı. Yeni günlük ders, tekrar kaydı, aynı gün tekrar, 1/3/7 gün aralığı, yanlış yanıt ve kelime→fiil→edat→bitiş sınırları test edildi.
 - Soru politikası değişmedi; uzman/telaffuz doğrulaması ve fiziksel telefon testi ayrı. Günlük dersleri tamamlayınca bir sonraki ders açılır; modüller kilitlenmez. Tekrar verisi yalnız tarayıcıda kalır.
 - Sürümü yükseltilen service worker mevcut worker yaşam döngüsünü korur; eski açık sekmeler kapatıldığında güncelleme etkinleşir. Gerçek canlı yayın ayrı teyit edilir.
+
+### Bağımsız inceleme düzeltmeleri
+
+- Eski (v1) tam durum yazımı iki açık sekmenin birbirinin cevaplarını silebildiği için kaldırıldı. Yeni v2 olay günlüğünde her yanıt ve biten ders ayrı, benzersiz tarayıcı anahtarıyla kaydedilir; eski v1 geçerli kayıtları okunur ama değiştirilmez. Aynı gün ve ayrı gün cevapları deterministik tarihle işlenir, tamamlanan ders sayacı geriye düşmez. Başka sekmeden gelen kayıtlar görünümü günceller.
+- 1.443 etkin kimlik mevcut denetlenmiş soru motorundan türetildi; test birebir eşleşmeyi kontrol eder. Eski/etkin olmayan kimlikler ve geçersiz takvim tarihleri sayaç/test dışıdır, eski kaynak ve dosya verileri silinmez.
+- Dolu/engelli tarayıcı depolamasında hemen uyarı; tamamlanmış dersin kalıcı kaydedildiği söylenmez. Günlük yalnız tarayıcıda yerel saklanır; kota ve tarayıcı veri temizleme riski vardır, hesap eşitlemesi veya otomatik silme yok.
+- Eski ince bağlantılar da yönlenir; yarım ders açıkça eksik gösterilir; bütün mevcut testler tekrar geçti.

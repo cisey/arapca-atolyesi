@@ -10,7 +10,7 @@ Bu çalışma öğrenenler için ücretsizdir; üyelik, ücretli API veya reklam
 
 | Bölüm | Kamuya açık durum | Hedef |
 |---|---|---|
-| Kelime kartları | 340 kart, 28 konu, 613 kaynak odaklı öz değerlendirme (23 kart iki yönde, 21 kart ters yönde test dışı) | Geniş kelime seti, görsel çağrışım ve tekrar |
+| Kelime kartları | 340 kart, 28 konu, 606 kaynak odaklı öz değerlendirme (23 kart iki yönde, 21 satır TR→AR, 7 satır AR→TR test dışı) | Geniş kelime seti, görsel çağrışım ve tekrar |
 | Fiil ve dilbilgisi | 206 kaynak aile (205 etkin), 779 biçim sorusu, 24 fiil-edat satırı (33 soru), 8 dilbilgisi konusu (40 soru) | Fiil biçimleri, kökler, zamirler ve edatlar |
 | Kısa sureler | Fâtiha, İhlâs, Kevser; 14 ayet, 54 kelime kullanımı, 43 soru | Bağlam içinde öğrenme |
 | Dinleme | Henüz yayımlanmadı | Uzman ve cihaz doğrulamasından sonra sesli öğrenme |

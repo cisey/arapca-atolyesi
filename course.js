@@ -4,7 +4,7 @@ function mixed(node,text){node.replaceChildren();text=String(text??"");let end=0
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)mixed(n,text);return n}
 function ar(tag,cls,text){const n=el(tag,cls);n.lang="ar";n.dir="rtl";n.textContent=text;return n}
 const labels={past:"Geçmiş zaman",present:"Muzâri",imperative:"Emir",agent:"İsm-i fâil",masdar:"Mastar"};
-const modes={vocab:["Kelime kartları","340 kart · 613 hatırlama"],verbs:["Fiil aileleri","206 kaynak · 205 etkin"],edat:["Fiil + edat","24 satır · 33 soru"],grammar:["Temel dilbilgisi","8 konu · 40 soru"]};
+const modes={vocab:["Kelime kartları","340 kart · 606 hatırlama"],verbs:["Fiil aileleri","206 kaynak · 205 etkin"],edat:["Fiil + edat","24 satır · 33 soru"],grammar:["Temel dilbilgisi","8 konu · 40 soru"]};
 const groups={vocab:Object.fromEntries(D.vocabGroups.map(g=>[g.id,g.topic+" · "+g.category])),verbs:D.verbGroups,edat:D.edatGroups,grammar:Object.fromEntries(D.grammar.map(g=>[g.id,g.title]))};
 const categories={vocab:c=>c.group,verbs:c=>c.category,edat:c=>c.group,grammar:c=>c.id};
 let moduleName="vocab",mode="learn",pos=0,items=[],shuffleMode=false,mark=new Map();
@@ -15,21 +15,34 @@ function normalize(s){return String(s).normalize("NFD").replace(/[\u064b-\u065f\
 // Reviewed semantic/context conflicts stay in the source catalogue, never in recall.
 const vocabReviewOnly=new Set("p6-002 p6-004 p8-057 p10-094 p10-095 p10-096 p10-098 p10-099 p10-102 p11-117 p11-118 p11-119 p11-129 p11-130 p11-131 p11-136 p13-175 p14-212 p15-237 p16-257 p16-268 p18-307 p19-328".split(" "));
 const meaningKey=c=>c.tr.trim().toLocaleLowerCase("tr");
-const meaningCounts=new Map();
-for(const c of D.vocab){const k=meaningKey(c);meaningCounts.set(k,(meaningCounts.get(k)||0)+1)}
+const meaningCounts=new Map(),arabicMeanings=new Map();
+const visibleKey=s=>s.normalize("NFC").trim().replace(/\s+/g," ").toLocaleLowerCase("tr");
+for(const c of D.vocab){const k=meaningKey(c);meaningCounts.set(k,(meaningCounts.get(k)||0)+1);const ar=visibleKey(c.ar), meanings=arabicMeanings.get(ar)||new Set();meanings.add(visibleKey(c.tr));arabicMeanings.set(ar,meanings)}
 function ambiguousReverse(c){return meaningCounts.get(meaningKey(c))>1}
-function vocabStatus(c){return vocabReviewOnly.has(c.id)?"Anlam/bağlam incelemesi: bu kart iki yönde test dışı.":ambiguousReverse(c)?"Aynı Türkçe karşılığa sahip başka kart var: yalnız Arapçadan Türkçeye kaynak hatırlaması.":""}
+function ambiguousForward(c){return arabicMeanings.get(visibleKey(c.ar)).size>1}
+function vocabStatus(c){
+ if(vocabReviewOnly.has(c.id))return "Anlam/bağlam incelemesi: bu kart iki yönde test dışı.";
+ const notes=[];
+ if(ambiguousReverse(c))notes.push("Aynı Türkçe karşılığa sahip başka kart var: Türkçeden Arapçaya test dışı.");
+ if(ambiguousForward(c))notes.push("Aynı Arapça yazım farklı bağlamlarda başka karşılık taşır: Arapçadan Türkçeye test dışı.");
+ return notes.join(" ")
+}
 function questions(m,c){
  const q=(id,prompt,answer,info,source,review)=>({id:m+":"+c.id+":"+id,c,prompt,answer,info,source,review});
  if(m==="vocab"){
    if(vocabReviewOnly.has(c.id))return [];
    const source=c.sourceGloss??"Kaynakta Türkçe karşılık yok; Türkçe ad biçimi öğretim için eklenmiştir.";
    const review=c.learningNote||c.note||"";
-   const out=[q("ar",c.ar+" — Bu kaynak kartındaki karşılığı hatırla",c.tr,c.mnemonic,source,review)];
+   const out=[];if(!ambiguousForward(c))out.push(q("ar",c.ar+" — Bu kaynak kartındaki karşılığı hatırla",c.tr,c.mnemonic,source,review));
    if(!ambiguousReverse(c))out.push(q("tr",c.tr+" — Bu kaynak kartındaki biçimi hatırla",c.ar,"Aynı anlam başka Arapça ifadelerle verilebilir; tek geçerli çeviri iddiası değildir.",source,review));
    return out
  }
- if(m==="verbs")return Object.keys(labels).filter(k=>k!=="past"&&eligible(c,k)).map(k=>q(k,c.forms.past+" — Kaynak satırındaki "+labels[k]+" biçimi?",c.forms[k],c.mnemonic,c.gloss,[c.learningNote,c.review?.note].filter(Boolean).join(" · ")));
+ if(m==="verbs"){
+   // Two source rows spell the same past form but have different roots/contexts.
+   // These short cues are taken from the existing verified reverseCue/learningNote.
+   const clue={"v28-09":"Az kalsın bir şey olacakken; yaklaşma anlamı.","v28-10":"Hile/tuzak kurmak"}[c.id];
+   return Object.keys(labels).filter(k=>k!=="past"&&eligible(c,k)).map(k=>q(k,c.forms.past+(clue?" · "+clue:"")+" — Kaynak satırındaki "+labels[k]+" biçimi?",c.forms[k],c.mnemonic,c.gloss,[c.learningNote,c.review?.note].filter(Boolean).join(" · ")))
+ }
  if(m==="edat"){const out=[];if(c.meaningQuiz)out.push(q("meaning",c.sourceArabic+" — Bağlamdaki öğrenme karşılığı?",c.learnGloss,"",c.sourceGloss,c.note));if(c.blank)out.push(q("context",c.blank,c.answer,c.example+" · "+c.exampleGloss,c.sourceGloss,c.note));return out}
  return c.questions.map((x,i)=>({...q(i,x[0],x[1][x[2]],x[3]),options:x[1],correct:x[2]}))
 }

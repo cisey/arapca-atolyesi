@@ -2,7 +2,7 @@
 
 Kur’an Arapçasını öğrenmek için kelime çalışmasını temel dilbilgisi, fiil biçimleri ve kısa ayet çözümlemeleriyle birleştiren, Türkçe odaklı kişisel öğrenme araçları projesi.
 
-[**Canlı uygulamayı aç →**](https://cisey.github.io/arapca-atolyesi/) · [Örnek hafıza kartları](https://cisey.github.io/arapca-atolyesi/#examples) · [Kaynak ve teşekkür](SOURCES.md)
+[**Canlı uygulamayı aç →**](https://cisey.github.io/arapca-atolyesi/) · [Kelime kartları](https://cisey.github.io/arapca-atolyesi/course.html#vocab) · [Kaynak ve teşekkür](SOURCES.md)
 
 Bu çalışma öğrenenler için ücretsizdir; üyelik, ücretli API veya reklam gerektirmez. Öğrenme hedefi, Arapça biçimleri Türkçe açıklamalarla fark etmek ve bildiğimiz kelimeleri ayetlerde tanımaktır.
 
@@ -10,12 +10,12 @@ Bu çalışma öğrenenler için ücretsizdir; üyelik, ücretli API veya reklam
 
 | Bölüm | Kamuya açık durum | Hedef |
 |---|---|---|
-| Kelime kartları | Ayetlerden 2 örnek | Geniş kelime seti, görsel çağrışım ve tekrar |
-| Fiil ve dilbilgisi | Ayetlerden 2 fiil örneği ve mevcut gramer notları | Fiil biçimleri, kökler, zamirler ve edatlar |
+| Kelime kartları | 340 kart, 28 konu, 606 kaynak odaklı öz değerlendirme (23 kart iki yönde, 21 satır TR→AR, 7 satır AR→TR test dışı) | Geniş kelime seti, görsel çağrışım ve tekrar |
+| Fiil ve dilbilgisi | 206 kaynak aile (205 etkin), 779 biçim sorusu, 24 fiil-edat satırı (33 soru), 8 dilbilgisi konusu (40 soru) | Fiil biçimleri, kökler, zamirler ve edatlar |
 | Kısa sureler | Fâtiha, İhlâs, Kevser; 14 ayet, 54 kelime kullanımı, 43 soru | Bağlam içinde öğrenme |
 | Dinleme | Henüz yayımlanmadı | Uzman ve cihaz doğrulamasından sonra sesli öğrenme |
 
-**Durum:** Aşama 1, 2 ve 3 kişisel öğrenme paketleri hazır. Aşama 4 dinleme ön-kabul pilotu hazır; gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Kamuya açık başlangıç uygulaması Fâtiha, İhlâs ve Kevser için özgün dilbilgisi notları ve 43 alıştırma içerir. Özel çalışma paketleri dağıtılmaz. Örnek kartlar mevcut kamuya açık ayet derslerinden türetilmiştir.
+**Durum:** Aşama 1, 2 ve 3 kişisel öğrenme paketleri hazır. Aşama 4 dinleme ön-kabul pilotu hazır; gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Kamuya açık uygulama izinli kelime ve fiil kartlarını, özgün temel dilbilgisi derslerini ve Fâtiha, İhlâs, Kevser için 43 alıştırmayı içerir. Özel çalışma dosyaları ve ses pilotu dağıtılmaz.
 
 ## Neyi hedefliyoruz?
 
@@ -28,9 +28,9 @@ Bu çalışma öğrenenler için ücretsizdir; üyelik, ücretli API veya reklam
 
 Bu öğrenme fikrine temel olan **İlim Talibi** ekibinin *Kur’an-ı Kerim’de En Sık Geçen 500 Kelime (Dilimizde olmayan 275 kelime)* başlıklı çalışmasını saygıyla anıyor, Kur’an Arapçasını öğrenmek isteyenlere sundukları emek ve katkıları için içtenlikle teşekkür ediyoruz.
 
-Özgün kitapçığı [İlim Talibi’nin resmî dosya sayfasından](https://www.ilimtalibi.com/?Id=76296&Syf=5) edinebilir veya [resmî PDF bağlantısından doğrudan açabilirsiniz](https://www.ilimtalibi.com/FileUpload/ks438996/File/kuran_500_kelime_v3_p.pdf). Kaynak, ücretsiz erişimi ve çalışmanın yayılmasını teşvik eder; açık bir yeniden dağıtım veya değiştirme lisansı belirtmez. Kaynağın PDF’si, taranmış sayfaları ve özgün sözcük tabloları bu depoda dağıtılmamaktadır. Bu proje, kaynak sahibinin resmî ürünü değildir.
+Özgün kitapçığı [İlim Talibi’nin resmî dosya sayfasından](https://www.ilimtalibi.com/?Id=76296&Syf=5) edinebilir veya [resmî PDF bağlantısından doğrudan açabilirsiniz](https://www.ilimtalibi.com/FileUpload/ks438996/File/kuran_500_kelime_v3_p.pdf). Kaynak, ücretsiz erişimi ve çalışmanın yayılmasını teşvik eder; açık bir yeniden dağıtım veya değiştirme lisansı belirtmez. Kaynağın özgün PDF dosyası ve taranmış sayfaları burada dağıtılmaz; kaynak bilgileri ayrı etiketlenmiş eğitim kartlarına uyarlanmıştır. Bu proje, kaynak sahibinin resmî ürünü değildir.
 
-**İzin durumu (27 Aralık 2026):** Kelime ve fiil listelerinin Türkçe anlamlarıyla beraber ücretsiz etkileşimli eğitim ve PDF materyallerine uyarlanması için kaynak sahibine iletişim formundan izin talebi gönderildi. Yanıt beklenmektedir. Geniş kaynak listeleri, kitaptan alınmış görseller ve kitapçık dosyası izin kapsamı belirlenene kadar kamuya açık olarak dağıtılmaz.
+**İzin durumu (27 Aralık 2026):** Mehmet Ali Çalgan, İlim Talibi sitesindeki bilgilerin kullanılmasına izin verdi. İzinli eğitim uyarlaması için kendisine ve İlim Talibi ekibine teşekkür ederiz. Orijinal PDF, özel yazışmalar ve özel dosyalar dağıtılmaz. Kaynak içeriğinin hakları yazılım lisansından ayrıdır; bu izin üçüncü taraf içeriğini genel bir açık kaynak lisansına dönüştürmez.
 
 ## Belgeler
 
@@ -46,4 +46,4 @@ Depo, proje belgeleri ve bağımsız hazırlanmış kamuya açık öğrenme uygu
 
 ---
 
-**Arabic Workshop:** A Turkish-first learning-tool project for Qur’anic Arabic, moving from vocabulary practice to grammar, verb families and guided passage analysis. The public starter contains selected original grammar exercises and educational Arabic text; private source materials are not redistributed.
+**Arabic Workshop:** A Turkish-first learning-tool project for Qur’anic Arabic, moving from vocabulary practice to grammar, verb families and guided passage analysis. The public learning app contains permission-based vocabulary and verb study cards, original grammar exercises, and selected passage analysis; original source PDFs and private files are not redistributed.

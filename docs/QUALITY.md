@@ -29,10 +29,18 @@
 - Aşama 2 özel fiil aileleri ve fiil-edat birliktelikleri paketi bağımsız denetimden geçti. Aşama 2 paketine TTS eklenmedi.
 - Aşama 3 Fâtiha, İhlâs ve Kevser özel öğrenme paketlerinin bağımsız denetimleri geçti. Bu kabul, uzman dil doğruluğu veya gerçek cihaz garantisi değildir.
 - Aşama 4 özel dinleme ön-kabul pilotu hazır; bağımsız teknik ve dil örneği denetimleri ile taklit (mock) testleri geçti. Gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı; bu denetimler gerçek cihaz ve uzman kabulünün yerine geçmez. Mevcut öğrenme dosyalarına TTS eklenmedi.
-- Kamuya açık başlangıç yalnız seçilmiş özgün gramer notlarını ve soruları içerir; özel kaynak tabloları, özel HTML/PDF ve ham görseller yayımlanmaz.
+- Kamuya açık uygulama izinli kaynak bilgilerini ve özgün öğretim notlarını ayrı alanlarda içerir; özel HTML/PDF, ham görseller ve özel bilgiler yayımlanmaz.
 
 Uzman incelemesi için ayet yazımı/harekeleri, kelime görevleri, i‘râb, bağlamsal açıklamalar ve 43 soru-cevap anahtarı kontrol edilmelidir. Ses desteği bu sürümde yoktur.
 
 Bu belge hedefler, kabul ölçütleri ve doğrulanan ilerleme durumunu içerir. Doğrulanmamış yetenekler hayata geçirilmiş olarak kabul edilmez.
 
 Kamuya açık uygulamada site dosyaları değiştiğinde çevrimdışı önbellek sürümü de değiştirilir. Chromium testi, üç ekran genişliğinde iki temayı, tüm cevapları ve proje alt yolunda çevrimdışı yenilemeyi kontrol eder.
+
+## Geniş öğrenme modülü
+
+- 340 kelime kartı ve 28 konu; 206 fiil ailesinden 205 etkin, 779 uygun biçim sorusu. Test dışı biçimler etiketlenir; 24 fiil-edat satırından 23 anlam ve 10 bağlam sorusu. 8 dilbilgisi konusu ve 40 çoktan seçmeli soru.
+- Seçilmiş 20 örneğin anlamları ve iç harekeleri Arapça bilen bir kişiyle kontrol edildi; son harekeler dilbilgisi kaynaklarıyla ayrıca değerlendirildi. 6 ses karşıtlığı yalnız teknik/dil örneği ön-kabulünden geçti. Tüm veri için uzman doğruluğu veya insan ses onayı iddia edilmez. Telaffuz ve cihaz kabulü beklenir; TTS eklenmez.
+- Kullanım izni 27 Aralık 2026 tarihinde verilmiştir; orijinal PDF, özel yazışma veya kişisel bilgi yayımlanmaz.
+
+- 340 kelimenin tamamı katalogda korunur. 23 anlam/bağlam çatışmalı kart iki yönde; Türkçe karşılığı çakışan diğer 21 satır ters yönde, aynı Arapça biçime farklı anlam verilen 7 satır da Arapçadan Türkçeye test dışıdır. Kalan 606 kaynak odaklı öz değerlendirme, tek geçerli çeviri veya tam uzman onayı değildir. Öğrenme/denetim notu cevapta kaynak karşılığından ayrı gösterilir.

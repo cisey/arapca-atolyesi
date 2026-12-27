@@ -20,7 +20,7 @@ Bu kaynağı hazırlayan ve Arapça öğrenimini kolaylaştırmak için emek ver
 
 Kitapçık ücretsiz erişimi ve çalışmanın yayılmasını teşvik eder. İncelenen kapak, önsöz ve resmî indirme sayfasında, içeriğin yeniden yayımlanmasına veya değiştirilmesine izin veren açık bir lisans tespit edilmemiştir. Ücretsiz indirme imkânı tek başına kapsamlı yeniden dağıtım lisansı değildir.
 
-- Özgün PDF, taranmış sayfalar, kaynak tabloları ve toplu veri çıkarımları depoya eklenmez.
+- Özgün PDF, taranmış sayfalar ve özel dosyalar depoya eklenmez. İzinli kaynak bilgileri eğitim veri modülünde kaynak ve öğretim notları ayrılarak kullanılır.
 - Öğrenen kişi özgün kitapçığı resmî bağlantıdan kendisi edinir ve yerel çalışma alanında kullanır.
 - Kamusal eğitim içerikleri bağımsız hazırlanır. Kaynaktan belirli bir veri veya tabloyu yeniden kullanmak gerekirse, kapsamı ve kullanım izni önceden doğrulanır.
 - Yazılım lisansı ile kaynak içeriklerin hakları birbirinden ayrılır.
@@ -34,9 +34,13 @@ Bir eğitim maddesinde kaynak anlamı, öğretim amaçlı açıklama ve standart
 ## Kamuya açık başlangıç uygulaması
 
 - Fâtiha 1–7, İhlâs 112:1–4 ve Kevser 108:1–3 için standart Arapça öğretim yazımı, Diyanet Kur’an Platformu ile metin ve University of Leeds Quranic Arabic Corpus ile gramer karşılaştırması temelinde kullanılır. Özel mushaf yazımı/işaretleri, üçüncü taraf açıklamaları ve kaynak kitaptan alıntı tablolar yayımlanmaz.
-- Türkçe gramer notları ve 43 alıştırma bağımsız öğretim açıklamalarıdır; resmî meal veya tefsir değildir. Kaynak kitaptaki sıralı kelime ve fiil ailesi listeleri, özel referansları, PDF/HTML, görseller ve ses pilotu kamuya açık uygulamaya dahil edilmez.
+- Türkçe gramer notları ve 43 alıştırma bağımsız öğretim açıklamalarıdır; resmî meal veya tefsir değildir. Kaynak kelime ve fiil bilgileri izinli ayrı öğrenme modülünde sunulur; özel referanslar, özgün PDF/HTML dosyaları, taranmış görseller ve ses pilotu kamuya dahil edilmez.
 - Diyanet ve Leeds bağlantıları ders sitesinde yer alır. Uzman dil ve telaffuz doğrulaması tamamlanana kadar açıkça belirtilen öğrenme amaçlı başlangıç sürümüdür.
 
-## İzin talebi
+## Kullanım izni ve teşekkür
 
-27 Aralık 2026 tarihinde İlim Talibi iletişim formu üzerinden ücretsiz etkileşimli kelime/fiil çalışmaları ve yazdırılabilir eğitim materyalleri için kullanım izni istendi. Yanıt beklenmektedir; bu bir izin veya ortaklık beyanı değildir. Yeni dört örnek kart mevcut kamuya açık Fâtiha dersinin sözcüklerinden türetilmiştir, kitapçığın tablolarından aktarım değildir.
+27 Aralık 2026 tarihinde Mehmet Ali Çalgan, İlim Talibi sitesindeki bilgilerin kullanılmasına izin vermiştir. Bu kapsamda 340 kelime kartı, 206 fiil ailesi (205 etkin; işaretli alanlar test dışı) ve 24 fiil-edat satırı eğitim amaçlı uyarlanmıştır. Kaynağın anlamı ile özgün öğretim notları ayrı tutulur. Kaynağın önsözünde anılan önceki referansların haklarına saygı duyulur. Bu izin, üçüncü taraf içeriklerinin genel bir yazılım lisansı altında yeniden lisanslanması anlamına gelmez. Orijinal PDF yalnız resmi bağlantı üzerinden erişilir.
+
+## Ek dilbilgisi başvuruları
+
+Temel dilbilgisi açıklamalarında Michigan State University [Elementary Arabic I](https://openbooks.lib.msu.edu/arb101/open/download?type=pdf#page=59), [Elementary Arabic II](https://openbooks.lib.msu.edu/elemarabicll/open/download?type=print_pdf#page=89), [Quranic Arabic Corpus: fiil kipleri](https://corpus.quran.com/documentation/mood.jsp) ve [Madinah Arabic: çoğul uyumu](https://madinaharabic.com/free-content/grammar/lesson-17/part-2) başvuru kaynaklarıdır. Fiil-edat bağlam notlarında [Arap Dil Akademisi](https://www.arabicacademy.gov.eg/) sözlük başvuruları kullanılmıştır. Örnekler özgün öğrenme örnekleridir; bu sitelerin metinleri kopyalanmamıştır.

@@ -10,6 +10,7 @@
 | Dosya | `kuran_500_kelime_v3_p.pdf` |
 | İncelenen yerel nüsha | 56 PDF sayfası |
 | Resmî kaynak | [İlim Talibi – Kur’an dosyaları](https://www.ilimtalibi.com/?Id=76296&Syf=5) |
+| Özgün PDF (kaynak sitesinde) | [Resmî PDF bağlantısı](https://www.ilimtalibi.com/FileUpload/ks438996/File/kuran_500_kelime_v3_p.pdf) |
 
 Dosya adındaki `v3` bir sürüm işareti olmakla birlikte eser içinde ayrıntılı bir baskı beyanı tespit edilmemiştir. Yerel PDF’nin belge bilgisi de 13 Aralık 2012 tarihini ve “ilimtalibi” hazırlayan bilgisini gösterir.
 

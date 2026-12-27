@@ -15,7 +15,7 @@ Kur’an Arapçasını öğrenmek için kelime çalışmasını temel dilbilgisi
 
 Bu öğrenme fikrine temel olan **İlim Talibi** ekibinin *Kur’an-ı Kerim’de En Sık Geçen 500 Kelime (Dilimizde olmayan 275 kelime)* başlıklı çalışmasını saygıyla anıyor, Kur’an Arapçasını öğrenmek isteyenlere sundukları emek ve katkıları için içtenlikle teşekkür ediyoruz.
 
-Özgün kitapçığı [İlim Talibi’nin resmî dosya sayfasından](https://www.ilimtalibi.com/?Id=76296&Syf=5) edinebilirsiniz. Kaynağın PDF’si, taranmış sayfaları ve özgün sözcük tabloları bu depoda dağıtılmamaktadır. Bu proje, kaynak sahibinin resmî ürünü değildir.
+Özgün kitapçığı [İlim Talibi’nin resmî dosya sayfasından](https://www.ilimtalibi.com/?Id=76296&Syf=5) edinebilir veya [resmî PDF bağlantısından doğrudan açabilirsiniz](https://www.ilimtalibi.com/FileUpload/ks438996/File/kuran_500_kelime_v3_p.pdf). Kaynak, ücretsiz erişimi ve çalışmanın yayılmasını teşvik eder; açık bir yeniden dağıtım veya değiştirme lisansı belirtmez. Kaynağın PDF’si, taranmış sayfaları ve özgün sözcük tabloları bu depoda dağıtılmamaktadır. Bu proje, kaynak sahibinin resmî ürünü değildir.
 
 ## Belgeler
 

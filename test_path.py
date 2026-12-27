@@ -29,6 +29,18 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
    for m,n in [('vocab',340),('verbs',206),('edat',24)]:
     page.locator(f'[data-module="{m}"]').click()
     assert page.locator('#counts').inner_text().startswith(f'1 / {n} kart')
+   # Browser fragment change must update displayed module even without reload.
+   page.locator('[data-module="verbs"]').click()
+   page.evaluate("location.hash='vocab'")
+   page.wait_for_function('moduleName==="vocab"')
+   assert page.locator('#counts').inner_text().startswith('1 / 340 kart')
+   page.evaluate("location.hash='study-card'")
+   page.wait_for_function('location.hash==="#study-card"')
+   assert page.evaluate('moduleName')=='vocab'
+   page.goto(base+'course.html#verbs');page.wait_for_function('moduleName==="verbs"')
+   page.evaluate("location.hash='grammar'");page.wait_for_function('moduleName==="grammar"')
+   assert page.locator('#counts').inner_text().startswith('1 / 8 kart')
+   page.goto(base+'index.html');page.evaluate("location.hash='lesson'");page.wait_for_url(base+'sureler.html#lesson')
    page.goto(base+'dilbilgisi.html#grammar')
    assert page.locator('#modules button:visible').count()==1
    assert page.locator('#counts').inner_text().startswith('1 / 8 kart')

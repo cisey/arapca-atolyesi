@@ -61,3 +61,5 @@ Kamuya açık uygulamada site dosyaları değiştiğinde çevrimdışı önbelle
 - 1.443 etkin kimlik mevcut denetlenmiş soru motorundan türetildi; test birebir eşleşmeyi kontrol eder. Eski/etkin olmayan kimlikler ve geçersiz takvim tarihleri sayaç/test dışıdır, eski kaynak ve dosya verileri silinmez.
 - Dolu/engelli tarayıcı depolamasında hemen uyarı; tamamlanmış dersin kalıcı kaydedildiği söylenmez. Günlük yalnız tarayıcıda yerel saklanır; kota ve tarayıcı veri temizleme riski vardır, hesap eşitlemesi veya otomatik silme yok.
 - Eski ince bağlantılar da yönlenir; yarım ders açıkça eksik gösterilir; bütün mevcut testler tekrar geçti.
+
+- Aynı sayfa içindeki eski/yenilenen hash bağlantısı doğru modüle geçer; karta kaydırma bağlantısı modülü değiştirmez.

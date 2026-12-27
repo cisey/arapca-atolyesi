@@ -3,10 +3,11 @@ document.addEventListener("DOMContentLoaded",()=>{
  const p=window.ArapcaPath;if(!p)return;const file=location.pathname.split("/").pop();
  const originalSet=mark.set.bind(mark);const allQuestions=()=>["vocab","verbs","edat","grammar"].flatMap(m=>D[m].flatMap(c=>questions(m,c)));
  const persistIds=new Set(allQuestions().map(q=>q.id));mark.set=(id,ok)=>{if(persistIds.has(id))p.record(id,ok);return originalSet(id,ok)};
- if(file==="kelimeler.html"||file==="dilbilgisi.html"){
-  const enabled=file==="kelimeler.html"?["vocab","verbs","edat"]:["grammar"];document.querySelectorAll("#modules button").forEach(b=>b.hidden=!enabled.includes(b.dataset.module));if(!enabled.includes(moduleName))selectModule(enabled[0]);const filters=document.querySelector(".path-filter-details");if(filters)filters.open=matchMedia("(min-width: 1000px)").matches;return
+ if(["kelimeler.html","dilbilgisi.html","course.html"].includes(file)){
+  const enabled=file==="kelimeler.html"?["vocab","verbs","edat"]:file==="dilbilgisi.html"?["grammar"]:["vocab","verbs","edat","grammar"];
+  function routeModule(){const target=location.hash.slice(1);if(enabled.includes(target)&&moduleName!==target){selectModule(target)}else if(["vocab","verbs","edat","grammar"].includes(target)&&!enabled.includes(target)){selectModule(enabled[0])}}
+  document.querySelectorAll("#modules button").forEach(b=>b.hidden=!enabled.includes(b.dataset.module));if(!enabled.includes(moduleName))selectModule(enabled[0]);window.addEventListener("hashchange",routeModule);const filters=document.querySelector(".path-filter-details");if(filters)filters.open=matchMedia("(min-width: 1000px)").matches;return
  }
- if(file==="course.html")return;
  if(file!=="tekrar.html"&&file!=="gunluk.html")return;
  // Keep the already-tested renderer, source notes and exclusion logic intact.
  // Custom controllers replace only navigation and selection, never the questions.

@@ -2,6 +2,7 @@ import argparse, collections, hashlib, html, json, os, re, subprocess, unicodeda
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
+from generate_vocab_booklet import build_vocab_booklet
 P=argparse.ArgumentParser()
 P.add_argument('--repo',default=str(Path(__file__).resolve().parents[1]))
 P.add_argument('--ref',default='HEAD')
@@ -71,24 +72,6 @@ h2{font-size:12pt;color:#27725b;margin:2mm 0 1mm}.quiz{font-size:9.3pt;line-heig
 '''
 pages={}
 def doc(name,p):pages[name]=p
-# vocabulary - teaching side explicit, review items stay clearly marked
-pv=[]
-for i,g in enumerate(D['vocabGroups'],1):
- rows=[c for c in D['vocab'] if c['group']==g['id']]; cards=[]
- for c in rows:
-  status='İki yönde test dışı · anlam/bağlam incelemesi' if c['id'] in review else ' / '.join(v for v in ('Türkçe → Arapça test dışı' if r_counts[trlower(c['tr'].strip())]>1 else '', 'Arapça → Türkçe test dışı' if len(ar_mean[key(c['ar'])])>1 else '') if v)
-  gloss=c.get('sourceGloss') or 'Kaynakta Türkçe karşılık yok.'
-  learn=c.get('learningCounterpart') or (c['tr'] if c['tr']!=gloss else '')
-  b=f'<div class="card-head"><span class="card-id">{E(c["id"])} · s. {c["page"]-5}</span>{ar(c["ar"])}</div>'
-  # Source-only values labelled, not foregrounded as sole learning translation
-  b+=para('Öğrenme:',learn,'label')+para('Kaynak:',gloss)
-  if c.get('sourceAr') and c['sourceAr']!=c['ar']: b+=para('Kaynak yazımı:',c['sourceAr'])
-  b+=para('Dikkat:',status,'warning')+para('Bağlam/yazım:',c.get('learningNote'))
-  if c['id'] not in review and not c.get('addedName'):b+=para('Çağrışım:',c.get('mnemonic'))
-  if not c.get('addedName'):b+=para('Not:',c.get('note'))
-  cards.append(f'<article data-id="{E(c["id"])}" class="card{" review" if status else ""}">{b}</article>')
- pv.append(sheet(g['topic'],g['category']+' · '+str(len(rows))+' kart', '<div class="legend">Kaynak karşılığı ile öğrenme notu ayrı gösterilir. Çağrışım doğrudan çeviri değildir. İşaretli kartları ilgili yönde ezber/test için kullanma.</div><div class="vgrid">'+''.join(cards)+'</div>',i,28,'vocab'))
-doc('kelime-kartlari',pv)
 labels={'past':'Mâzi','present':'Muzâri','imperative':'Emir','agent':'İsm-i fâil','masdar':'Mastar'}
 pp=[];eligible_count=0
 for i,p in enumerate(sorted({c['page'] for c in D['verbs']}),1):
@@ -154,6 +137,7 @@ with sync_playwright() as p:
  if not chrome and os.name=='nt':
   candidate=Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe');chrome=str(candidate) if candidate.exists() else None
  browser=p.chromium.launch(executable_path=chrome,headless=True,args=['--host-resolver-rules=MAP * ~NOTFOUND'])
+ vocab_card_pages=build_vocab_booklet(D,browser,out)
  for name,sheets in pages.items():
   content='<!doctype html><html lang="tr"><meta charset="utf-8"><title>Arapça Atölyesi · '+name+'</title><style>'+CSS+'</style><body>'+''.join(sheets)+'</body></html>'
   (out/(name+'.html')).write_text(content,encoding='utf-8')
@@ -177,4 +161,4 @@ manifest=[]
 for name,title in titles.items():
     path=out/(name+'.pdf');b=path.read_bytes()
     manifest.append({'file':path.name,'title':title,'pages':len(PdfReader(path).pages),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
-(out/'manifest.json').write_text(json.dumps({'sourceBlobSha':source,'documents':manifest},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(out/'manifest.json').write_text(json.dumps({'sourceBlobSha':source,'documents':manifest,'vocabCardPages':vocab_card_pages},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

@@ -1,11 +1,11 @@
 """Public PDF asset integrity, navigation, and local download regression."""
-import functools, hashlib, http.server, json, os, re, threading
+import functools, hashlib, http.server, json, os, re, threading, unicodedata
 from pathlib import Path
 from pypdf import PdfReader
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
 manifest=json.loads((ROOT/'pdf/manifest.json').read_text(encoding='utf-8'))
-expected={'kelime-kartlari.pdf':28,'temel-dilbilgisi.pdf':8,'fiil-aileleri.pdf':19,'fiil-edat.pdf':3,'fatiha.pdf':7,'ihlas-kevser.pdf':7}
+expected={'kelime-kartlari.pdf':31,'temel-dilbilgisi.pdf':8,'fiil-aileleri.pdf':19,'fiil-edat.pdf':3,'fatiha.pdf':7,'ihlas-kevser.pdf':7}
 docs=manifest['documents']
 assert {x['file']:x['pages'] for x in docs}==expected
 assert {p.name for p in (ROOT/'pdf').glob('*.pdf')}==set(expected)
@@ -23,14 +23,37 @@ for d in docs:
  assert not re.search(r'(?i)(?:libfile_|file:///|[CD]:\\Users\\|@gmail\.com|@outlook\.com|private-review)',text+str(reader.metadata))
  for x in reader.pages:
   assert abs(float(x.mediabox.width)-595.28)<2 and abs(float(x.mediabox.height)-841.89)<2
-  assert 'Öğrenme amaçlı' in x.extract_text()
+  if d['file']!='kelime-kartlari.pdf': assert 'Öğrenme amaçlı' in x.extract_text()
   for a in x.get('/Annots',[]):
    obj=a.get_object();uri=obj.get('/A',{}).get('/URI','')
-   assert uri.startswith(('https://www.ilimtalibi.com/','https://cisey.github.io/arapca-atolyesi/')),uri
- for name,key in [('kelime-kartlari.pdf','vocab'),('fiil-aileleri.pdf','verbs'),('fiil-edat.pdf','edat')]:
+   if obj.get('/Dest') is not None:
+    assert d['file']=='kelime-kartlari.pdf' and obj['/Dest'] in reader.named_destinations
+   else: assert uri.startswith(('https://www.ilimtalibi.com/','https://cisey.github.io/arapca-atolyesi/')),uri
+ for name,key in [('fiil-aileleri.pdf','verbs'),('fiil-edat.pdf','edat')]:
   if d['file']==name:
    assert all(text.count(x['id'])==1 for x in data[key])
-assert sum(x['bytes'] for x in docs)<2_000_000
+ assert d['bytes']<5_000_000
+ if d['file']=='kelime-kartlari.pdf':
+  cover=reader.pages[0].extract_text()
+  assert 'Kur’an’da' in cover and 'Kelime Çalışma Kartları' in cover and '340' not in cover
+  expected_pages=[{'page':i,'group':g['id'],'ids':[c['id'] for c in data['vocab'] if c['group']==g['id']]} for i,g in enumerate(data['vocabGroups'],3)]
+  assert manifest['vocabCardPages']==expected_pages
+  assert len({k for x in expected_pages for k in x['ids']})==340
+  assert not any(c['id'] in text for c in data['vocab'])
+  assert len(reader.pages[1]['/Annots'])==29 and len(reader.pages[-1]['/Annots'])==4
+  dests={str(a.get_object()['/Dest']) for a in reader.pages[1]['/Annots']}
+  assert dests=={'/'+g['id'] for g in data['vocabGroups']}|{'/source'}
+  for xp in expected_pages:
+   idx=xp['page']-1
+   dst=reader.named_destinations['/'+xp['group']]
+   assert reader.get_destination_page_number(dst)==idx
+   pagetxt=reader.pages[idx].extract_text()
+   assert f"{len(xp['ids'])} kart" in pagetxt and f"{idx+1:02d} / 31" in pagetxt
+   assert 'Kaynak ve teşekkür' not in pagetxt and 'Kullanım izni:' not in pagetxt
+  assert reader.get_destination_page_number(reader.named_destinations['/source'])==30
+  final=reader.pages[-1].extract_text()
+  assert 'İlim Talibi' in final and 'uzman denetimi henüz' in final and '500 kelimenin tamamı anlamına gelmez' in final
+assert sum(x['bytes'] for x in docs)<5_500_000
 lessons=json.loads((ROOT/'lessons.js').read_text(encoding='utf-8').removeprefix('const LESSONS = ').strip().removesuffix(';'))
 for name,rows in [('temel-dilbilgisi.pdf',data['grammar']),('fatiha.pdf',lessons[:7]),('ihlas-kevser.pdf',lessons[7:])]:
  for page,row in zip(PdfReader(ROOT/'pdf'/name).pages,rows,strict=True):
@@ -85,4 +108,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
    cx.close()
   browser.close()
  srv.shutdown()
-print('6 PDFs, 72 A4 sheets, source hashes/IDs and local assets verified.')
+print('6 PDFs, 75 pages; source hashes, manifest card coverage, internal destinations and local assets verified.')

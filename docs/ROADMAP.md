@@ -7,8 +7,9 @@ Yerelde kullanılan V5 kişisel kelime çalışma aracından edinilen deneyim, b
 ## Güncel durum
 
 - **Aşama 1 — özel öğrenme paketi hazır:** 8 konu, harekeli 28 bağımsız örnek, 40 üç seçenekli alıştırma ve 8 A4 sayfası. Bağımsız kontrolde 40 cevap anahtarı, çevrimdışı çalışma, mobil/masaüstü tarayıcı yerleşimi ve Arapça sağdan sola gösterim doğrulandı. Bu, gerçek telefon veya kusursuz dil doğruluğu garantisi değildir.
-- **Aşama 2 — sürüyor:** Fiil aileleri için kaynak envanteri oluşturuluyor ve ilk öğrenme grubu kontrollü hazırlanıyor. Fiil-edat birliktelikleri sırada.
-- **Aşama 3 ve 4 — planlandı:** Kısa ayet çözümlemeleri ve yalnızca doğrulanmış Arapça dinleme desteği.
+- **Aşama 2 — özel öğrenme paketi hazır:** Envanterde 206 kaynak fiil ailesi, çalışma kapsamında 205 etkin aile, 1.030 biçim alanı ve 779 soru bulunur. PDF çıktı 19 sayfadır. Ayrıca fiil-edat birliktelikleri için 24 satır ve 33 soru hazırlandı. Bağımsız denetim geçti. Dinleme desteği Aşama 4 için planlandı.
+- **Aşama 3 — Fâtiha pilotu başladı:** Kısa ayet çözümlemeleri için sözcük, kök, işlev ve bağlama uygun anlamı ayrı ele alan kontrollü pilot hazırlanıyor; tamamlanmış kabul edilmez.
+- **Aşama 4 — planlandı:** Yalnızca doğrulanmış Arapça dinleme desteği.
 
 Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, toplu kaynak verileri ve kişisel bilgiler bu kamusal depoda paylaşılmamıştır. Depo yalnızca proje belgelerini içerir; kamusal web uygulaması yayını değildir.
 
@@ -44,4 +45,4 @@ Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, topl
 
 Her aşama ayrı bir değişiklik paketi olarak hazırlanır; önce kaynak ve Arapça uzmanlık kontrolü, ardından otomatik testler, mobil/masaüstü ve çift yönlü yazım doğrulaması yapılır. Kullanıcı onayı verilmeden yayına geçilmez. Hedef ücretsiz, çevrimdışı ve hesap gerektirmeyen öğrenme aracıdır; zorunlu ücretli API, takip veya dışarıya kişisel veri gönderimi planlanmamaktadır.
 
-Sonraki adım: Aşama 2 fiil ailelerinin kaynak envanterini ve ilk kontrollü çalışma grubunu tamamlamak; ardından fiil-edat birlikteliklerine geçmek.
+Sonraki adım: Aşama 3 Fâtiha pilotunu hazırlamak ve bağımsız denetimden geçirmek.

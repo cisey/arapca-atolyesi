@@ -44,3 +44,7 @@ Bir eğitim maddesinde kaynak anlamı, öğretim amaçlı açıklama ve standart
 ## Ek dilbilgisi başvuruları
 
 Temel dilbilgisi açıklamalarında Michigan State University [Elementary Arabic I](https://openbooks.lib.msu.edu/arb101/open/download?type=pdf#page=59), [Elementary Arabic II](https://openbooks.lib.msu.edu/elemarabicll/open/download?type=print_pdf#page=89), [Quranic Arabic Corpus: fiil kipleri](https://corpus.quran.com/documentation/mood.jsp) ve [Madinah Arabic: çoğul uyumu](https://madinaharabic.com/free-content/grammar/lesson-17/part-2) başvuru kaynaklarıdır. Fiil-edat bağlam notlarında [Arap Dil Akademisi](https://www.arabicacademy.gov.eg/) sözlük başvuruları kullanılmıştır. Örnekler özgün öğrenme örnekleridir; bu sitelerin metinleri kopyalanmamıştır.
+
+## Seçili bağlam notlarının başvuruları
+
+İstisna ve koşul, zaman/olumsuzluk, sınırlama ve benzetme edatlarının örnek bağlamları için Quranic Arabic Corpus: [10:98](https://corpus.quran.com/wordbyword.jsp?chapter=10&verse=98), [49:14](https://corpus.quran.com/wordbyword.jsp?chapter=49&verse=14), [24:21](https://corpus.quran.com/translation.jsp?chapter=24&verse=21), [21:108](https://corpus.quran.com/wordbyword.jsp?chapter=21&verse=108), [5:32](https://corpus.quran.com/treebank.jsp?chapter=5&token=22&verse=32), [2:30](https://corpus.quran.com/wordbyword.jsp?chapter=2&verse=30), [110:1](https://corpus.quran.com/wordbyword.jsp?chapter=110&verse=1). Bu kaynaklar bağlam örneğidir; açıklamalar resmi meal değildir.

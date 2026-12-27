@@ -1,5 +1,5 @@
-const CACHE = "arapca-public-v9";
-const ASSETS = ["./", "./index.html", "./style.css", "./lessons.js", "./app.js","./course.html","./course.css","./course-data.js","./course.js","./view.js","./downloads.js"];
+const CACHE = "arapca-public-v12";
+const ASSETS = ["./", "./index.html", "./style.css", "./lessons.js", "./app.js","./course.html","./course.css","./course-data.js","./course.js","./view.js","./downloads.js","./path.css","./path-active-ids.js","./path-common.js","./path-home.js","./path-course.js","./legacy-route.js","./kelimeler.html","./dilbilgisi.html","./tekrar.html","./sureler.html","./gunluk.html","./pdf-notlari.html","./kaynaklar.html"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
 });

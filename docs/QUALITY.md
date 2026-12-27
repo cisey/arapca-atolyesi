@@ -46,3 +46,20 @@ Kamuya açık uygulamada site dosyaları değiştiğinde çevrimdışı önbelle
 - 340 kelimenin tamamı katalogda korunur. 31 anlam/bağlam çatışmalı kart iki yönde; Türkçe karşılığı çakışan diğer 21 satır ters yönde, aynı Arapça biçime farklı anlam verilen 6 diğer satır da Arapçadan Türkçeye test dışıdır. Kalan 591 kaynak odaklı öz değerlendirme, tek geçerli çeviri veya tam uzman onayı değildir. Öğrenme/denetim notu cevapta kaynak karşılığından ayrı gösterilir.
 
 - Bağlam incelemesinde istisna, koşul, sınırlama, benzetme, zaman ve olumsuzluk edatları için kaynak karşılıkları korunarak ayrı öğrenme notları genişletildi. İşaret ve ilgi zamirlerinin dişil tekil ve insan dışı çoğul uyumu, uygun ters yön sorularında açıkça belirtilir. Bu seçili düzeltmeler tüm sözlüğün uzman onayı anlamına gelmez.
+
+## Öğrenme yolu pilotu: 27 Aralık 2026
+
+- Mevcut denetimli veri ve soru motorları aynen muhafaza edildi (course-data.js, course.js, lessons.js; PDF manifestiyle eşleşir).
+- 320/390/1366 px, açık/koyu tema; bütün yeni sayfalar, eski dört ana sayfa rotası, mevcut course.html, altı PDF bağlantısı ve çevrimdışı kullanım.
+- Yerel Chrome: 578 kart, 1.443 uygun soru, 14 ayet, 43 sure sorusu, altı PDF/72 A4; mevcut testler başarılı. Yeni günlük ders, tekrar kaydı, aynı gün tekrar, 1/3/7 gün aralığı, yanlış yanıt ve kelime→fiil→edat→bitiş sınırları test edildi.
+- Soru politikası değişmedi; uzman/telaffuz doğrulaması ve fiziksel telefon testi ayrı. Günlük dersleri tamamlayınca bir sonraki ders açılır; modüller kilitlenmez. Tekrar verisi yalnız tarayıcıda kalır.
+- Sürümü yükseltilen service worker mevcut worker yaşam döngüsünü korur; eski açık sekmeler kapatıldığında güncelleme etkinleşir. Gerçek canlı yayın ayrı teyit edilir.
+
+### Bağımsız inceleme düzeltmeleri
+
+- Eski (v1) tam durum yazımı iki açık sekmenin birbirinin cevaplarını silebildiği için kaldırıldı. Yeni v2 olay günlüğünde her yanıt ve biten ders ayrı, benzersiz tarayıcı anahtarıyla kaydedilir; eski v1 geçerli kayıtları okunur ama değiştirilmez. Aynı gün ve ayrı gün cevapları deterministik tarihle işlenir, tamamlanan ders sayacı geriye düşmez. Başka sekmeden gelen kayıtlar görünümü günceller.
+- 1.443 etkin kimlik mevcut denetlenmiş soru motorundan türetildi; test birebir eşleşmeyi kontrol eder. Eski/etkin olmayan kimlikler ve geçersiz takvim tarihleri sayaç/test dışıdır, eski kaynak ve dosya verileri silinmez.
+- Dolu/engelli tarayıcı depolamasında hemen uyarı; tamamlanmış dersin kalıcı kaydedildiği söylenmez. Günlük yalnız tarayıcıda yerel saklanır; kota ve tarayıcı veri temizleme riski vardır, hesap eşitlemesi veya otomatik silme yok.
+- Eski ince bağlantılar da yönlenir; yarım ders açıkça eksik gösterilir; bütün mevcut testler tekrar geçti.
+
+- Aynı sayfa içindeki eski/yenilenen hash bağlantısı doğru modüle geçer; karta kaydırma bağlantısı modülü değiştirmez.

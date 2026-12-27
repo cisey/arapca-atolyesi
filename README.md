@@ -2,11 +2,15 @@
 
 Kur’an Arapçasını öğrenmek için kelime çalışmasını temel dilbilgisi, fiil biçimleri ve kısa ayet çözümlemeleriyle birleştiren, Türkçe odaklı kişisel öğrenme araçları projesi.
 
-[**Canlı uygulamayı aç →**](https://cisey.github.io/arapca-atolyesi/) · [Kelime kartları](https://cisey.github.io/arapca-atolyesi/course.html#vocab) · [Kaynak ve teşekkür](SOURCES.md)
+[**Canlı uygulamayı aç →**](https://cisey.github.io/arapca-atolyesi/) · [Kelime kartları](https://cisey.github.io/arapca-atolyesi/kelimeler.html#vocab) · [Kaynak ve teşekkür](SOURCES.md)
 
 Bu çalışma öğrenenler için ücretsizdir; üyelik, ücretli API veya reklam gerektirmez. Öğrenme hedefi, Arapça biçimleri Türkçe açıklamalarla fark etmek ve bildiğimiz kelimeleri ayetlerde tanımaktır.
 
 ## Öğrenme yolumuz
+
+Arayüz, [ortak tasarım standardı v1.0](https://github.com/cisey/cisey/blob/main/DESIGN_SYSTEM.md) ilkelerini izler; öğrenmeye özgü Arapça yazım, yeşil palet ve okunaklı kartlar korunur.
+
+Ana sayfa yol haritasını gösterir. Dört ayrı bölüm (Kelimeler, Dilbilgisi, Tekrar ve Sure çalışmaları), günlük kısa ders ve PDF kütüphanesi birbirine bağlanır. Çalışılan soruların tekrar durumu yalnız ilgili tarayıcıda, projeye özel yerel anahtar ile tutulur. Kurallar ve kaynak kartları değişmeden, cevaplar mevcut denetlenmiş soru üreticisini kullanır. Eski course.html ve PDF bağlantıları korunur; eski ana sayfa bağlantıları ilgili yeni sayfaya yönlenir. Arapça telaffuz doğrulaması tamamlanmadığı için ses eklenmemiştir.
 
 | Bölüm | Kamuya açık durum | Hedef |
 |---|---|---|
@@ -50,7 +54,7 @@ Depo, proje belgeleri ve bağımsız hazırlanmış kamuya açık öğrenme uygu
 
 ## PDF çalışma notları
 
-Üst menüdeki PDF düğmesinden veya ana sayfadaki PDF bölümünden 6 özgün, güncel A4 çalışma notu indirilebilir. Bunlar izinli eğitim uyarlamalarıdır; kaynak kitabın orijinali/taraması değildir. İndirme çevrimiçi yapılır, indirilen dosyalar çevrimdışı kullanılabilir.
+Üst menüdeki PDF düğmesinden veya PDF kütüphanesinden 6 özgün, güncel A4 çalışma notu indirilebilir. Bunlar izinli eğitim uyarlamalarıdır; kaynak kitabın orijinali/taraması değildir. İndirme çevrimiçi yapılır, indirilen dosyalar çevrimdışı kullanılabilir.
 
 ### PDF üretimi
 

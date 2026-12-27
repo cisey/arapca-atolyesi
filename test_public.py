@@ -25,13 +25,13 @@ with sync_playwright() as p:
         errors=[]; requests=[]
         page.on('pageerror', lambda e:errors.append(str(e)))
         page.on('request', lambda req:requests.append(req.url))
-        page.goto((ROOT/'index.html').as_uri())
+        page.goto((ROOT/'sureler.html').as_uri())
         page.locator('.ayah').wait_for()
         assert page.locator('html').get_attribute('lang')=='tr'
         for theme in ('light','dark'):
             if theme=='dark': page.locator('#theme').click()
             assert page.locator('html').get_attribute('data-theme')==theme
-            assert page.locator('.path-card').count()==4
+            assert page.locator('.path-sidebar a').count()==7
             assert page.locator('.flash').count()==4
             for card in page.locator('.flash').all():
                 assert not card.locator('p').is_visible()
@@ -97,7 +97,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
         ctx=browser.new_context(viewport={'width':390,'height':860},color_scheme='light')
         page=ctx.new_page()
         # Test project subpath and actual offline reload.
-        page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/')
+        page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/sureler.html')
         page.wait_for_function('navigator.serviceWorker.controller !== null')
         ctx.set_offline(True)
         page.reload()

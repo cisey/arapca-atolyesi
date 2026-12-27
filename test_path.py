@@ -1,0 +1,130 @@
+"""Learning path: real pages, legacy routes, existing question policy, persistence and offline."""
+from pathlib import Path
+import functools,http.server,threading,os
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parent
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT.parent))) as srv:
+ threading.Thread(target=srv.serve_forever,daemon=True).start()
+ base=f'http://127.0.0.1:{srv.server_port}/{ROOT.name}/'
+ with sync_playwright() as p:
+  chrome=os.environ.get('CHROME_PATH')
+  if not chrome and os.name=='nt':
+   c=Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe');chrome=str(c) if c.exists() else None
+  b=p.chromium.launch(executable_path=chrome,headless=True)
+  for width in (320,390,1366):
+   ctx=b.new_context(viewport={'width':width,'height':900},color_scheme='light')
+   page=ctx.new_page();errors=[];requests=[]
+   page.on('pageerror',lambda e: errors.append(str(e)));page.on('request',lambda r:requests.append(r.url))
+   page.goto(base);page.wait_for_function('navigator.serviceWorker.controller!==null')
+   for theme in ('light','dark'):
+    if page.locator('html').get_attribute('data-theme')!=theme:page.locator('#theme').click()
+    for file in ('index.html','kelimeler.html#vocab','dilbilgisi.html#grammar','tekrar.html','sureler.html','pdf-notlari.html','kaynaklar.html','gunluk.html'):
+     page.goto(base+file);page.locator('#theme').wait_for()
+     assert page.locator('html').get_attribute('data-theme')==theme
+     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,theme,file)
+   page.goto(base+'kelimeler.html#vocab');page.locator('#study-card .card-ar').wait_for()
+   assert page.locator('#modules button:visible').count()==3
+   for m,n in [('vocab',340),('verbs',206),('edat',24)]:
+    page.locator(f'[data-module="{m}"]').click()
+    assert page.locator('#counts').inner_text().startswith(f'1 / {n} kart')
+   # Browser fragment change must update displayed module even without reload.
+   page.locator('[data-module="verbs"]').click()
+   page.evaluate("location.hash='vocab'")
+   page.wait_for_function('moduleName==="vocab"')
+   assert page.locator('#counts').inner_text().startswith('1 / 340 kart')
+   page.evaluate("location.hash='study-card'")
+   page.wait_for_function('location.hash==="#study-card"')
+   assert page.evaluate('moduleName')=='vocab'
+   page.goto(base+'course.html#verbs');page.wait_for_function('moduleName==="verbs"')
+   page.evaluate("location.hash='grammar'");page.wait_for_function('moduleName==="grammar"')
+   assert page.locator('#counts').inner_text().startswith('1 / 8 kart')
+   page.goto(base+'index.html');page.evaluate("location.hash='lesson'");page.wait_for_url(base+'sureler.html#lesson')
+   page.goto(base+'dilbilgisi.html#grammar')
+   assert page.locator('#modules button:visible').count()==1
+   assert page.locator('#counts').inner_text().startswith('1 / 8 kart')
+   for old,target in [('#study','sureler.html#study'),('#examples','sureler.html#examples'),('#pdf-notlari','pdf-notlari.html#pdf-notlari'),('#grammar','dilbilgisi.html#grammar'),('#lesson','sureler.html#lesson'),('#progress','sureler.html#progress'),('#surahs','sureler.html#surahs'),('#verses','sureler.html#verses'),('#study-title','sureler.html#study-title'),('#demo-title','sureler.html#demo-title'),('#pdf-title','pdf-notlari.html#pdf-title')]:
+    page.goto(base+old);page.wait_for_url(base+target)
+   page.goto(base+'gunluk.html')
+   page.wait_for_function("document.getElementById('daily-stage').textContent.includes('Kelimeler')")
+   assert page.locator('#daily-stage').inner_text().startswith('Ders 1')
+   for _ in range(5):page.locator('#next').click()
+   assert 'Kısa ek kural' in page.locator('#daily-stage').inner_text()
+   page.locator('#next').click()
+   for j in range(5):
+    page.get_by_role('button',name='Cevabı göster').click()
+    page.get_by_role('button',name='Tekrar et' if j==0 else 'Bildim',exact=True).click()
+    page.locator('#next').click()
+   assert '5 / 5' in page.locator('#daily-finish').inner_text()
+   assert page.evaluate('ArapcaPath.state.batch')==1
+   page.goto(base+'tekrar.html');page.wait_for_function("document.getElementById('review-summary').textContent.includes('1 soru')")
+   assert page.locator('#counts').inner_text()=='1 / 1 soru'
+   page.locator('#review-all').click();assert page.locator('#counts').inner_text()=='1 / 5 soru'
+   page.reload();page.wait_for_function("document.getElementById('review-summary').textContent.includes('1 soru')")
+   # Same-day duplicate credit and a wrong answer reset.
+   page.evaluate('''()=>{const id=Object.keys(ArapcaPath.state.records).find(i=>ArapcaPath.state.records[i].ok);const row=ArapcaPath.state.records[id];if(row.streak!==1||row.due!==ArapcaPath.day(1))throw Error("initial record");ArapcaPath.record(id,true);if(ArapcaPath.state.records[id].streak!==1)throw Error("same-day double credit");ArapcaPath.record(id,false);if(ArapcaPath.state.records[id].streak!==0||ArapcaPath.state.records[id].due!==ArapcaPath.day())throw Error("wrong reset");ArapcaPath.record(id,true);if(ArapcaPath.state.records[id].streak!==1)throw Error("same-day retry")}''')
+   if width==1366:
+    page.goto(base+'gunluk.html')
+    vb=page.evaluate('Math.ceil(D.vocab.filter(c=>questions("vocab",c).length>0).length/5)')
+    eb=page.evaluate('Math.ceil(D.verbs.filter(c=>questions("verbs",c).length>0).length/5)')
+    total=page.evaluate('Math.ceil(D.edat.filter(c=>questions("edat",c).length>0).length/5)')+vb+eb
+    for batch,label in [(vb,'Fiil aileleri'),(vb+eb,'Fiil + edat'),(total,'tamamı bitti')]:
+     page.evaluate('(v)=>{ArapcaPath.advanceBatch(v)}',batch);page.reload()
+     page.wait_for_function('(v)=>document.getElementById("daily-stage").textContent.includes(v)',arg=label)
+    assert page.locator('#daily-finish').is_visible()
+   ctx.set_offline(True)
+   for target in ('index.html','kelimeler.html#verbs','dilbilgisi.html#grammar','tekrar.html','sureler.html','pdf-notlari.html','kaynaklar.html','gunluk.html'):
+    page.goto(base+target);page.locator('#main').wait_for()
+   page.goto(base+'index.html#study');page.wait_for_url(base+'sureler.html#study')
+   assert not errors,errors
+   assert all(u.startswith(base) for u in requests),requests
+   print(f'{width}px: all new routes, both themes, old anchors, daily lesson, persisted review and offline passed')
+   ctx.close()
+  # Independent regression: tabs opened before either answer, each edits a
+  # different query. No overwritten question or completed batch.
+  c=b.new_context();a=c.new_page();v=c.new_page()
+  a.goto(base+'kelimeler.html#vocab');v.goto(base+'kelimeler.html#verbs')
+  assert a.evaluate('new Set(ArapcaActiveIds).size===1443 && [...ArapcaActiveIds].sort().join()===["vocab","verbs","edat","grammar"].flatMap(m=>D[m].flatMap(x=>questions(m,x).map(q=>q.id))).sort().join()')
+  a.locator('#quiz').click();a.get_by_role('button',name='Cevabı göster').click();a.get_by_role('button',name='Bildim',exact=True).click()
+  v.locator('#quiz').click();v.get_by_role('button',name='Cevabı göster').click();v.get_by_role('button',name='Bildim',exact=True).click()
+  a.wait_for_function('Object.keys(ArapcaPath.state.records).length===2')
+  v.wait_for_function('Object.keys(ArapcaPath.state.records).length===2')
+  a.evaluate('ArapcaPath.advanceBatch(2)');v.evaluate('ArapcaPath.advanceBatch(1)')
+  a.reload();v.reload()
+  assert a.evaluate('Object.keys(ArapcaPath.state.records).length===2&&ArapcaPath.state.batch===2')
+  assert v.evaluate('Object.keys(ArapcaPath.state.records).length===2&&ArapcaPath.state.batch===2')
+  # Legacy seeds: impossible dates and retired IDs are rejected consistently;
+  # valid dates still feed review, and v1 is never erased/replaced.
+  a.evaluate('''()=>{const yesterday=ArapcaPath.day(-1);localStorage.setItem("arapca-learning-path-v1",JSON.stringify({version:1,batch:0,records:{"vocab:retired:ar":{last:yesterday,due:yesterday,streak:0,ok:false},"vocab:p6-001:tr":{last:"2026-99-99",due:"2026-99-99",streak:0,ok:false},"vocab:p6-005:ar":{last:yesterday,due:ArapcaPath.day(),streak:1,ok:true}}}))}''')
+  a.goto(base+'index.html');assert a.evaluate('ArapcaPath.dueCount()')==1
+  assert a.evaluate('!ArapcaPath.state.records["vocab:retired:ar"]&&!ArapcaPath.state.records["vocab:p6-001:tr"]')
+  a.goto(base+'tekrar.html');assert a.locator('#counts').inner_text()=='1 / 1 soru'
+  a.evaluate('ArapcaPath.record("vocab:p6-005:ar",true)')
+  assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].streak===2&&ArapcaPath.state.records["vocab:p6-005:ar"].due===ArapcaPath.day(3)')
+  # Time progression uses real persisted events, not an artificial mutable record.
+  third=a.evaluate('(Date.now()+4*86400000)')
+  from datetime import datetime,timezone
+  a.clock.set_fixed_time(datetime.fromtimestamp(third/1000,timezone.utc))
+  a.evaluate('ArapcaPath.record("vocab:p6-005:ar",true)')
+  assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].streak===3&&ArapcaPath.state.records["vocab:p6-005:ar"].due===ArapcaPath.day(7)')
+  a.reload();assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].streak===3')
+  assert a.evaluate('JSON.parse(localStorage.getItem("arapca-learning-path-v1")).records["vocab:retired:ar"]!==undefined')
+  c.close()
+  # Disk-full persistence failure: visible warning on same screen, no false
+  # durability claim after finishing a daily lesson; old storage preserved.
+  c=b.new_context();q=c.new_page();q.add_init_script('''()=>{}'''.replace('()=>{}','const real=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.startsWith("arapca-learning-path-v2:event:"))throw new DOMException("Full","QuotaExceededError");return real.call(this,k,v)}'))
+  q.goto(base+'gunluk.html');q.wait_for_function("document.getElementById('daily-stage').textContent.includes('Kelimeler')")
+  for _ in range(6):q.locator('#next').click()
+  for j in range(5):
+   q.get_by_role('button',name='Cevabı göster').click()
+   q.get_by_role('button',name='Tekrar et' if j==0 else 'Bildim',exact=True).click()
+   assert q.locator('#path-storage-warning').is_visible()
+   q.locator('#next').click()
+  assert 'kalıcı olarak kaydedilemedi' in q.locator('#daily-finish').inner_text()
+  assert 'Kaydetmeden ana sayfaya dön' in q.locator('#daily-finish').inner_text()
+  q.reload();q.wait_for_function("document.getElementById('daily-stage').textContent.includes('Ders 1')")
+  c.close()
+  print("Concurrent tabs, monotonic batch, active-ID/real-date validation, 1/3/7-day events and quota failure passed")
+  b.close()
+ srv.shutdown()

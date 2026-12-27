@@ -48,3 +48,13 @@ Her aşama ayrı bir değişiklik paketi olarak hazırlanır; önce kaynak ve Ar
 27 Aralık 2026 tarihinde alınan kaynak kullanım izni ile öğrenme yolu genişletilmiştir. Kaynak anlamları, inceleme notları ve test dışı biçimler ayrı gösterilir. Seçilmiş uzman örnekleri dışında tüm içerik uzman doğrulamasından geçmiş sayılmaz.
 
 Sonraki adım: Aşama 4 ön-kabul pilotunu gerçek Android/Windows cihazlarda yerel Arapça ses ve uçak modu açısından, telaffuzu ise yetkin bir kişiyle doğrulamak. Bu kontroller tamamlanmadan mevcut öğrenme dosyalarına TTS eklenmez.
+
+## Öğrenme yolu yenilemesi (pilot)
+
+[Ortak tasarım standardı](https://github.com/cisey/cisey/blob/main/DESIGN_SYSTEM.md) esas alınır. Arapça yazı ve kartların okunabilirliği için ürünün kendi rol renkleri ve aralıkları korunur.
+
+- Ana sayfada tek öğrenme başlangıcı; bağımsız dört bölüm ve PDF/kaynak sayfaları.
+- Kaynak sırasındaki test için güvenli beş kart (önce kelimeler, sonra fiiller ve fiil-edat), bir mevcut doğrulanmış kural/örnek ve aynı kartlara ait mevcut sorularla kısa ders; tüm kaynak kartları katalogda kalır.
+- Tekrar: yalnız önceki yanıtlar, soru kimlikleriyle tarayıcıya yerel kayıt; ayrı günlerde doğru hatırlamada 1/3/7 gün. Yanlışlar bugün tekrar edilir. Bu bir deneysel öğrenme planıdır, ezber garantisi değildir.
+- Eski course.html ve PDF yolları korunur; ana sayfa bağlantı köprüsü ve sürümlü çevrimdışı önbellek; mevcut tema/görünüm anahtarları değişmez.
+- Canlı yayın öncesi tüm mevcut testler, yeni rota/döngü/tekrar ve offline geçiş testleri ile bağımsız denetim.

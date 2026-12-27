@@ -1,4 +1,4 @@
-const CACHE = "arapca-public-v6";
+const CACHE = "arapca-public-v7";
 const ASSETS = ["./", "./index.html", "./style.css", "./lessons.js", "./app.js","./course.html","./course.css","./course-data.js","./course.js","./view.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));

@@ -30,7 +30,7 @@ Bu öğrenme fikrine temel olan **İlim Talibi** ekibinin *Kur’an-ı Kerim’d
 
 Özgün kitapçığı [İlim Talibi’nin resmî dosya sayfasından](https://www.ilimtalibi.com/?Id=76296&Syf=5) edinebilir veya [resmî PDF bağlantısından doğrudan açabilirsiniz](https://www.ilimtalibi.com/FileUpload/ks438996/File/kuran_500_kelime_v3_p.pdf). Kaynak, ücretsiz erişimi ve çalışmanın yayılmasını teşvik eder; açık bir yeniden dağıtım veya değiştirme lisansı belirtmez. Kaynağın özgün PDF dosyası ve taranmış sayfaları burada dağıtılmaz; kaynak bilgileri ayrı etiketlenmiş eğitim kartlarına uyarlanmıştır. Bu proje, kaynak sahibinin resmî ürünü değildir.
 
-**İzin durumu (27 Aralık 2026):** Mehmet Ali Çalgan, İlim Talibi sitesindeki bilgilerin kullanılmasına izin verdi. İzinli eğitim uyarlaması için kendisine ve İlim Talibi ekibine teşekkür ederiz. Orijinal PDF, özel yazışmalar ve özel dosyalar dağıtılmaz. Kaynak içeriğinin hakları yazılım lisansından ayrıdır; bu izin üçüncü taraf içeriğini genel bir açık kaynak lisansına dönüştürmez.
+**İzin durumu (27 Aralık 2026):** İlim Talibi sitesindeki bilgilerin kullanımı için izin verildi. İlim Talibi ekibine öğrenme çalışmaları ve 27 Aralık 2026 tarihinde verilen kullanım izni için teşekkür ederiz. Orijinal PDF, özel yazışmalar ve özel dosyalar dağıtılmaz. Kaynak içeriğinin hakları yazılım lisansından ayrıdır; bu izin üçüncü taraf içeriğini genel bir açık kaynak lisansına dönüştürmez.
 
 ## Belgeler
 

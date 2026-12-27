@@ -4,6 +4,14 @@
 
 Yerelde kullanılan V5 kişisel kelime çalışma aracından edinilen deneyim, bağımsız bir öğrenme uygulaması tasarlarken yol göstericidir. Önceki özel araç, kaynak görselleri, özgün tablolar, PDF ve toplu sözlük verileri bu kamusal deponun parçası değildir.
 
+## Güncel durum
+
+- **Aşama 1 — özel öğrenme paketi hazır:** 8 konu, harekeli 28 bağımsız örnek, 40 üç seçenekli alıştırma ve 8 A4 sayfası. Bağımsız kontrolde 40 cevap anahtarı, çevrimdışı çalışma, mobil/masaüstü tarayıcı yerleşimi ve Arapça sağdan sola gösterim doğrulandı. Bu, gerçek telefon veya kusursuz dil doğruluğu garantisi değildir.
+- **Aşama 2 — sürüyor:** Fiil aileleri için kaynak envanteri oluşturuluyor ve ilk öğrenme grubu kontrollü hazırlanıyor. Fiil-edat birliktelikleri sırada.
+- **Aşama 3 ve 4 — planlandı:** Kısa ayet çözümlemeleri ve yalnızca doğrulanmış Arapça dinleme desteği.
+
+Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, toplu kaynak verileri ve kişisel bilgiler bu kamusal depoda paylaşılmamıştır. Depo yalnızca proje belgelerini içerir; kamusal web uygulaması yayını değildir.
+
 ## Aşama 1 – Temel dilbilgisi
 
 - Zamirler ve bitişik ekler; kimin, kime veya neye ilişkin olduğunun tanınması.
@@ -36,4 +44,4 @@ Yerelde kullanılan V5 kişisel kelime çalışma aracından edinilen deneyim, b
 
 Her aşama ayrı bir değişiklik paketi olarak hazırlanır; önce kaynak ve Arapça uzmanlık kontrolü, ardından otomatik testler, mobil/masaüstü ve çift yönlü yazım doğrulaması yapılır. Kullanıcı onayı verilmeden yayına geçilmez. Hedef ücretsiz, çevrimdışı ve hesap gerektirmeyen öğrenme aracıdır; zorunlu ücretli API, takip veya dışarıya kişisel veri gönderimi planlanmamaktadır.
 
-Sonraki adım: Aşama 1'in bağımsız içerik şeması, öğretim yapısı ve test yaklaşımını tasarlamak.
+Sonraki adım: Aşama 2 fiil ailelerinin kaynak envanterini ve ilk kontrollü çalışma grubunu tamamlamak; ardından fiil-edat birlikteliklerine geçmek.

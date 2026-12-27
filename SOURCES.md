@@ -36,3 +36,7 @@ Bir eğitim maddesinde kaynak anlamı, öğretim amaçlı açıklama ve standart
 - Fâtiha 1–7, İhlâs 112:1–4 ve Kevser 108:1–3 için standart Arapça öğretim yazımı, Diyanet Kur’an Platformu ile metin ve University of Leeds Quranic Arabic Corpus ile gramer karşılaştırması temelinde kullanılır. Özel mushaf yazımı/işaretleri, üçüncü taraf açıklamaları ve kaynak kitaptan alıntı tablolar yayımlanmaz.
 - Türkçe gramer notları ve 43 alıştırma bağımsız öğretim açıklamalarıdır; resmî meal veya tefsir değildir. Kaynak kitaptaki sıralı kelime ve fiil ailesi listeleri, özel referansları, PDF/HTML, görseller ve ses pilotu kamuya açık uygulamaya dahil edilmez.
 - Diyanet ve Leeds bağlantıları ders sitesinde yer alır. Uzman dil ve telaffuz doğrulaması tamamlanana kadar açıkça belirtilen öğrenme amaçlı başlangıç sürümüdür.
+
+## İzin talebi
+
+27 Aralık 2026 tarihinde İlim Talibi iletişim formu üzerinden ücretsiz etkileşimli kelime/fiil çalışmaları ve yazdırılabilir eğitim materyalleri için kullanım izni istendi. Yanıt beklenmektedir; bu bir izin veya ortaklık beyanı değildir. Yeni dört örnek kart mevcut kamuya açık Fâtiha dersinin sözcüklerinden türetilmiştir, kitapçığın tablolarından aktarım değildir.

@@ -48,3 +48,7 @@ Temel dilbilgisi açıklamalarında Michigan State University [Elementary Arabic
 ## Seçili bağlam notlarının başvuruları
 
 İstisna ve koşul, zaman/olumsuzluk, sınırlama ve benzetme edatlarının örnek bağlamları için Quranic Arabic Corpus: [10:98](https://corpus.quran.com/wordbyword.jsp?chapter=10&verse=98), [49:14](https://corpus.quran.com/wordbyword.jsp?chapter=49&verse=14), [24:21](https://corpus.quran.com/translation.jsp?chapter=24&verse=21), [21:108](https://corpus.quran.com/wordbyword.jsp?chapter=21&verse=108), [5:32](https://corpus.quran.com/treebank.jsp?chapter=5&token=22&verse=32), [2:30](https://corpus.quran.com/wordbyword.jsp?chapter=2&verse=30), [110:1](https://corpus.quran.com/wordbyword.jsp?chapter=110&verse=1). Bu kaynaklar bağlam örneğidir; açıklamalar resmi meal değildir.
+
+## Yazdırılabilir öğrenme notları
+
+`pdf/` altındaki altı çalışma notu, izinli eğitim modülündeki güncel veriler ve özgün derslerden üretilmiştir. 340 kelime kartı, 206 fiil ailesi, 24 fiil-edat örneği, 8 dilbilgisi konusu ve 14 ayetin öğrenme açıklamalarını içerir. Kaynak/öğrenme ayrımı ve test dışı uyarıları korunur; orijinal kitabın PDF’si veya taranmış sayfaları değildir. İlim Talibi ekibine 27 Aralık 2026 tarihli kullanım izni için teşekkür ederiz.

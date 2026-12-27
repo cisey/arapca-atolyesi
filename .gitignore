@@ -10,6 +10,13 @@
 /exports/
 /screenshots/
 *.pdf
+# Six generated public teaching notes; original source PDFs stay ignored.
+!/pdf/kelime-kartlari.pdf
+!/pdf/temel-dilbilgisi.pdf
+!/pdf/fiil-aileleri.pdf
+!/pdf/fiil-edat.pdf
+!/pdf/fatiha.pdf
+!/pdf/ihlas-kevser.pdf
 *.zip
 *.sqlite3
 *.db

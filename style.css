@@ -9,3 +9,22 @@
 :root[data-view="desktop"] .word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}:root[data-view="desktop"] .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}:root[data-view="desktop"] .hero-note{padding:16px}:root[data-view="desktop"] .path-grid,:root[data-view="desktop"] .demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:500px){:root[data-view="desktop"] .hero{grid-template-columns:1fr}:root[data-view="desktop"] .word-grid .word{padding:8px}:root[data-view="desktop"] .word-grid{gap:6px}}
 @media(min-width:1000px){:root[data-view="desktop"] .path-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Printable material navigation: native disclosure works without JavaScript. */
+.pdf-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;position:relative}
+.pdf-top .brand{min-width:0;justify-self:start}
+.pdf-menu{position:relative;z-index:30}
+.pdf-menu summary{display:flex;gap:6px;align-items:center;justify-content:center;list-style:none;min-width:44px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;font-weight:700}
+.pdf-menu summary::-webkit-details-marker{display:none}
+.pdf-menu summary:hover,.pdf-menu[open] summary{border-color:var(--accent);background:var(--soft)}
+.pdf-menu summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pdf-panel{position:absolute;top:calc(100% + 8px);left:0;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 106px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0003;padding:14px;z-index:40}
+.pdf-heading{font-size:1.1rem}
+.pdf-panel p{color:var(--muted);font-size:.8rem;margin:.25rem 0 .6rem}
+.pdf-panel a,.pdf-library-grid a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg);min-width:0}
+.pdf-panel a{margin:6px 0}
+.pdf-panel a:hover,.pdf-library-grid a:hover{border-color:var(--accent);background:var(--soft)}
+.pdf-panel a small,.pdf-library-grid a small{display:block;color:var(--muted);font-size:.78rem}
+.pdf-panel a>span:last-child,.pdf-library-grid a>span:last-child{color:var(--accent);font-size:1.4rem;font-weight:bold}
+.pdf-library{margin:24px 0}
+.pdf-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:540px){.pdf-top{gap:7px;padding:10px 0}.pdf-top .mark{display:none}.pdf-top .brand{font-size:.95rem;overflow-wrap:anywhere}.pdf-top .brand small{font-size:.66rem}.pdf-top #theme{font-size:.78rem;padding:6px 8px;max-width:96px}.pdf-menu summary{width:44px;padding:8px}.menu-caption{display:none}.pdf-library-grid{grid-template-columns:1fr}}

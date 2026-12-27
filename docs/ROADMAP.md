@@ -9,7 +9,7 @@ Yerelde kullanılan V5 kişisel kelime çalışma aracından edinilen deneyim, b
 - **Aşama 1 — özel öğrenme paketi hazır:** 8 konu, harekeli 28 bağımsız örnek, 40 üç seçenekli alıştırma ve 8 A4 sayfası. Bağımsız kontrolde 40 cevap anahtarı, çevrimdışı çalışma, mobil/masaüstü tarayıcı yerleşimi ve Arapça sağdan sola gösterim doğrulandı. Bu, gerçek telefon veya kusursuz dil doğruluğu garantisi değildir.
 - **Aşama 2 — özel öğrenme paketi hazır:** Envanterde 206 kaynak fiil ailesi, çalışma kapsamında 205 etkin aile, 1.030 biçim alanı ve 779 soru bulunur. PDF çıktı 19 sayfadır. Ayrıca fiil-edat birliktelikleri için 24 satır ve 33 soru hazırlandı. Bağımsız denetim geçti. Dinleme desteği Aşama 4 için planlandı.
 - **Aşama 3 — özel öğrenme paketleri hazır:** Fâtiha için 7 ayet, 29 kelime, 22 soru ve 7 A4 sayfası; İhlâs ve Kevser için toplam 7 ayet, 25 kelime, 21 soru ve 7 A4 sayfası hazırlandı. İki paketin bağımsız denetimleri geçti.
-- **Aşama 4 — dinleme ön-kabul pilotu hazırlanıyor:** Gerçek cihazda yerel Arapça seslerin kullanılabilirliği ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı; doğrulanmış dinleme desteği olarak sunulmaz.
+- **Aşama 4 — özel dinleme ön-kabul pilotu hazır:** 6 karşıtlık ve 12 kelime içeren pilot, bağımsız teknik ve dil örneği denetimlerinden ve taklit (mock) testlerinden geçti. Gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Pilot kişisel kullanım için iletildi; mevcut öğrenme dosyalarına TTS eklenmedi.
 
 Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, toplu kaynak verileri ve kişisel bilgiler bu kamusal depoda paylaşılmamıştır. Depo yalnızca proje belgelerini içerir; kamusal web uygulaması yayını değildir.
 
@@ -45,4 +45,4 @@ Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, topl
 
 Her aşama ayrı bir değişiklik paketi olarak hazırlanır; önce kaynak ve Arapça uzmanlık kontrolü, ardından otomatik testler, mobil/masaüstü ve çift yönlü yazım doğrulaması yapılır. Kullanıcı onayı verilmeden yayına geçilmez. Hedef ücretsiz, çevrimdışı ve hesap gerektirmeyen öğrenme aracıdır; zorunlu ücretli API, takip veya dışarıya kişisel veri gönderimi planlanmamaktadır.
 
-Sonraki adım: Aşama 4 dinleme ön-kabul pilotunu hazırlamak; yerel Arapça ses kullanılabilirliğini gerçek cihazda ve telaffuzu yetkin bir kişiyle ayrıca doğrulamak.
+Sonraki adım: Aşama 4 ön-kabul pilotunu gerçek Android/Windows cihazlarda yerel Arapça ses ve uçak modu açısından, telaffuzu ise yetkin bir kişiyle doğrulamak. Bu kontroller tamamlanmadan mevcut öğrenme dosyalarına TTS eklenmez.

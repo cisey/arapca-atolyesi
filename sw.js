@@ -1,5 +1,5 @@
-const CACHE = "arapca-public-v3";
-const ASSETS = ["./", "./index.html", "./style.css", "./lessons.js", "./app.js"];
+const CACHE = "arapca-public-v4";
+const ASSETS = ["./", "./index.html", "./style.css", "./lessons.js", "./app.js","./course.html","./course.css","./course-data.js","./course.js","./view.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
 });
@@ -8,7 +8,8 @@ self.addEventListener("activate", event => {
 });
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
+  url.hash = "";
   if (event.request.method !== "GET" || url.origin !== self.location.origin ||
       !ASSETS.some(x => new URL(x, self.registration.scope).href === url.href)) return;
-  event.respondWith(caches.match(event.request, {cacheName:CACHE}).then(hit => hit || fetch(event.request)));
+  event.respondWith(caches.match(url.href, {cacheName:CACHE}).then(hit => hit || fetch(event.request)));
 });

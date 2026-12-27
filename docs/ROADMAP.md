@@ -2,7 +2,7 @@
 
 ## Başlangıç
 
-Yerelde kullanılan V5 kişisel kelime çalışma aracından edinilen deneyim, bağımsız bir öğrenme uygulaması tasarlarken yol göstericidir. Önceki özel araç, kaynak görselleri, özgün tablolar, PDF ve toplu sözlük verileri bu kamusal deponun parçası değildir.
+Yerelde kullanılan V5 kişisel kelime çalışma aracından edinilen deneyim, bağımsız bir öğrenme uygulaması tasarlarken yol göstericidir. Önceki özel araç, kaynak görselleri ve PDF bu kamusal deponun parçası değildir. İzinli kaynak bilgileri ayrı eğitim modülünde sunulur.
 
 ## Güncel durum
 
@@ -11,7 +11,7 @@ Yerelde kullanılan V5 kişisel kelime çalışma aracından edinilen deneyim, b
 - **Aşama 3 — özel öğrenme paketleri hazır:** Fâtiha için 7 ayet, 29 kelime, 22 soru ve 7 A4 sayfası; İhlâs ve Kevser için toplam 7 ayet, 25 kelime, 21 soru ve 7 A4 sayfası hazırlandı. İki paketin bağımsız denetimleri geçti.
 - **Aşama 4 — özel dinleme ön-kabul pilotu hazır:** 6 karşıtlık ve 12 kelime içeren pilot, bağımsız teknik ve dil örneği denetimlerinden ve taklit (mock) testlerinden geçti. Gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Pilot kişisel kullanım için iletildi; mevcut öğrenme dosyalarına TTS eklenmedi.
 
-Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, toplu kaynak verileri ve kişisel bilgiler bu kamusal depoda paylaşılmamıştır. Kamuya açık başlangıç uygulaması yalnız Fâtiha, İhlâs ve Kevser için bağımsız öğretim notları ile alıştırmaları sunar. Özel paketler, kaynak sözlük/tablo ve ses pilotu dağıtılmaz.
+Kamuya açık uygulama izinli kaynak bilgileriyle 340 kelime kartı (28 konu), 206 fiil ailesi (205 etkin), 24 fiil-edat satırı, 8 temel dilbilgisi konusu ve üç sure alıştırmalarını sunar. Özel HTML/PDF dosyaları, kaynak taramaları, özel bilgiler ve ses pilotu dağıtılmaz.
 
 ## Aşama 1 – Temel dilbilgisi
 
@@ -45,6 +45,6 @@ Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, topl
 
 Her aşama ayrı bir değişiklik paketi olarak hazırlanır; önce kaynak ve Arapça uzmanlık kontrolü, ardından otomatik testler, mobil/masaüstü ve çift yönlü yazım doğrulaması yapılır. Kullanıcı onayı verilmeden yayına geçilmez. Hedef ücretsiz, çevrimdışı ve hesap gerektirmeyen öğrenme aracıdır; zorunlu ücretli API, takip veya dışarıya kişisel veri gönderimi planlanmamaktadır.
 
-Kamuya açık vitrin; öğrenme yolunu, iki kelime ve iki fiil örneğini gösterir. 27 Aralık 2026 tarihinde kaynak sahibinden geniş kelime/fiil listeleri için izin istenmiştir. Yanıt ve kullanım kapsamı doğrulanmadan özel kaynak paketleri dağıtılmaz.
+27 Aralık 2026 tarihinde alınan kaynak kullanım izni ile öğrenme yolu genişletilmiştir. Kaynak anlamları, inceleme notları ve test dışı biçimler ayrı gösterilir. Seçilmiş uzman örnekleri dışında tüm içerik uzman doğrulamasından geçmiş sayılmaz.
 
 Sonraki adım: Aşama 4 ön-kabul pilotunu gerçek Android/Windows cihazlarda yerel Arapça ses ve uçak modu açısından, telaffuzu ise yetkin bir kişiyle doğrulamak. Bu kontroller tamamlanmadan mevcut öğrenme dosyalarına TTS eklenmez.

@@ -1,0 +1,83 @@
+"""Public course data and actual Chromium integration checks."""
+from pathlib import Path
+import json,re,os,functools,http.server,threading
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parent
+raw=(ROOT/'course-data.js').read_text(encoding='utf8')
+d=json.loads(raw.removeprefix('const COURSE_DATA=').strip().removesuffix(';'))
+assert len(d['vocab'])==340 and len(d['vocabGroups'])==28 and len(d['verbs'])==206 and len(d['edat'])==24 and len(d['grammar'])==8
+assert len({c['id'] for c in d['vocab']})==340
+assert sum(c['sourceGloss'] is None for c in d['vocab'])==13
+assert sum(not c.get('studyExcluded') for c in d['verbs'])==205
+assert not re.search(r'(?i)libfile_|file:///|[CD]:\\\\|@gmail|@outlook|private-review|data:image|<script',raw)
+assert sum(len(c['forms']) for c in d['verbs'])==1030
+assert set(c['group'] for c in d['vocab'])==set(x['id'] for x in d['vocabGroups'])
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT.parent))) as server:
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    url=f'http://127.0.0.1:{server.server_port}/{ROOT.name}/'
+    with sync_playwright() as p:
+        chrome=Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe')
+        b=p.chromium.launch(executable_path=str(chrome) if chrome.exists() else None,headless=True)
+        for width in (320,390,1366):
+            ctx=b.new_context(viewport={'width':width,'height':900},color_scheme='light')
+            page=ctx.new_page();errors=[];requests=[]
+            page.on('pageerror',lambda x:errors.append(str(x)));page.on('request',lambda r:requests.append(r.url))
+            page.goto(url)
+            page.locator('a[href="course.html#vocab"]').first.click()
+            page.locator('#study-card .card-ar').wait_for()
+            assert page.title().startswith('Arapça Atölyesi')
+            expected={'vocab':(340,680),'verbs':(206,779),'edat':(24,33),'grammar':(8,40)}
+            for theme in ('light','dark'):
+                if theme=='dark': page.locator('#theme').click()
+                assert page.locator('html').get_attribute('data-theme')==theme
+                for view in ('mobile','desktop'):
+                    page.locator(f'button[data-view="{view}"]').click()
+                    assert page.locator('html').get_attribute('data-view')==view
+                    for m,(n,q) in expected.items():
+                        page.locator(f'[data-module="{m}"]').click()
+                        page.locator('#learn').click()
+                        assert page.locator('#counts').inner_text().startswith(f'1 / {n} kart')
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                        assert page.locator('#study-card').inner_text()
+                        page.locator('#quiz').click()
+                        assert page.locator('#counts').inner_text().startswith(f'1 / {q} soru')
+                        if m=='grammar':
+                            page.locator('.option').first.click()
+                        else:
+                            page.get_by_role('button',name='Cevabı göster').click()
+                            page.get_by_role('button',name='Bildim',exact=True).click()
+                        assert page.locator('.answer-panel').is_visible()
+                        assert page.locator('.feedback').inner_text()
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                        page.locator('#next').click()
+                        assert page.locator('#counts').inner_text().startswith(f'2 / {q} soru')
+            # All questions, including every excluded/restricted field, independently mapped
+            if width==1366:
+                result=page.evaluate("""()=>{const result={};for(const [m,cards] of Object.entries(D)){if(!["vocab","verbs","edat","grammar"].includes(m))continue;const qq=cards.flatMap(c=>questions(m,c));result[m]={count:qq.length,ids:new Set(qq.map(q=>q.id)).size,valid:qq.every(q=>q.prompt&&q.answer&&(!q.options||q.options[q.correct]===q.answer))};if(m==="verbs")result[m].excluded=qq.filter(q=>q.c.studyExcluded||q.c.studyRestricted||flagged(q.c,q.id.split(":").at(-1))).length}return result}""")
+                assert result=={'vocab':{'count':680,'ids':680,'valid':True},'verbs':{'count':779,'ids':779,'valid':True,'excluded':0},'edat':{'count':33,'ids':33,'valid':True},'grammar':{'count':40,'ids':40,'valid':True}},result
+                # All source cards render, followed by every question and answer.
+                count=page.evaluate("""()=>{let total=0;for(const m of ["vocab","verbs","edat","grammar"]){selectModule(m);changeMode("learn");for(pos=0;pos<items.length;pos++){render();if(!document.querySelector("#study-card").textContent.trim())throw Error(m+pos);total++}}return total}""")
+                assert count==578,count
+                # Every question is rendered and answer is checked, without serial UI IPC.
+                result=page.evaluate("""()=>{let total=0;for(const m of ["vocab","verbs","edat","grammar"]){selectModule(m);changeMode("quiz");for(pos=0;pos<items.length;pos++){const q=items[pos];render();if(q.options){document.querySelectorAll(".option")[q.correct].click()}else{[...document.querySelectorAll("#study-card button")].find(x=>x.textContent==="Cevabı göster").click();[...document.querySelectorAll(".quiz-actions button")].find(x=>x.textContent==="Bildim").click()}if(document.querySelector(".answer-panel").hidden||!mark.get(q.id)||!document.querySelector(".answer-panel").textContent.includes(q.answer))throw Error(q.id);total++}}return total}""")
+                assert result==1532,result
+            page.locator('[data-module="vocab"]').click();page.locator('#learn').click()
+            page.locator('#group').select_option(index=1)
+            assert page.locator('#counts').inner_text()!='1 / 340 kart'
+            page.locator('#search').fill('zzznosuchword123')
+            assert page.locator('#study-card').inner_text().startswith('Aramayı')
+            page.locator('#search').fill('')
+            page.locator('button[data-view="desktop"]').click();page.reload();assert page.locator('html').get_attribute('data-view')=='desktop'
+            page.locator('button[data-view="mobile"]').click();page.reload();assert page.locator('html').get_attribute('data-view')=='mobile'
+            page.wait_for_function('navigator.serviceWorker.controller !== null')
+            ctx.set_offline(True);page.reload();page.locator('#study-card .card-ar').wait_for()
+            page.locator('[data-module="edat"]').click();page.locator('#quiz').click();page.get_by_role('button',name='Cevabı göster').click();assert page.locator('.answer-panel').is_visible()
+            assert not errors,errors
+            assert all(x.startswith(url) for x in requests),requests
+            print(f'{width}px: both view modes, both themes, 4 modules, filters, questions, no overflow/errors, persistence and offline PASS')
+            ctx.close()
+        b.close()
+    server.shutdown()
+print('1532 generated quiz items and answers checked, all source exceptions excluded')

@@ -27,7 +27,8 @@
 ## Kabul durumu
 
 - Aşama 2 özel fiil aileleri ve fiil-edat birliktelikleri paketi bağımsız denetimden geçti. Dinleme desteği henüz geliştirilmedi ve gerçek cihazda doğrulanmadı.
-- Aşama 3 Fâtiha pilotu başladı; dil ve bağlam denetimi ile ekran/PDF kabulü tamamlanmadan doğrulanmış ders olarak nitelendirilmez.
+- Aşama 3 Fâtiha, İhlâs ve Kevser özel öğrenme paketlerinin bağımsız denetimleri geçti. Bu kabul, uzman dil doğruluğu veya gerçek cihaz garantisi değildir.
+- Aşama 4 dinleme ön-kabul pilotu hazırlanıyor. Gerçek cihazda yerel Arapça ses kullanılabilirliği ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı; sentetik veya otomatik testler bunların yerine geçmez.
 - Bu kabul durumu yalnızca toplu proje ilerlemesini bildirir; kaynak tabloları, ders verileri veya özel HTML/PDF dosyaları bu kamusal depoya eklenmez.
 
 Bu belge hedefler, kabul ölçütleri ve doğrulanan ilerleme durumunu içerir. Doğrulanmamış yetenekler hayata geçirilmiş olarak kabul edilmez.

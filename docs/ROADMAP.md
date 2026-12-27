@@ -8,8 +8,8 @@ Yerelde kullanılan V5 kişisel kelime çalışma aracından edinilen deneyim, b
 
 - **Aşama 1 — özel öğrenme paketi hazır:** 8 konu, harekeli 28 bağımsız örnek, 40 üç seçenekli alıştırma ve 8 A4 sayfası. Bağımsız kontrolde 40 cevap anahtarı, çevrimdışı çalışma, mobil/masaüstü tarayıcı yerleşimi ve Arapça sağdan sola gösterim doğrulandı. Bu, gerçek telefon veya kusursuz dil doğruluğu garantisi değildir.
 - **Aşama 2 — özel öğrenme paketi hazır:** Envanterde 206 kaynak fiil ailesi, çalışma kapsamında 205 etkin aile, 1.030 biçim alanı ve 779 soru bulunur. PDF çıktı 19 sayfadır. Ayrıca fiil-edat birliktelikleri için 24 satır ve 33 soru hazırlandı. Bağımsız denetim geçti. Dinleme desteği Aşama 4 için planlandı.
-- **Aşama 3 — Fâtiha pilotu başladı:** Kısa ayet çözümlemeleri için sözcük, kök, işlev ve bağlama uygun anlamı ayrı ele alan kontrollü pilot hazırlanıyor; tamamlanmış kabul edilmez.
-- **Aşama 4 — planlandı:** Yalnızca doğrulanmış Arapça dinleme desteği.
+- **Aşama 3 — özel öğrenme paketleri hazır:** Fâtiha için 7 ayet, 29 kelime, 22 soru ve 7 A4 sayfası; İhlâs ve Kevser için toplam 7 ayet, 25 kelime, 21 soru ve 7 A4 sayfası hazırlandı. İki paketin bağımsız denetimleri geçti.
+- **Aşama 4 — dinleme ön-kabul pilotu hazırlanıyor:** Gerçek cihazda yerel Arapça seslerin kullanılabilirliği ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı; doğrulanmış dinleme desteği olarak sunulmaz.
 
 Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, toplu kaynak verileri ve kişisel bilgiler bu kamusal depoda paylaşılmamıştır. Depo yalnızca proje belgelerini içerir; kamusal web uygulaması yayını değildir.
 
@@ -34,7 +34,7 @@ Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, topl
 - Bağımsız hazırlanmış alıştırma, cevap açma ve açıklama; uzun bölümlere kademeli geçiş.
 - Çıktıların PDF ve ekran gösterimini aynı kaynak veriye bağlama.
 
-## Aşama 4 – Arapça dinleme ve telaffuz desteği (sonraki aşama)
+## Aşama 4 – Arapça dinleme ve telaffuz desteği (ön-kabul pilotu)
 
 - Arapça kelime ve biçimleri doğrulanmış sesli örneklerle dinlemeye dayalı öğrenme; Türkçe okunuş/transliterasyon kullanılmaz.
 - Uygun olduğunda cihazın yerleşik, çevrimdışı kullanılabilen Arapça metin okuma özelliğini (TTS) değerlendirme. Destek cihazdan cihaza değişir; bu sesin doğru mahreç, tecvid veya Kur’an tilaveti sağladığı iddia edilmez.
@@ -45,4 +45,4 @@ Tamamlanan paket kişisel öğrenme içindir; HTML/PDF, kaynak görselleri, topl
 
 Her aşama ayrı bir değişiklik paketi olarak hazırlanır; önce kaynak ve Arapça uzmanlık kontrolü, ardından otomatik testler, mobil/masaüstü ve çift yönlü yazım doğrulaması yapılır. Kullanıcı onayı verilmeden yayına geçilmez. Hedef ücretsiz, çevrimdışı ve hesap gerektirmeyen öğrenme aracıdır; zorunlu ücretli API, takip veya dışarıya kişisel veri gönderimi planlanmamaktadır.
 
-Sonraki adım: Aşama 3 Fâtiha pilotunu hazırlamak ve bağımsız denetimden geçirmek.
+Sonraki adım: Aşama 4 dinleme ön-kabul pilotunu hazırlamak; yerel Arapça ses kullanılabilirliğini gerçek cihazda ve telaffuzu yetkin bir kişiyle ayrıca doğrulamak.

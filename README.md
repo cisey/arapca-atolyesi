@@ -2,7 +2,7 @@
 
 Kur’an Arapçasını öğrenmek için kelime çalışmasını temel dilbilgisi, fiil biçimleri ve kısa ayet çözümlemeleriyle birleştiren, Türkçe odaklı kişisel öğrenme araçları projesi.
 
-**Durum:** Aşama 1 ve 2 kişisel öğrenme paketleri hazır; Aşama 3 Fâtiha pilotu başladı. Dinleme desteği Aşama 4 için planlandı. Henüz kamuya açık bir uygulama veya ders veri seti yayımlanmamıştır.
+**Durum:** Aşama 1, 2 ve 3 kişisel öğrenme paketleri hazır. Aşama 4 dinleme ön-kabul pilotu hazırlanıyor; gerçek cihazda Arapça ses desteği ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Henüz kamuya açık bir uygulama veya ders veri seti yayımlanmamıştır.
 
 ## Neyi hedefliyoruz?
 

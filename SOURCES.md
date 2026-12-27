@@ -39,7 +39,7 @@ Bir eğitim maddesinde kaynak anlamı, öğretim amaçlı açıklama ve standart
 
 ## Kullanım izni ve teşekkür
 
-27 Aralık 2026 tarihinde Mehmet Ali Çalgan, İlim Talibi sitesindeki bilgilerin kullanılmasına izin vermiştir. Bu kapsamda 340 kelime kartı, 206 fiil ailesi (205 etkin; işaretli alanlar test dışı) ve 24 fiil-edat satırı eğitim amaçlı uyarlanmıştır. Kaynağın anlamı ile özgün öğretim notları ayrı tutulur. Kaynağın önsözünde anılan önceki referansların haklarına saygı duyulur. Bu izin, üçüncü taraf içeriklerinin genel bir yazılım lisansı altında yeniden lisanslanması anlamına gelmez. Orijinal PDF yalnız resmi bağlantı üzerinden erişilir.
+İlim Talibi sitesindeki bilgilerin kullanımı için 27 Aralık 2026 tarihinde izin verildi. İlim Talibi ekibine öğrenme çalışmaları ve 27 Aralık 2026 tarihinde verilen kullanım izni için teşekkür ederiz. Bu kapsamda 340 kelime kartı, 206 fiil ailesi (205 etkin; işaretli alanlar test dışı) ve 24 fiil-edat satırı eğitim amaçlı uyarlanmıştır. Kaynağın anlamı ile özgün öğretim notları ayrı tutulur. Kaynağın önsözünde anılan önceki referansların haklarına saygı duyulur. Bu izin, üçüncü taraf içeriklerinin genel bir yazılım lisansı altında yeniden lisanslanması anlamına gelmez. Orijinal PDF yalnız resmi bağlantı üzerinden erişilir.
 
 ## Ek dilbilgisi başvuruları
 

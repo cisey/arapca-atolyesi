@@ -42,12 +42,31 @@ with sync_playwright() as p:
                     assert page.locator('.ayah').get_attribute('lang')=='ar'
                     assert page.locator('.word').count()==len(l['words'])
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    # Mixed Arabic words must preserve source string and have explicit RTL isolates.
+                    for selector in ('.focus', '.word p:not(.parts)', '.question legend', '.option'):
+                        for el in page.locator(selector).all():
+                            assert el.evaluate(r"""el=>{const re=/\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*(?:[ \t]+\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*)*/gu; return [...el.textContent.matchAll(re)].map(x=>x[0]).join('|')===[...el.querySelectorAll('bdi[lang=ar][dir=rtl]')].map(x=>x.textContent).join('|')}"""),el.inner_text()
+                    pairs={('İhlâs',4):[('.focus','يَكُنْ','كَانَ'),('.word p','يَكُونُ','لَمْ')],('Fâtiha',6):[('.word p','اِهْدِ','نَا')],('Kevser',2):[('.word p','صَلِّ','صَلَّى')]}
+                    if (name,l['verse']) in pairs:
+                        for container,first,second in pairs[(name,l['verse'])]:
+                            el=page.locator(container).filter(has_text=first).filter(has_text=second).first
+                            a=el.locator('bdi').filter(has_text=re.compile('^'+re.escape(first)+'$')).first
+                            b=el.locator('bdi').filter(has_text=re.compile('^'+re.escape(second)+'$')).first
+                            ar,br=a.bounding_box(),b.bounding_box()
+                            assert ar and br
+                            assert ar['y']<br['y']-3 or (abs(ar['y']-br['y'])<=3 and ar['x']+ar['width'] <= br['x']+2), (width,theme,first,second,ar,br)
+                            if width==1366 and theme=='light':
+                                # exact punctuation is a separate LTR text node
+                                assert a.evaluate("n=>n.nextSibling.nodeType===3 && /[,;]/.test(n.nextSibling.textContent)")
+                    assert page.locator('.ayah bdi').count()==0
+                    assert page.locator('.parts bdi').count()==0
                     for qidx,q in enumerate(l['questions']):
                         Q=page.locator('.question').nth(qidx)
                         Q.locator('.option').nth((q['correct']+1)%3).click()
                         assert Q.locator('.feedback').inner_text().startswith('Tekrar düşün.')
                         Q.locator('.option').nth(q['correct']).click()
                         assert Q.locator('.feedback').inner_text().startswith('Doğru.')
+                        assert Q.locator('.feedback').evaluate(r'''el=>{const re=/\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*(?:[ \t]+\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*)*/gu;return [...el.textContent.matchAll(re)].map(x=>x[0]).join('|')===[...el.querySelectorAll('bdi[lang=ar][dir=rtl]')].map(x=>x.textContent).join('|')}''')
             assert page.locator('#progress').inner_text()=='43 / 43 yanıtlandı · 43 doğru'
         page.locator('#surahs button').first.click()
         page.locator('.option').first.focus()

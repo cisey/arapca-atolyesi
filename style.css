@@ -42,3 +42,5 @@
 .feedback[data-result=correct],.feedback[data-result=incorrect]{border-radius:10px;padding:8px 12px;font-weight:700}
 .feedback[data-result=correct]{color:var(--success);background:var(--success-bg)}
 .feedback[data-result=incorrect]{color:var(--error);background:var(--error-bg)}
+
+.topic-pdf[hidden]{display:none}

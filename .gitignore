@@ -44,3 +44,7 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Only the validated public learning deck may be published.
+*.apkg
+!/anki/kuranda-en-sik-gecen-kelimeler.apkg

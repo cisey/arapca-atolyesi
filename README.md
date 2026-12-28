@@ -21,6 +21,12 @@ Ana sayfa yol haritasını gösterir. Dört ayrı bölüm (Kelimeler, Dilbilgisi
 
 **Durum:** Aşama 1, 2 ve 3 kişisel öğrenme paketleri hazır. Aşama 4 dinleme ön-kabul pilotu hazır; gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Kamuya açık uygulama izinli kelime ve fiil kartlarını, özgün temel dilbilgisi derslerini ve Fâtiha, İhlâs, Kevser için 43 alıştırmayı içerir. Özel çalışma dosyaları ve ses pilotu dağıtılmaz.
 
+## 28–29 Aralık çalışma notları
+
+- Kelime kartlarındaki mobil çalışma kontrolleri kompaktlaştırıldı; 340 kartlık Anki destesi yayımlandı (yukarıdaki kaynak ve doğrulama sınırları aynıdır).
+- 206/206 farklı fiil ailesi kaynak karşılaştırmasından geçirildi: 67 aile bağımsız Gemini karşılaştırması, 139 aile NotebookLM ile kaynak PDF görseli karşılaştırması. Dil uzmanı veya telaffuz onayı değildir; yeni ses veya kaynak içeriği yayımlanmadı.
+- [Görsel hikâyeler ve dinleme yol haritası](docs/ROADMAP.md): ilk 32 kelime için birbirinden bağımsız dört panelli hikâyeler, farklı görsel stiller, doğruluk kontrolü ve sonradan düzenlenebilir HTML etiketleri. Tıklanabilir Arapça ses ve görsel tekrar henüz pilot planıdır, canlı özellik değildir.
+
 ## Neyi hedefliyoruz?
 
 - Kelimeleri ezberlemekle kalmayıp bir cümledeki işlevlerini anlayabilmek.

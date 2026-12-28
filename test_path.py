@@ -1,9 +1,24 @@
 """Learning path: real pages, legacy routes, existing question policy, persistence and offline."""
 from pathlib import Path
 import functools,http.server,threading,os
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
 class Quiet(http.server.SimpleHTTPRequestHandler):
+ stale=False
+ def do_GET(self):
+  path=urlsplit(self.path).path
+  if path.endswith('/sw.js'):
+   source=(ROOT/'sw.js').read_text(encoding='utf8')
+   if self.stale:
+    # Reproduce the previous worker: no immediate activation.
+    source=source.replace('arapca-public-v15','arapca-public-v14').replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
+   body=source.encode('utf8')
+   self.send_response(200);self.send_header('Content-Type','application/javascript');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
+  if self.stale and path.endswith('/course.js'):
+   body=(ROOT/'course.js').read_text(encoding='utf8').replace('Şu / o (eril tekil)','ESKİ KART').encode('utf8')
+   self.send_response(200);self.send_header('Content-Type','application/javascript');self.send_header('Cache-Control','public, max-age=86400');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
+  super().do_GET()
  def log_message(self,*args):pass
 with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT.parent))) as srv:
  threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -126,5 +141,35 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   q.reload();q.wait_for_function("document.getElementById('daily-stage').textContent.includes('Ders 1')")
   c.close()
   print("Concurrent tabs, monotonic batch, active-ID/real-date validation, 1/3/7-day events and quota failure passed")
+  # An older installed worker must update with two controlled tabs still open,
+  # bypass a fresh HTTP-cached old course.js, and retain learning progress.
+  Quiet.stale=True
+  c=b.new_context(viewport={'width':390,'height':844})
+  a=c.new_page();v=c.new_page()
+  a.goto(base+'kelimeler.html#vocab')
+  a.wait_for_function('navigator.serviceWorker.controller!==null')
+  v.goto(base+'kelimeler.html#vocab')
+  v.wait_for_function('navigator.serviceWorker.controller!==null')
+  a.locator('#next').click()
+  assert a.locator('.vocab-meaning').inner_text()=='ESKİ KART'
+  assert a.evaluate("caches.keys().then(k=>k.includes('arapca-public-v14'))")
+  a.evaluate('ArapcaPath.record("vocab:p6-005:ar",true)')
+  assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].ok')
+  Quiet.stale=False
+  a.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update())')
+  a.wait_for_function("caches.keys().then(k=>k.includes('arapca-public-v15')&&!k.includes('arapca-public-v14')&&navigator.serviceWorker.controller?.state==='activated')")
+  assert not v.is_closed()
+  a.reload()
+  a.locator('#next').click()
+  assert a.locator('.vocab-meaning').inner_text()=='Şu / o (eril tekil)'
+  assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].ok')
+  v.reload();v.locator('#next').click()
+  assert v.locator('.vocab-meaning').inner_text()=='Şu / o (eril tekil)'
+  c.set_offline(True)
+  a.reload();a.locator('#next').click()
+  assert a.locator('.vocab-meaning').inner_text()=='Şu / o (eril tekil)'
+  assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].ok')
+  c.close()
+  print("Old open tabs upgraded, HTTP cache bypassed, study progress and offline preserved")
   b.close()
  srv.shutdown()

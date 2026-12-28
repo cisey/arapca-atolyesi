@@ -156,8 +156,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   a.evaluate('ArapcaPath.record("vocab:p6-005:ar",true)')
   assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].ok')
   Quiet.stale=False
-  a.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update())')
-  a.wait_for_function("caches.keys().then(k=>k.includes('arapca-public-v15')&&!k.includes('arapca-public-v14')&&navigator.serviceWorker.controller?.state==='activated')")
+  a.evaluate('()=>{window.__oldWorker=navigator.serviceWorker.controller;return navigator.serviceWorker.getRegistration().then(r=>r.update())}')
+  a.wait_for_function("caches.keys().then(k=>k.includes('arapca-public-v15')&&!k.includes('arapca-public-v14')&&navigator.serviceWorker.controller!==window.__oldWorker&&navigator.serviceWorker.controller?.state==='activated')")
   assert not v.is_closed()
   a.reload()
   a.locator('#next').click()

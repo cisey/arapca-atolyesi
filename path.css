@@ -16,3 +16,28 @@
 .path-filter-details{margin-bottom:12px}.path-filter-details summary{cursor:pointer;min-height:44px;font-weight:700;padding:8px 0;color:var(--accent)}.path-filter-details[open] summary{margin-bottom:6px}.path-main .course-notice{margin-bottom:14px}.path-main .course-intro{padding:4px 0}.path-main .course-tools{padding:12px}.path-main .course-actions{margin-bottom:12px}
 @media(min-width:1000px){:root[data-view=desktop] .path-layout{grid-template-columns:210px minmax(0,1fr)}}
 @media(max-width:800px){.path-main .study-card{scroll-margin-top:12px}.path-main .course-modules button{min-height:54px;padding:8px}.path-main .course-modules button small{font-size:.76rem}.path-main .course-intro{margin:0}.path-main .course-intro p{margin:.4rem 0 .6rem}.path-main .course-notice summary{font-size:.9rem}}
+
+/* Keep the vocabulary study area close to the top without shrinking the card text. */
+.word-course .course-intro{margin-bottom:8px}
+.word-course .course-topic-row{gap:6px;margin:6px 0 0}
+.word-course .course-topic-row select{flex:1 1 140px}
+.word-course .course-topic-row .topic-pdf{min-width:44px;white-space:nowrap}
+.word-course .course-notice{margin-top:14px}
+@media(max-width:800px){
+  .word-course .path-layout{padding-top:8px}
+  .word-course .pdf-top{padding-block:6px}
+  .word-course .pdf-top .brand small{display:none}
+  .word-course .path-main .course-intro{padding:0;margin:0 0 8px}
+  .word-course .path-main .course-intro h1{font-size:1.25rem;margin:0;line-height:1.3}
+  .word-course .course-topic-row{flex-wrap:nowrap}
+  .word-course .course-topic-row select{flex:1 1 0;font-size:.9rem;padding:6px 8px}
+  .word-course .course-topic-row .topic-pdf{font-size:.9rem;padding:6px 8px}
+  .word-course .course-workspace{gap:8px}
+  .word-course .path-main .course-tools{padding:8px}
+  .word-course .course-filters select{font-size:.95rem;padding:6px 10px}
+  .word-course .course-tools .course-modes{display:grid;grid-template-columns:1fr 1fr auto;gap:4px;margin-top:6px}
+  .word-course .course-modes button{min-width:0;font-size:.875rem;line-height:1.3;padding:6px 5px;overflow-wrap:anywhere}
+  .word-course .course-count-row{font-size:.9rem;min-height:44px}
+  .word-course .course-count-row p{margin:0}
+  .word-course .course-count-row a{display:inline-flex;align-items:center;min-height:44px}
+}

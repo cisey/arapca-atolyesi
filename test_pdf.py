@@ -14,7 +14,14 @@ assert set(manifest['sourceBlobSha'])=={'course-data.js','course.js','lessons.js
 for f,h in manifest['sourceBlobSha'].items():
  b=(ROOT/f).read_bytes().replace(b'\r\n',b'\n')
  # Current repository normalizes JS line endings to LF.
- assert blobsha(b)==h,(f,h,blobsha(b))
+ if f=='course.js' and blobsha(b)!=h:
+  compat=manifest['compatibleWebCourse']
+  assert blobsha(b)==compat['blobSha'],(f,h,blobsha(b))
+  # The PDF generator only reads the quiz-exclusion ID set from course.js.
+  review=re.search(r'const vocabReviewOnly=new Set\("([^"]+)"',b.decode('utf-8')).group(1).split()
+  assert sorted(review)==compat['vocabReviewOnly'] and len(review)==31
+ else:
+  assert blobsha(b)==h,(f,h,blobsha(b))
 data=json.loads((ROOT/'course-data.js').read_text(encoding='utf-8').removeprefix('const COURSE_DATA=').strip().removesuffix(';'))
 for d in docs:
  f=ROOT/'pdf'/d['file']; b=f.read_bytes(); assert b.startswith(b'%PDF-') and len(b)==d['bytes'] and hashlib.sha256(b).hexdigest()==d['sha256']

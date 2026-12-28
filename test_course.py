@@ -1,6 +1,6 @@
 """Public course data and actual Chromium integration checks."""
 from pathlib import Path
-import json,re,os,functools,http.server,threading
+import ast,json,re,os,functools,http.server,threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
 raw=(ROOT/'course-data.js').read_text(encoding='utf8')
@@ -12,6 +12,11 @@ assert sum(not c.get('studyExcluded') for c in d['verbs'])==205
 assert not re.search(r'(?i)libfile_|file:///|[CD]:\\\\|@gmail|@outlook|private-review|data:image|<script',raw)
 assert sum(len(c['forms']) for c in d['verbs'])==1030
 assert set(c['group'] for c in d['vocab'])==set(x['id'] for x in d['vocabGroups'])
+# The concise web card uses exactly the already-published PDF learning meanings.
+pdf_tree=ast.parse((ROOT/'scripts/generate_vocab_booklet.py').read_text(encoding='utf8'))
+pdf_gloss=next(ast.literal_eval(n.value) for n in ast.walk(pdf_tree) if isinstance(n,ast.Assign) and any(isinstance(k,ast.Name) and k.id=='override' for k in n.targets))
+web_gloss=json.loads(re.search(r'const VOCAB_LEARNING_GLOSSES=Object\.freeze\((\{.*?\})\);', (ROOT/'course.js').read_text(encoding='utf8'), re.S).group(1))
+assert web_gloss==pdf_gloss and len(web_gloss)==164
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT.parent))) as server:
@@ -59,7 +64,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
                 assert result=={'vocab':{'count':591,'ids':591,'valid':True},'verbs':{'count':779,'ids':779,'valid':True,'excluded':0},'edat':{'count':33,'ids':33,'valid':True},'grammar':{'count':40,'ids':40,'valid':True}},result
                 # Reviewed semantic conflicts, duplicate reverse entries and note display.
                 assert page.evaluate("""()=>{const vocab=D.vocab,find=id=>vocab.find(c=>c.id===id),ids=["p6-002","p6-004","p10-094","p10-095","p10-096","p10-098","p10-099","p11-136"];return vocabReviewOnly.size===31&&ids.every(id=>questions("vocab",find(id)).length===0)&&vocab.filter(c=>!vocabReviewOnly.has(c.id)&&ambiguousReverse(c)).length===21&&questions("vocab",find("p14-218")).length===1&&questions("vocab",find("p6-019")).every(q=>q.review.includes("dişil"))}""")
-                assert page.evaluate("""()=>{selectModule("vocab");changeMode("learn");pos=items.findIndex(c=>c.id==="p10-094");render();const t=document.querySelector("#study-card").textContent;return t.includes("Soru biçimi بِمَ")&&t.includes("test dışı")&&t.includes("Kaynakta verilen karşılık")&&!t.includes("Öğrenme karşılığı:")}""")
+                assert page.evaluate("""()=>{selectModule("vocab");changeMode("learn");pos=items.findIndex(c=>c.id==="p6-002");render();const p=document.querySelector("#study-card");return p.children.length===3&&p.querySelector(".card-ar").textContent==="ذَلِكَ"&&p.querySelector(".vocab-meaning").textContent==="Şu / o (eril tekil)"&&!p.querySelector(".warning,.card-kicker")}""")
+                assert page.evaluate("""()=>{selectModule("vocab");changeMode("learn");$("search").value="Şu / o (eril tekil)";rebuild();const ok=items.some(c=>c.id==="p6-002");$("search").value="";rebuild();return ok}""")
                 assert page.evaluate("""()=>{changeMode("quiz");for(const direction of ["ar","tr"]){pos=items.findIndex(q=>q.id.endsWith("p6-019:"+direction));if(pos<0)return false;render();[...document.querySelectorAll("#study-card button")].find(x=>x.textContent==="Cevabı göster").click();const t=document.querySelector(".answer-panel").textContent;if(!t.includes("Öğrenme / denetim notu")||!t.includes("dişil")||!t.includes("Kaynakta verilen karşılık"))return false}return true}""")
                 assert page.evaluate("""()=>{selectModule("verbs");changeMode("quiz");pos=items.findIndex(q=>q.c.id==="v25-03");render();document.querySelector("#study-card button").click();const t=document.querySelector(".answer-panel").textContent;return t.includes("Kaynakta verilen karşılık")&&t.includes("zannetmek")&&t.includes("test dışında")}""")
                 assert page.evaluate("""()=>{selectModule("edat");changeMode("quiz");pos=items.findIndex(q=>q.c.id==="e40-L01");render();document.querySelector("#study-card button").click();const t=document.querySelector(".answer-panel").textContent;return t.includes("darbe, vuruş")&&t.includes("vurdu")&&t.includes("etken mâzi")}""")
@@ -71,7 +77,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
                 # Newly reviewed source rows remain accessible, not taught as wrong quiz equivalents.
                 assert page.evaluate("""()=>{const ids=["p6-023","p8-070","p10-103","p10-104","p11-138","p6-018","p9-085","p9-086"];return ids.every(id=>{const c=D.vocab.find(c=>c.id===id);return c.learningCounterpart&&c.learningNote&&questions("vocab",c).length===0})}""")
                 assert page.evaluate("""()=>{const ids=["p6-003","p6-008","p6-010","p6-011","p6-012"];return ids.every(id=>{const c=D.vocab.find(c=>c.id===id),q=questions("vocab",c);return q.length===1&&q[0].id.endsWith(":tr")&&q[0].prompt.includes(c.learningCounterpart)&&q[0].review===c.learningNote})}""")
-                assert page.evaluate("""()=>{selectModule("vocab");changeMode("learn");for(const id of ["p6-023","p8-070","p10-103","p10-104","p11-138","p6-018","p9-085","p9-086"]){pos=items.findIndex(c=>c.id===id);render();const c=items[pos],t=document.querySelector("#study-card").textContent;if(!t.includes(c.sourceGloss)||!t.includes(c.learningCounterpart)||!t.includes(c.learningNote)||!t.includes("test dışı"))return false}return true}""")
+                assert page.evaluate("""()=>{selectModule("vocab");changeMode("learn");for(pos=0;pos<items.length;pos++){render();const c=items[pos],p=document.querySelector("#study-card"),expected=VOCAB_LEARNING_GLOSSES[c.id]||c.learningCounterpart||c.tr;if(p.children.length!==3||!p.querySelector(".card-visual").textContent.trim()||p.querySelector(".card-ar").textContent!==c.ar||p.querySelector(".vocab-meaning").textContent!==expected||p.querySelector(".warning,.card-kicker"))return false;if(vocabReviewOnly.has(c.id)&&(!VOCAB_LEARNING_GLOSSES[c.id]||questions("vocab",c).length!==0))return false}return items.length===340}""")
                 assert page.evaluate("""()=>{selectModule("vocab");changeMode("quiz");for(const id of ["p6-003","p6-008","p6-010","p6-011","p6-012"]){pos=items.findIndex(q=>q.id==="vocab:"+id+":tr");if(pos<0)return false;render();const q=items[pos];if(!document.querySelector(".card-ar").textContent.includes(q.c.learningCounterpart))return false;document.querySelector("#study-card button").click();const t=document.querySelector(".answer-panel").textContent;if(!t.includes(q.c.sourceGloss)||!t.includes(q.c.learningNote)||!t.includes(q.c.ar))return false}return true}""")
                 # All source cards render, followed by every question and answer.
                 count=page.evaluate("""()=>{let total=0;for(const m of ["vocab","verbs","edat","grammar"]){selectModule(m);changeMode("learn");for(pos=0;pos<items.length;pos++){render();if(!document.querySelector("#study-card").textContent.trim())throw Error(m+pos);total++}}return total}""")

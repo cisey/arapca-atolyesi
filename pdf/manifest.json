@@ -557,5 +557,42 @@
         "p19-340"
       ]
     }
-  ]
+  ],
+  "compatibleWebCourse": {
+    "blobSha": "e1e5267fd0841e6fe0dcb6a864d98605bf18bf98",
+    "vocabReviewOnly": [
+      "p10-094",
+      "p10-095",
+      "p10-096",
+      "p10-098",
+      "p10-099",
+      "p10-102",
+      "p10-103",
+      "p10-104",
+      "p11-117",
+      "p11-118",
+      "p11-119",
+      "p11-129",
+      "p11-130",
+      "p11-131",
+      "p11-136",
+      "p11-138",
+      "p13-175",
+      "p14-212",
+      "p15-237",
+      "p16-257",
+      "p16-268",
+      "p18-307",
+      "p19-328",
+      "p6-002",
+      "p6-004",
+      "p6-018",
+      "p6-023",
+      "p8-057",
+      "p8-070",
+      "p9-085",
+      "p9-086"
+    ],
+    "note": "Only web learning-card display and search changed; PDF source provenance above refers to the original generation. The PDF generator reads only this unchanged review-ID set from course.js."
+  }
 }

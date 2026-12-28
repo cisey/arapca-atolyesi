@@ -4,3 +4,5 @@
 @media(min-width:800px){:root[data-view="desktop"] .course-workspace{grid-template-columns:minmax(250px,1fr) minmax(0,2fr)}:root[data-view="desktop"] .course-sidebar{position:sticky;top:12px}}
 @media(max-width:799px){:root[data-view="desktop"] .course-forms{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .course-notice{margin-bottom:16px}.course-notice summary{cursor:pointer}.course-notice p{margin:.6rem 0 0}.course-count-row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.course-count-row p{margin:8px 0}.card-visual{margin-bottom:0}.card-ar{margin:14px 0}.course-tools .course-modes{gap:6px}@media(max-width:680px){.course-intro{padding:16px 0 8px}.course-intro p{margin:.4rem 0}.course-tools{padding:12px}.course-modules{margin-bottom:8px}.course-notice{padding:10px 12px}.course-modes button{padding:.45rem .55rem}}
+
+.study-card .vocab-meaning{font-size:clamp(1.15rem,3vw,1.5rem);font-weight:650;text-align:center;line-height:1.5;margin:16px 0 8px;overflow-wrap:anywhere}

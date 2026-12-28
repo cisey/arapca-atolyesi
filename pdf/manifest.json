@@ -7,28 +7,28 @@
   "documents": [
     {
       "file": "kelime-kartlari.pdf",
-      "title": "Kelime kartları",
+      "title": "Kelime Kartları",
       "pages": 31,
-      "bytes": 3980075,
-      "sha256": "47ad50f18c2c0318c601565c44a42221fdf5609f93799558b1b9f1174ae14551"
+      "bytes": 3818299,
+      "sha256": "88893b8d91e0e2053d6dd2aaf12ef81f77646815d3d64a63dd9e00cdb4089c40"
     },
     {
       "file": "temel-dilbilgisi.pdf",
-      "title": "Temel dilbilgisi",
+      "title": "Temel Dilbilgisi",
       "pages": 8,
       "bytes": 169096,
       "sha256": "24992917a95fa041df4b64d9a941d0438689d3ffc6758b7768696e66a101e93a"
     },
     {
       "file": "fiil-aileleri.pdf",
-      "title": "Fiil aileleri",
+      "title": "Fiil Aileleri",
       "pages": 19,
       "bytes": 251042,
       "sha256": "dfbe0002afe30b29e7388c7efa2011dbea706dda309da4be83a7b82c0b335009"
     },
     {
       "file": "fiil-edat.pdf",
-      "title": "Fiil + edat",
+      "title": "Fiil + Edat",
       "pages": 3,
       "bytes": 107598,
       "sha256": "d3cdd670f63013442273649ee4afbe51341eb01041e4dfb48358feb874f3e61d"
@@ -42,7 +42,7 @@
     },
     {
       "file": "ihlas-kevser.pdf",
-      "title": "İhlâs ve Kevser",
+      "title": "İhlâs Ve Kevser",
       "pages": 7,
       "bytes": 144299,
       "sha256": "16ab81e57de885ea0f7d3e7fcfbb0dd67e7f97176c25625369961008a5351b23"
@@ -594,5 +594,10 @@
       "p9-086"
     ],
     "note": "Only web learning-card display and search changed; PDF source provenance above refers to the original generation. The PDF generator reads only this unchanged review-ID set from course.js."
+  },
+  "vocabHeadingPresentation": {
+    "style": "Turkish Title Case",
+    "previousPdfSha256": "47ad50f18c2c0318c601565c44a42221fdf5609f93799558b1b9f1174ae14551",
+    "changes": "Title and category typography only; original card content, pagination, and navigation preserved."
   }
 }

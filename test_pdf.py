@@ -5,6 +5,7 @@ from pypdf import PdfReader
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
 manifest=json.loads((ROOT/'pdf/manifest.json').read_text(encoding='utf-8'))
+def pdf_href(name):return 'pdf/'+name+('?v=20261228-titles' if name=='kelime-kartlari.pdf' else '')
 expected={'kelime-kartlari.pdf':31,'temel-dilbilgisi.pdf':8,'fiil-aileleri.pdf':19,'fiil-edat.pdf':3,'fatiha.pdf':7,'ihlas-kevser.pdf':7}
 docs=manifest['documents']
 assert {x['file']:x['pages'] for x in docs}==expected
@@ -56,9 +57,14 @@ for d in docs:
    assert reader.get_destination_page_number(dst)==idx
    pagetxt=reader.pages[idx].extract_text()
    assert f"{len(xp['ids'])} kart" in pagetxt and f"{idx+1:02d} / 31" in pagetxt
-   assert 'Kaynak ve teşekkür' not in pagetxt and 'Kullanım izni:' not in pagetxt
+   assert 'Kaynak Ve Teşekkür' not in pagetxt and 'Kullanım izni:' not in pagetxt
   assert reader.get_destination_page_number(reader.named_destinations['/source'])==30
+  toc=reader.pages[1].extract_text()
+  for expected_title,page_idx in [('Fiiller Ve Ameller',24),('İyi Dilekler',25),('Fiil Ve İsim Ekleri',12),('Resûller Ve Adlar',18),('Üstün İsimler',16)]:
+   assert expected_title in toc and expected_title in reader.pages[page_idx].extract_text()
+  assert 'Kaynak Ve Teşekkür' in toc
   final=reader.pages[-1].extract_text()
+  assert 'Kaynak Ve Teşekkür' in final
   assert 'İlim Talibi' in final and 'uzman denetimi henüz' in final and '500 kelimenin tamamı anlamına gelmez' in final
 assert sum(x['bytes'] for x in docs)<5_500_000
 lessons=json.loads((ROOT/'lessons.js').read_text(encoding='utf-8').removeprefix('const LESSONS = ').strip().removesuffix(';'))
@@ -91,7 +97,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
      assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth')
      box=panel.bounding_box();assert box and box['x']>=0 and box['x']+box['width']<=width+1
      assert panel.locator('a').count()==6
-     assert {a.get_attribute('href') for a in panel.locator('a').all()}=={'pdf/'+n for n in expected}
+     assert panel.locator('a strong').all_text_contents()==['Kelime Kartları','Temel Dilbilgisi','Fiil Aileleri','Fiil + Edat','Fâtiha','İhlâs Ve Kevser']
+     assert {a.get_attribute('href') for a in panel.locator('a').all()}=={pdf_href(n) for n in expected}
      assert all(a.bounding_box()['height']>=44 for a in panel.locator('a').all())
      if width==390 and url==base and os.environ.get('PDF_SCREENSHOT_DIR'):
       pg.screenshot(path=str(Path(os.environ['PDF_SCREENSHOT_DIR'])/f'menu-{theme}.png'))
@@ -102,7 +109,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
     for i,d in enumerate(docs):
      if i:summary.click()
      with pg.expect_download() as dl:
-      panel.locator(f'a[href="pdf/{d["file"]}"]').click()
+      panel.locator(f'a[href="{pdf_href(d["file"])}"]').click()
      assert dl.value.suggested_filename==d['file']
      assert hashlib.sha256(Path(dl.value.path()).read_bytes()).hexdigest()==d['sha256']
     assert not panel.is_visible()

@@ -6,3 +6,6 @@
 .course-notice{margin-bottom:16px}.course-notice summary{cursor:pointer}.course-notice p{margin:.6rem 0 0}.course-count-row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.course-count-row p{margin:8px 0}.card-visual{margin-bottom:0}.card-ar{margin:14px 0}.course-tools .course-modes{gap:6px}@media(max-width:680px){.course-intro{padding:16px 0 8px}.course-intro p{margin:.4rem 0}.course-tools{padding:12px}.course-modules{margin-bottom:8px}.course-notice{padding:10px 12px}.course-modes button{padding:.45rem .55rem}}
 
 .study-card .vocab-meaning{font-size:clamp(1.15rem,3vw,1.5rem);font-weight:650;text-align:center;line-height:1.5;margin:16px 0 8px;overflow-wrap:anywhere}
+
+/* Turkish page language makes title case respect İ/ı. */
+#modules strong,#group,#group option{text-transform:capitalize}

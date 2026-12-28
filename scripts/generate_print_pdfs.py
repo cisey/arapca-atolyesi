@@ -155,7 +155,7 @@ with sync_playwright() as p:
   print(name,len(reader.pages),path.stat().st_size,flush=True);page.close()
  browser.close()
 
-titles={'kelime-kartlari':'Kelime kartları','temel-dilbilgisi':'Temel dilbilgisi','fiil-aileleri':'Fiil aileleri','fiil-edat':'Fiil + edat','fatiha':'Fâtiha','ihlas-kevser':'İhlâs ve Kevser'}
+titles={'kelime-kartlari':'Kelime Kartları','temel-dilbilgisi':'Temel Dilbilgisi','fiil-aileleri':'Fiil Aileleri','fiil-edat':'Fiil + Edat','fatiha':'Fâtiha','ihlas-kevser':'İhlâs Ve Kevser'}
 source={f:subprocess.check_output(['git','-C',args.repo,'rev-parse',args.ref+':'+f]).decode().strip() for f in ('course-data.js','course.js','lessons.js')}
 manifest=[]
 for name,title in titles.items():

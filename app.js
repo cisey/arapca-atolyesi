@@ -19,6 +19,7 @@ let pref;try{pref=localStorage.getItem("arapca-theme")}catch{}setTheme(pref==="d
 function key(l,i){return l.sura+":"+l.verse+":"+i}
 function updateProgress(){let correct=0;for(const value of answers.values())if(value.correct)correct++;$("progress").textContent=answers.size+" / 43 yanıtlandı · "+correct+" doğru"}
 function render(){
+ const pdf=$("sura-pdf");if(pdf){const title=group==="Fâtiha"?"Fâtiha":"İhlâs Ve Kevser";pdf.href=group==="Fâtiha"?"pdf/fatiha.pdf":"pdf/ihlas-kevser.pdf";pdf.textContent=title+" PDF İndir ↓";pdf.setAttribute("aria-label",title+" PDF indir")}
  const nav=$("surahs");nav.replaceChildren();
  for(const name of groups){const ls=LESSONS.filter(l=>l.sura===name),b=make("button");b.type="button";b.setAttribute("aria-pressed",String(name===group));b.append(make("strong",null,name),make("small",null,ls.length+" ayet"));b.onclick=()=>{group=name;active=0;render();$("lesson").focus()};nav.append(b)}
  const list=LESSONS.filter(l=>l.sura===group),l=list[active],verses=$("verses");verses.replaceChildren();
@@ -28,7 +29,7 @@ function render(){
  const words=make("div","word-grid");
  for(const w of l.words){const box=make("article","word"),head=make("div","word-head");head.append(ar("strong",null,w.ar),make("span","badge",w.role));box.append(head,make("p",null,w.note));if(w.parts)box.append(ar("p","parts",w.parts));words.append(box)}panel.append(words);
  const quiz=make("section","quiz");quiz.append(make("h3",null,"Kendini dene"));l.questions.forEach((q,i)=>{const f=make("fieldset","question");f.append(make("legend",null,(i+1)+". "+q.prompt));const k=key(l,i),fb=make("p","feedback");fb.setAttribute("role","status");const btns=[];
- function paint(){const a=answers.get(k);btns.forEach((b,j)=>{b.classList.toggle("correct",!!a&&j===q.correct);b.classList.toggle("incorrect",!!a&&j===a.index&&j!==q.correct);b.setAttribute("aria-pressed",String(!!a&&j===a.index))});mixed(fb,a?(a.correct?"Doğru. ":"Tekrar düşün. Doğru cevap: "+q.options[q.correct]+". ")+q.explanation:"")}
+ function paint(){const a=answers.get(k);btns.forEach((b,j)=>{b.classList.toggle("correct",!!a&&j===q.correct);b.classList.toggle("incorrect",!!a&&j===a.index&&j!==q.correct);b.setAttribute("aria-pressed",String(!!a&&j===a.index))});fb.dataset.result=a?(a.correct?"correct":"incorrect"):"";mixed(fb,a?(a.correct?"✓ Doğru Cevap. ":"✕ Yanlış Cevap. Doğru cevap: "+q.options[q.correct]+". ")+q.explanation:"")}
  q.options.forEach((option,j)=>{const b=make("button","option",option);b.type="button";b.onclick=()=>{answers.set(k,{index:j,correct:j===q.correct});paint();updateProgress()};btns.push(b);f.append(b)});f.append(fb);paint();quiz.append(f)});panel.append(quiz);
  const actions=make("div","lesson-actions"),prev=make("button",null,"← Önceki ayet"),next=make("button",null,"Sonraki ayet →");prev.disabled=active===0;next.disabled=active===list.length-1;prev.onclick=()=>{active--;render();panel.focus()};next.onclick=()=>{active++;render();panel.focus()};actions.append(prev,next);panel.append(actions);updateProgress()
 }

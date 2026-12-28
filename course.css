@@ -8,4 +8,6 @@
 .study-card .vocab-meaning{font-size:clamp(1.15rem,3vw,1.5rem);font-weight:650;text-align:center;line-height:1.5;margin:16px 0 8px;overflow-wrap:anywhere}
 
 /* Turkish page language makes title case respect İ/ı. */
-#modules strong,#group,#group option{text-transform:capitalize}
+#modules,#modules option,#group,#group option{text-transform:capitalize}
+
+.course-topic-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:.65rem 0 0}.course-topic-row select{min-width:0;max-width:100%;flex:1 1 140px;font:inherit;font-weight:650;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:44px}.course-topic-row select[hidden]{display:none}.course-filters{grid-template-columns:minmax(0,1fr)}.course-filters .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

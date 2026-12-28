@@ -3,7 +3,11 @@ const ASSETS = ["./", "./index.html", "./style.css", "./lessons.js", "./app.js",
 self.addEventListener("install", event => {
   // Fetch the complete new release before activating, even if older tabs are open.
   // Bypass the HTTP cache to avoid precaching stale files from a previous release.
-  const fresh = ASSETS.map(path => new Request(new URL(path, self.registration.scope), {cache:"reload"}));
+  const fresh = ASSETS.map(path => {
+    const url = new URL(path, self.registration.scope);
+    url.searchParams.set("release", CACHE);
+    return new Request(url, {cache:"reload"});
+  });
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(fresh)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
@@ -14,5 +18,5 @@ self.addEventListener("fetch", event => {
   url.hash = "";
   if (event.request.method !== "GET" || url.origin !== self.location.origin ||
       !ASSETS.some(x => new URL(x, self.registration.scope).href === url.href)) return;
-  event.respondWith(caches.match(url.href, {cacheName:CACHE}).then(hit => hit || fetch(event.request)));
+  event.respondWith(caches.match(url.href, {cacheName:CACHE,ignoreSearch:true}).then(hit => hit || fetch(event.request)));
 });

@@ -157,9 +157,12 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].ok')
   Quiet.stale=False
   a.evaluate('()=>{window.__oldWorker=navigator.serviceWorker.controller;return navigator.serviceWorker.getRegistration().then(r=>r.update())}')
-  a.wait_for_function("caches.keys().then(k=>k.includes('arapca-public-v15')&&!k.includes('arapca-public-v14')&&navigator.serviceWorker.controller!==window.__oldWorker&&navigator.serviceWorker.controller?.state==='activated')")
+  # A synchronous controller-state predicate avoids a promise-valued polling race.
+  a.wait_for_function("navigator.serviceWorker.controller!==window.__oldWorker&&navigator.serviceWorker.controller?.state==='activated'")
+  keys=a.evaluate("caches.keys()")
+  assert 'arapca-public-v15' in keys and 'arapca-public-v14' not in keys,keys
   assert not v.is_closed()
-  cached=a.evaluate("caches.match(new URL('course.js',location.href),{cacheName:'arapca-public-v15',ignoreSearch:true}).then(r=>r.text())")
+  cached=a.evaluate("""async()=>{const cache=await caches.open('arapca-public-v15');const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""")
   assert 'Şu / o (eril tekil)' in cached and 'ESKİ KART' not in cached,'stale script in new release cache'
   a.reload()
   a.locator('#next').click()

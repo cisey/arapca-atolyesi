@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(["kelimeler.html","dilbilgisi.html","course.html"].includes(file)){
   const enabled=file==="kelimeler.html"?["vocab","verbs","edat"]:file==="dilbilgisi.html"?["grammar"]:["vocab","verbs","edat","grammar"];
   function routeModule(){const target=location.hash.slice(1);if(enabled.includes(target)&&moduleName!==target){selectModule(target)}else if(["vocab","verbs","edat","grammar"].includes(target)&&!enabled.includes(target)){selectModule(enabled[0])}}
-  document.querySelectorAll("#modules button").forEach(b=>b.hidden=!enabled.includes(b.dataset.module));if(!enabled.includes(moduleName))selectModule(enabled[0]);window.addEventListener("hashchange",routeModule);const filters=document.querySelector(".path-filter-details");if(filters)filters.open=matchMedia("(min-width: 1000px)").matches;return
+  if(!enabled.includes(moduleName))selectModule(enabled[0]);window.addEventListener("hashchange",routeModule);return
  }
  if(file!=="tekrar.html"&&file!=="gunluk.html")return;
  // Keep the already-tested renderer, source notes and exclusion logic intact.

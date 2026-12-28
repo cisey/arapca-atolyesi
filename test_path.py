@@ -12,7 +12,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
    source=(ROOT/'sw.js').read_text(encoding='utf8')
    if self.stale:
     # Reproduce the previous worker: no immediate activation.
-    source=source.replace('arapca-public-v16','arapca-public-v15').replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
+    source=source.replace('arapca-public-v17','arapca-public-v15').replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
    body=source.encode('utf8')
    self.send_response(200);self.send_header('Content-Type','application/javascript');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
   if self.stale and path.endswith('/course.js'):
@@ -40,12 +40,19 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
      assert page.locator('html').get_attribute('data-theme')==theme
      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,theme,file)
    page.goto(base+'kelimeler.html#vocab');page.locator('#study-card .card-ar').wait_for()
-   assert page.locator('#modules button:visible').count()==3
+   assert page.locator('#modules option').count()==3 and page.locator('#modules').is_visible()
+   assert page.locator('#search,.course-modules').count()==0
    for m,n in [('vocab',340),('verbs',206),('edat',24)]:
-    page.locator(f'[data-module="{m}"]').click()
+    page.locator("#modules").select_option(m)
     assert page.locator('#counts').inner_text().startswith(f'1 / {n} kart')
+    file={'vocab':'kelime-kartlari.pdf','verbs':'fiil-aileleri.pdf','edat':'fiil-edat.pdf'}[m]
+    href='pdf/'+file+('?v=20261228-titles' if m=='vocab' else '')
+    assert page.locator('#topic-pdf').get_attribute('href')==href
+    with page.expect_download() as dl:page.locator('#topic-pdf').click()
+    assert dl.value.suggested_filename==file and dl.value.path().read_bytes()==(ROOT/'pdf'/file).read_bytes()
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    # Browser fragment change must update displayed module even without reload.
-   page.locator('[data-module="verbs"]').click()
+   page.locator("#modules").select_option("verbs")
    page.evaluate("location.hash='vocab'")
    page.wait_for_function('moduleName==="vocab"')
    assert page.locator('#counts').inner_text().startswith('1 / 340 kart')
@@ -57,8 +64,34 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
    assert page.locator('#counts').inner_text().startswith('1 / 8 kart')
    page.goto(base+'index.html');page.evaluate("location.hash='lesson'");page.wait_for_url(base+'sureler.html#lesson')
    page.goto(base+'dilbilgisi.html#grammar')
-   assert page.locator('#modules button:visible').count()==1
+   assert page.locator('#modules option').count()==1 and not page.locator('#modules').is_visible()
+   assert page.locator('#search,.course-modules').count()==0
    assert page.locator('#counts').inner_text().startswith('1 / 8 kart')
+   assert page.locator('#topic-pdf').get_attribute('href')=='pdf/temel-dilbilgisi.pdf'
+   with page.expect_download() as dl:page.locator('#topic-pdf').click()
+   assert dl.value.path().read_bytes()==(ROOT/'pdf/temel-dilbilgisi.pdf').read_bytes()
+   # The reported mobile grammar question: wrong choice red, correct green,
+   # an explicit status before the explanation, then the correct retry.
+   page.locator('#quiz').click()
+   page.evaluate('()=>{pos=items.findIndex(q=>q.prompt.includes("Erkeğe")&&q.prompt.includes("bağımsız zamir"));if(pos<0)throw Error("reported example missing");render()}')
+   correct=page.evaluate('items[pos].correct')
+   wrong=(correct+1)%3
+   page.locator('.option').nth(wrong).click()
+   assert page.locator('.feedback').inner_text()=='✕ Yanlış Cevap'
+   assert page.locator('.option').nth(wrong).evaluate('e=>e.classList.contains("incorrect")')
+   assert page.locator('.option').nth(correct).evaluate('e=>e.classList.contains("correct")')
+   assert page.locator('.feedback').evaluate('e=>e.nextElementSibling.classList.contains("answer-panel")')
+   page.locator('.option').nth(correct).click()
+   assert page.locator('.feedback').inner_text()=='✓ Doğru Cevap'
+   assert not page.locator('.option.incorrect').count()
+   # Use a separate clean storage context for the daily/review test below.
+   page.evaluate('()=>{for(const k of Object.keys(localStorage))if(k.startsWith("arapca-learning-path-v2:event:"))localStorage.removeItem(k)}')
+   page.goto(base+'sureler.html')
+   for j,file in [(0,'fatiha.pdf'),(1,'ihlas-kevser.pdf'),(2,'ihlas-kevser.pdf')]:
+    page.locator('#surahs button').nth(j).click()
+    assert page.locator('#sura-pdf').get_attribute('href')=='pdf/'+file
+    with page.expect_download() as dl:page.locator('#sura-pdf').click()
+    assert dl.value.path().read_bytes()==(ROOT/'pdf'/file).read_bytes()
    for old,target in [('#study','sureler.html#study'),('#examples','sureler.html#examples'),('#pdf-notlari','pdf-notlari.html#pdf-notlari'),('#grammar','dilbilgisi.html#grammar'),('#lesson','sureler.html#lesson'),('#progress','sureler.html#progress'),('#surahs','sureler.html#surahs'),('#verses','sureler.html#verses'),('#study-title','sureler.html#study-title'),('#demo-title','sureler.html#demo-title'),('#pdf-title','pdf-notlari.html#pdf-title')]:
     page.goto(base+old);page.wait_for_url(base+target)
    page.goto(base+'gunluk.html')
@@ -160,9 +193,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   # A synchronous controller-state predicate avoids a promise-valued polling race.
   a.wait_for_function("navigator.serviceWorker.controller!==window.__oldWorker&&navigator.serviceWorker.controller?.state==='activated'")
   keys=a.evaluate("caches.keys()")
-  assert 'arapca-public-v16' in keys and 'arapca-public-v15' not in keys,keys
+  assert 'arapca-public-v17' in keys and 'arapca-public-v15' not in keys,keys
   assert not v.is_closed()
-  cached=a.evaluate("""async()=>{const cache=await caches.open('arapca-public-v16');const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""")
+  cached=a.evaluate("""async()=>{const cache=await caches.open('arapca-public-v17');const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""")
   assert 'Şu / o (eril tekil)' in cached and 'ESKİ KART' not in cached,'stale script in new release cache'
   a.reload()
   a.locator('#next').click()

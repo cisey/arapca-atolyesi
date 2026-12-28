@@ -73,9 +73,9 @@ with sync_playwright() as p:
                     for qidx,q in enumerate(l['questions']):
                         Q=page.locator('.question').nth(qidx)
                         Q.locator('.option').nth((q['correct']+1)%3).click()
-                        assert Q.locator('.feedback').inner_text().startswith('Tekrar düşün.')
+                        assert Q.locator('.feedback').inner_text().startswith('✕ Yanlış Cevap.')
                         Q.locator('.option').nth(q['correct']).click()
-                        assert Q.locator('.feedback').inner_text().startswith('Doğru.')
+                        assert Q.locator('.feedback').inner_text().startswith('✓ Doğru Cevap.')
                         assert Q.locator('.feedback').evaluate(r'''el=>{const re=/\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*(?:[ \t]+\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*)*/gu;return [...el.textContent.matchAll(re)].map(x=>x[0]).join('|')===[...el.querySelectorAll('bdi[lang=ar][dir=rtl]')].map(x=>x.textContent).join('|')}''')
             assert page.locator('#progress').inner_text()=='43 / 43 yanıtlandı · 43 doğru'
         page.locator('#surahs button').first.click()

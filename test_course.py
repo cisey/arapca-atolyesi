@@ -24,7 +24,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
     url=f'http://127.0.0.1:{server.server_port}/{ROOT.name}/'
     with sync_playwright() as p:
         chrome=Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe')
-        b=p.chromium.launch(executable_path=str(chrome) if chrome.exists() else None,headless=True)
+        b=p.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or (str(chrome) if chrome.exists() else None),headless=True)
         for width in (320,390,1366):
             ctx=b.new_context(viewport={'width':width,'height':900},color_scheme='light')
             page=ctx.new_page();errors=[];requests=[]
@@ -41,7 +41,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
                     page.locator(f'button[data-view="{view}"]').click()
                     assert page.locator('html').get_attribute('data-view')==view
                     for m,(n,q) in expected.items():
-                        page.locator(f'[data-module="{m}"]').click()
+                        page.locator("#modules").select_option(m)
                         page.locator('#learn').click()
                         assert page.locator('#counts').inner_text().startswith(f'1 / {n} kart')
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -49,7 +49,18 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
                         page.locator('#quiz').click()
                         assert page.locator('#counts').inner_text().startswith(f'1 / {q} soru')
                         if m=='grammar':
-                            page.locator('.option').first.click()
+                            correct=page.evaluate('items[pos].correct')
+                            wrong=(correct+1)%page.locator('.option').count()
+                            page.locator('.option').nth(wrong).click()
+                            assert page.locator('.feedback').inner_text()=='✕ Yanlış Cevap'
+                            assert page.locator('.option.incorrect').count()==1 and page.locator('.option.correct').count()==1
+                            assert page.locator('.option').nth(wrong).get_attribute('aria-pressed')=='true'
+                            color=lambda loc:loc.evaluate("e=>[getComputedStyle(e).color,getComputedStyle(e).backgroundColor]")
+                            assert color(page.locator('.option.incorrect'))!=color(page.locator('.option.correct'))
+                            page.locator('.option').nth(correct).click()
+                            assert page.locator('.feedback').inner_text()=='✓ Doğru Cevap'
+                            assert page.locator('.option.incorrect').count()==0
+                            assert page.locator('.option.correct').get_attribute('aria-pressed')=='true'
                         else:
                             page.get_by_role('button',name='Cevabı göster').click()
                             page.get_by_role('button',name='Bildim',exact=True).click()
@@ -65,7 +76,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
                 # Reviewed semantic conflicts, duplicate reverse entries and note display.
                 assert page.evaluate("""()=>{const vocab=D.vocab,find=id=>vocab.find(c=>c.id===id),ids=["p6-002","p6-004","p10-094","p10-095","p10-096","p10-098","p10-099","p11-136"];return vocabReviewOnly.size===31&&ids.every(id=>questions("vocab",find(id)).length===0)&&vocab.filter(c=>!vocabReviewOnly.has(c.id)&&ambiguousReverse(c)).length===21&&questions("vocab",find("p14-218")).length===1&&questions("vocab",find("p6-019")).every(q=>q.review.includes("dişil"))}""")
                 assert page.evaluate("""()=>{selectModule("vocab");changeMode("learn");pos=items.findIndex(c=>c.id==="p6-002");render();const p=document.querySelector("#study-card");return p.children.length===3&&p.querySelector(".card-ar").textContent==="ذَلِكَ"&&p.querySelector(".vocab-meaning").textContent==="Şu / o (eril tekil)"&&!p.querySelector(".warning,.card-kicker")}""")
-                assert page.evaluate("""()=>{selectModule("vocab");changeMode("learn");$("search").value="Şu / o (eril tekil)";rebuild();const ok=items.some(c=>c.id==="p6-002");$("search").value="";rebuild();return ok}""")
+                assert page.locator("#search").count()==0
                 assert page.evaluate("""()=>{changeMode("quiz");for(const direction of ["ar","tr"]){pos=items.findIndex(q=>q.id.endsWith("p6-019:"+direction));if(pos<0)return false;render();[...document.querySelectorAll("#study-card button")].find(x=>x.textContent==="Cevabı göster").click();const t=document.querySelector(".answer-panel").textContent;if(!t.includes("Öğrenme / denetim notu")||!t.includes("dişil")||!t.includes("Kaynakta verilen karşılık"))return false}return true}""")
                 assert page.evaluate("""()=>{selectModule("verbs");changeMode("quiz");pos=items.findIndex(q=>q.c.id==="v25-03");render();document.querySelector("#study-card button").click();const t=document.querySelector(".answer-panel").textContent;return t.includes("Kaynakta verilen karşılık")&&t.includes("zannetmek")&&t.includes("test dışında")}""")
                 assert page.evaluate("""()=>{selectModule("edat");changeMode("quiz");pos=items.findIndex(q=>q.c.id==="e40-L01");render();document.querySelector("#study-card button").click();const t=document.querySelector(".answer-panel").textContent;return t.includes("darbe, vuruş")&&t.includes("vurdu")&&t.includes("etken mâzi")}""")
@@ -85,17 +96,17 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
                 # Every question is rendered and answer is checked, without serial UI IPC.
                 result=page.evaluate("""()=>{let total=0;for(const m of ["vocab","verbs","edat","grammar"]){selectModule(m);changeMode("quiz");for(pos=0;pos<items.length;pos++){const q=items[pos];render();if(q.options){document.querySelectorAll(".option")[q.correct].click()}else{[...document.querySelectorAll("#study-card button")].find(x=>x.textContent==="Cevabı göster").click();[...document.querySelectorAll(".quiz-actions button")].find(x=>x.textContent==="Bildim").click()}if(document.querySelector(".answer-panel").hidden||!mark.get(q.id)||!document.querySelector(".answer-panel").textContent.includes(q.answer))throw Error(q.id);total++}}return total}""")
                 assert result==1443,result
-            page.locator('[data-module="vocab"]').click();page.locator('#learn').click()
+            page.locator("#modules").select_option("vocab");page.locator('#learn').click()
             page.locator('#group').select_option(index=1)
             assert page.locator('#counts').inner_text()!='1 / 340 kart'
-            page.locator('#search').fill('zzznosuchword123')
-            assert page.locator('#study-card').inner_text().startswith('Aramayı')
-            page.locator('#search').fill('')
+            assert page.locator('#search').count()==0
+            page.locator('#group').select_option('')
+            assert page.locator('#counts').inner_text()=='1 / 340 kart'
             page.locator('button[data-view="desktop"]').click();page.reload();assert page.locator('html').get_attribute('data-view')=='desktop'
             page.locator('button[data-view="mobile"]').click();page.reload();assert page.locator('html').get_attribute('data-view')=='mobile'
             page.wait_for_function('navigator.serviceWorker.controller !== null')
             ctx.set_offline(True);page.reload();page.locator('#study-card .card-ar').wait_for()
-            page.locator('[data-module="edat"]').click();page.locator('#quiz').click();page.get_by_role('button',name='Cevabı göster').click();assert page.locator('.answer-panel').is_visible()
+            page.locator("#modules").select_option("edat");page.locator('#quiz').click();page.get_by_role('button',name='Cevabı göster').click();assert page.locator('.answer-panel').is_visible()
             assert not errors,errors
             assert all(x.startswith(url) for x in requests),requests
             print(f'{width}px: both view modes, both themes, 4 modules, filters, questions, no overflow/errors, persistence and offline PASS')

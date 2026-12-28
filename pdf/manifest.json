@@ -559,7 +559,7 @@
     }
   ],
   "compatibleWebCourse": {
-    "blobSha": "e1e5267fd0841e6fe0dcb6a864d98605bf18bf98",
+    "blobSha": "e39d623629c00f263611e036aa7a685177fc1a42",
     "vocabReviewOnly": [
       "p10-094",
       "p10-095",
@@ -593,7 +593,7 @@
       "p9-085",
       "p9-086"
     ],
-    "note": "Only web learning-card display and search changed; PDF source provenance above refers to the original generation. The PDF generator reads only this unchanged review-ID set from course.js."
+    "note": "Only web display/navigation/filter controls changed; PDF source provenance above refers to the original generation. The PDF generator reads only this unchanged review-ID set from course.js."
   },
   "vocabHeadingPresentation": {
     "style": "Turkish Title Case",

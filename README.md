@@ -52,9 +52,11 @@ Depo, proje belgeleri ve bağımsız hazırlanmış kamuya açık öğrenme uygu
 
 **Arabic Workshop:** A Turkish-first learning-tool project for Qur’anic Arabic, moving from vocabulary practice to grammar, verb families and guided passage analysis. The public learning app contains permission-based vocabulary and verb study cards, original grammar exercises, and selected passage analysis; original source PDFs and private files are not redistributed.
 
-## PDF çalışma notları
+## PDF ve Anki çalışma dosyaları
 
 Üst menüdeki PDF düğmesinden veya PDF kütüphanesinden 6 özgün, güncel A4 çalışma notu indirilebilir. Bunlar izinli eğitim uyarlamalarıdır; kaynak kitabın orijinali/taraması değildir. İndirme çevrimiçi yapılır, indirilen dosyalar çevrimdışı kullanılabilir.
+
+**[Anki destesini indir](https://cisey.github.io/arapca-atolyesi/anki/kuranda-en-sik-gecen-kelimeler.apkg):** 340 kelime kartı, 28 konu; Arapça → Türkçe, kendini değerlendirme. Anki veya AnkiDroid uygulamasında içe aktarılır; web ilerlemesiyle eşitlenmez. Ses yoktur. İzinli çalışma uyarlaması, İlim Talibi kaynak atfı deste içinde de yer alır.
 
 ### PDF üretimi
 

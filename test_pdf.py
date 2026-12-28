@@ -1,5 +1,5 @@
 """Public PDF asset integrity, navigation, and local download regression."""
-import functools, hashlib, http.server, json, os, re, threading, unicodedata
+import functools, hashlib, html, http.server, json, os, re, sqlite3, tempfile, threading, unicodedata, zipfile
 from pathlib import Path
 from pypdf import PdfReader
 from playwright.sync_api import sync_playwright
@@ -24,6 +24,38 @@ for f,h in manifest['sourceBlobSha'].items():
  else:
   assert blobsha(b)==h,(f,h,blobsha(b))
 data=json.loads((ROOT/'course-data.js').read_text(encoding='utf-8').removeprefix('const COURSE_DATA=').strip().removesuffix(';'))
+# The public Anki package is the exact independently checked deck; verify all
+# notes against live vocabulary, including the canonical short Turkish meaning.
+anki=ROOT/'anki/kuranda-en-sik-gecen-kelimeler.apkg'
+assert hashlib.sha256(anki.read_bytes()).hexdigest()=='e85acc5f828c3a563db1ce7cc2dc492f9bb56f3caaa9eb1f9733e8fb185d5bf5'
+assert anki.stat().st_size==250074
+vocab={c['id']:c for c in data['vocab']}
+gloss=json.loads(re.search(r'const VOCAB_LEARNING_GLOSSES=Object\.freeze\((\{.*?\})\);',(ROOT/'course.js').read_text(encoding='utf8'),re.S).group(1))
+with zipfile.ZipFile(anki) as z,tempfile.TemporaryDirectory() as temp:
+ assert z.testzip() is None and set(z.namelist())=={'collection.anki2','media'}
+ assert json.loads(z.read('media'))=={}
+ db=Path(temp)/'collection.anki2';db.write_bytes(z.read(db.name))
+ with sqlite3.connect(db) as con:
+  assert con.execute('pragma integrity_check').fetchone()==('ok',)
+  assert con.execute('select count(*) from notes').fetchone()==(340,)
+  assert con.execute('select count(*) from cards').fetchone()==(340,)
+  assert con.execute('select count(distinct nid),count(distinct did) from cards').fetchone()==(340,28)
+  assert con.execute('select count(*) from revlog').fetchone()==(0,)
+  assert con.execute('select distinct type,queue from cards').fetchall()==[(0,0)]
+  assert con.execute('select count(*) from cards left join notes on cards.nid=notes.id where notes.id is null').fetchone()==(0,)
+  seen=set();groups={}
+  for fields,did in con.execute('select notes.flds,cards.did from notes join cards on cards.nid=notes.id'):
+   ident,arabic,turkish,icon,topic,cue,context,source=map(html.unescape,fields.split(chr(31)))
+   assert ident in vocab and ident not in seen
+   c=vocab[ident];seen.add(ident)
+   assert arabic==c['ar'] and turkish==(gloss.get(ident) or c.get('learningCounterpart') or c['tr'])
+   assert icon and topic and 'İlim Talibi' in source
+   groups.setdefault(c['group'],set()).add(did)
+  assert seen==set(vocab) and len(groups)==28 and all(len(ids)==1 for ids in groups.values())
+  deckinfo,modelinfo=con.execute('select decks,models from col').fetchone()
+  assert 'İlim Talibi' in json.dumps(json.loads(deckinfo),ensure_ascii=False)
+  assert not re.search(r'(?i)libfile_|file:///|@gmail\.com|@outlook\.com|private-review',deckinfo+modelinfo)
+print('Anki: 340/340 Arabic/Turkish matching notes, 28 topics, new cards and exact package verified.')
 for d in docs:
  f=ROOT/'pdf'/d['file']; b=f.read_bytes(); assert b.startswith(b'%PDF-') and len(b)==d['bytes'] and hashlib.sha256(b).hexdigest()==d['sha256']
  reader=PdfReader(f); assert len(reader.pages)==d['pages']
@@ -96,9 +128,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
      summary.focus();pg.keyboard.press('Enter');assert panel.is_visible()
      assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth')
      box=panel.bounding_box();assert box and box['x']>=0 and box['x']+box['width']<=width+1
-     assert panel.locator('a').count()==6
-     assert panel.locator('a strong').all_text_contents()==['Kelime Kartları','Temel Dilbilgisi','Fiil Aileleri','Fiil + Edat','Fâtiha','İhlâs Ve Kevser']
-     assert {a.get_attribute('href') for a in panel.locator('a').all()}=={pdf_href(n) for n in expected}
+     assert panel.locator('a').count()==7
+     assert panel.locator('a strong').all_text_contents()==['Kelime Kartları','Temel Dilbilgisi','Fiil Aileleri','Fiil + Edat','Fâtiha','İhlâs Ve Kevser','Anki Destesi']
+     assert {a.get_attribute('href') for a in panel.locator('a').all()}=={pdf_href(n) for n in expected}|{'anki/kuranda-en-sik-gecen-kelimeler.apkg'}
      assert all(a.bounding_box()['height']>=44 for a in panel.locator('a').all())
      if width==390 and url==base and os.environ.get('PDF_SCREENSHOT_DIR'):
       pg.screenshot(path=str(Path(os.environ['PDF_SCREENSHOT_DIR'])/f'menu-{theme}.png'))
@@ -113,12 +145,21 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
      assert dl.value.suggested_filename==d['file']
      assert hashlib.sha256(Path(dl.value.path()).read_bytes()).hexdigest()==d['sha256']
     assert not panel.is_visible()
+    summary.click()
+    with pg.expect_download() as dl:panel.locator('a[href$=".apkg"]').click()
+    assert dl.value.suggested_filename=='kuranda-en-sik-gecen-kelimeler.apkg'
+    assert dl.value.path().read_bytes()==(ROOT/'anki/kuranda-en-sik-gecen-kelimeler.apkg').read_bytes()
+    assert not panel.is_visible()
+    pg.goto(base+'pdf-notlari.html#anki');pg.locator('#anki h2').wait_for()
+    with pg.expect_download() as dl:pg.locator('#anki a[download]').click()
+    assert dl.value.path().read_bytes()==(ROOT/'anki/kuranda-en-sik-gecen-kelimeler.apkg').read_bytes()
+    pg.goto(url)
     pg.wait_for_function('navigator.serviceWorker.controller !== null')
     cx.set_offline(True);pg.reload();summary.click();assert panel.is_visible()
     assert 'internet gerekir' in panel.inner_text().lower()
     pg.keyboard.press('Escape');cx.set_offline(False)
    assert not errors,errors
-   print(f'{width}px: both themes, both Pages, keyboard, all 12 PDF downloads and offline menu passed')
+   print(f'{width}px: both themes, both Pages, keyboard, PDF and Anki downloads and offline menu passed')
    cx.close()
   browser.close()
  srv.shutdown()

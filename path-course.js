@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(["kelimeler.html","dilbilgisi.html","course.html"].includes(file)){
   const enabled=file==="kelimeler.html"?["vocab","verbs","edat"]:file==="dilbilgisi.html"?["grammar"]:["vocab","verbs","edat","grammar"];
   function routeModule(){const target=location.hash.slice(1);if(enabled.includes(target)&&moduleName!==target){selectModule(target)}else if(["vocab","verbs","edat","grammar"].includes(target)&&!enabled.includes(target)){selectModule(enabled[0])}}
-  if(!enabled.includes(moduleName))selectModule(enabled[0]);window.addEventListener("hashchange",routeModule);return
+  if(!enabled.includes(moduleName))selectModule(enabled[0]);const anki=$("topic-anki");function updateAnki(){if(anki)anki.hidden=moduleName!=="vocab"}updateAnki();$("modules").addEventListener("change",updateAnki);window.addEventListener("hashchange",()=>{routeModule();updateAnki()});return
  }
  if(file!=="tekrar.html"&&file!=="gunluk.html")return;
  // Keep the already-tested renderer, source notes and exclusion logic intact.

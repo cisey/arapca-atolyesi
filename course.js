@@ -47,7 +47,7 @@ function questions(m,c){
  return c.questions.map((x,i)=>({...q(i,x[0],x[1][x[2]],x[3]),options:x[1],correct:x[2]}))
 }
 function selectModule(m){moduleName=m;pos=0;shuffleMode=false;$("search").value="";const sel=$("group");sel.replaceChildren(new Option("Tüm konular",""));for(const [id,name] of Object.entries(groups[m]))sel.append(new Option(name,id));document.querySelectorAll("#modules button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.module===m)));if(location.hash!=="#"+m){try{history.replaceState(null,"","#"+m)}catch{location.hash=m}}rebuild()}
-function buildItems(){const cat=$("group").value,s=normalize($("search").value.trim());const cards=D[moduleName].filter(c=>(!cat||categories[moduleName](c)===cat)&&(!s||normalize(JSON.stringify(c)).includes(s)));const out=mode==="quiz"?cards.flatMap(c=>questions(moduleName,c)):cards;if(shuffleMode){for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}}return out}
+function buildItems(){const cat=$("group").value,s=normalize($("search").value.trim());const cards=D[moduleName].filter(c=>(!cat||categories[moduleName](c)===cat)&&(!s||normalize(JSON.stringify(c)).includes(s)||(moduleName==="vocab"&&normalize(VOCAB_LEARNING_GLOSSES[c.id]||"").includes(s))));const out=mode==="quiz"?cards.flatMap(c=>questions(moduleName,c)):cards;if(shuffleMode){for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}}return out}
 function rebuild(){items=buildItems();pos=0;render()}
 function para(label,text,cls){const n=el("p",cls);n.append(el("strong",null,label+" "),el("span",null,text));return n}
 // Learning meanings are the same reviewed, concise display counterparts as the digital vocabulary booklet.

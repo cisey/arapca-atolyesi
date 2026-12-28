@@ -159,15 +159,17 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   a.evaluate('()=>{window.__oldWorker=navigator.serviceWorker.controller;return navigator.serviceWorker.getRegistration().then(r=>r.update())}')
   a.wait_for_function("caches.keys().then(k=>k.includes('arapca-public-v15')&&!k.includes('arapca-public-v14')&&navigator.serviceWorker.controller!==window.__oldWorker&&navigator.serviceWorker.controller?.state==='activated')")
   assert not v.is_closed()
+  cached=a.evaluate("caches.match(new URL('course.js',location.href),{cacheName:'arapca-public-v15',ignoreSearch:true}).then(r=>r.text())")
+  assert 'Şu / o (eril tekil)' in cached and 'ESKİ KART' not in cached,'stale script in new release cache'
   a.reload()
   a.locator('#next').click()
-  assert a.locator('.vocab-meaning').inner_text()=='Şu / o (eril tekil)'
+  assert a.locator('.vocab-meaning').inner_text()=='Şu / o (eril tekil)',a.locator('#study-card').inner_text()
   assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].ok')
   v.reload();v.locator('#next').click()
-  assert v.locator('.vocab-meaning').inner_text()=='Şu / o (eril tekil)'
+  assert v.locator('.vocab-meaning').inner_text()=='Şu / o (eril tekil)',v.locator('#study-card').inner_text()
   c.set_offline(True)
   a.reload();a.locator('#next').click()
-  assert a.locator('.vocab-meaning').inner_text()=='Şu / o (eril tekil)'
+  assert a.locator('.vocab-meaning').inner_text()=='Şu / o (eril tekil)',a.locator('#study-card').inner_text()
   assert a.evaluate('ArapcaPath.state.records["vocab:p6-005:ar"].ok')
   c.close()
   print("Old open tabs upgraded, HTTP cache bypassed, study progress and offline preserved")

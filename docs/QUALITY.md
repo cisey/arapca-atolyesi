@@ -95,3 +95,9 @@ Kamuya açık uygulamada site dosyaları değiştiğinde çevrimdışı önbelle
 
 - Kare kartların eski ayrı tema anahtarı yalnız ana tercih yoksa taşınır. Tüm sayfalar mevcut arapca-theme tercihini kullanır; ilk boyamadan önce tema ayarlanır. Geri/ileri ve açık sekmeler arası tema değişimi izlenir. Çalışma verileri, ses dosyaları ve PDF/Anki içerikleri değişmez.
 - Koyu sistem temasında ana sayfada açık tema seçme, kare kartlara geçme, oradan koyu seçip geri dönme ve tüm bölümlerde tutarlılık ile iki sekme arasında tema eşitlemesi test edilir. Önbellek v23.
+
+## Kare kartların sade Anki cevabı (30 Aralık)
+
+- MP3 ve cihaz sesi destekli 290 kartın Türkçe karşılığı dışında kalan kaynak/bağlam metni HTML ile gizlendi; tüm not metni, kaynak/konu etiketleri, Arapça biçimler ve sesler korundu. 266 MP3 dosyası birebir aynıdır.
+- Önceki her iki APKG ile karşılaştırmada 290 not GUID/kimliği, 290 kart kimliği ve sıra/zamanlama alanları, not tipi, alan şeması ve medya içeriği değişmedi. Gerçek Anki 26.11 çekirdeğinde her desteye 3 gerçek tekrar yapılıp yeni sürüm yeniden içe aktarıldı: 290 mevcut not güncellendi, yeni/çakışan not 0; kart kimlikleri, bütün zamanlama alanları ve tekrar geçmişi korundu. Chromium 320/390/1366 pikselde her iki tema için 290 cevabın yalnız Türkçe karşılık göstermesi doğrulandı. Gerçek AnkiDroid cihaz kabulü henüz yapılmadı.
+- `python scripts/simplify_anki_back.py --out <ayrı-dizin>` var olan APKG paketlerini kimlikleri değiştirmeden dönüştürür. `python test_anki_sade.py` yapısal ve Chromium görünürlüğünü denetler; ayrıca `--baseline-dir <önceki-anki-dizini> --native` (Anki 26.11 Python paketi) gerçek çekirdek yeniden içe aktarma denetimini çalıştırır.

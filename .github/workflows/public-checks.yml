@@ -21,3 +21,4 @@ jobs:
       - run: python test_pdf.py
       - run: python test_path.py
       - run: python test_kare_kartlar.py
+      - run: python test_anki_sade.py

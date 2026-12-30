@@ -29,7 +29,7 @@ Ana sayfa yol haritasını gösterir. Dört ayrı bölüm (Kelimeler, Dilbilgisi
 
 ## Kare kelime kartları (30 Aralık)
 
-[340 kayıtlı kare kartlar](https://cisey.github.io/arapca-atolyesi/kare-kartlar.html) — 28 konu, görselli/yalın görünüm, arama, gizli anlam ve karıştırma. 313 kart için önceden üretilmiş MP3 yerel ses motoru olmadan çalar; 27 ek/kalıp bağımsız seslendirilmez. [290 kartlık MP3 sesli Anki dosyası](https://cisey.github.io/arapca-atolyesi/anki/arapca-anki-mp3-290.apkg) 266 gömülü MP3 içerir. Otomatik telaffuz henüz uzman onayı almadı; ilk biçim ve kaynak metin korunur. Önceki desteler için yedek alıp Anki’nin not türlerini birleştirme seçeneğini kullanın.
+[340 kayıtlı kare kartlar](https://cisey.github.io/arapca-atolyesi/kare-kartlar.html) — 28 konu, görselli/yalın görünüm, arama, gizli anlam ve karıştırma. 313 kart için önceden üretilmiş MP3 yerel ses motoru olmadan çalar; 27 ek/kalıp bağımsız seslendirilmez. [290 kartlık MP3 sesli Anki dosyası](https://cisey.github.io/arapca-atolyesi/anki/arapca-anki-mp3-290.apkg) 266 gömülü MP3 içerir. Otomatik telaffuz henüz uzman onayı almadı; ilk biçim ve kaynak metin korunur. Önceki desteler için yedek alıp Anki’nin not türlerini birleştirme seçeneğini kullanın. Kare kartların cevap yüzünde artık yalnız Türkçe karşılık görünür; kaynak sayfası, kayıt kimliği ve öğrenme notları gizli olarak korunur. Aynı desteyi güncellerken tekrar geçmişini korumak için önce yedek alın, mevcut kartları güncelleyin ve zamanlama/deste ayarlarını içe aktarmayın.
 
 ## Neyi hedefliyoruz?
 

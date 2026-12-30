@@ -130,7 +130,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
      assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth')
      box=panel.bounding_box();assert box and box['x']>=0 and box['x']+box['width']<=width+1
      assert panel.locator('a').count()==7
-     assert panel.locator('a strong').all_text_contents()==['Kelime Kartları','Temel Dilbilgisi','Fiil Aileleri','Fiil + Edat','Fâtiha','İhlâs Ve Kevser','Anki Destesi']
+     assert panel.locator('a strong').all_text_contents()==['Kelime Kartları','Anki Destesi','Temel Dilbilgisi','Fiil Aileleri','Fiil + Edat','Fâtiha','İhlâs Ve Kevser']
      assert {a.get_attribute('href') for a in panel.locator('a').all()}=={pdf_href(n) for n in expected}|{'anki/kuranda-en-sik-gecen-kelimeler.apkg'}
      assert all(a.bounding_box()['height']>=44 for a in panel.locator('a').all())
      if width==390 and url==base and os.environ.get('PDF_SCREENSHOT_DIR'):

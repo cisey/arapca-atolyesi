@@ -90,3 +90,8 @@ Kamuya açık uygulamada site dosyaları değiştiğinde çevrimdışı önbelle
 
 - Dört öğrenme bölümü sayfanın başında; günlük ders ayrı, kompakt ikincil işlem. Kare kartlar ve PDF notları belirgin başlıklara sahip; teşekkür ve kaynaklar footer bağlantısıdır. Footer metni ortalanır. PDF/Anki indirme bağlantıları ve içerikleri korunur.
 - 320/390/1366 px açık/koyu temada mevcut öğrenme, tekrar ve çevrimdışı akış testleri; ayrıca mobil/masaüstü seçimi, dört bölümün günlük dersin üstünde kalması, footer ve PDF bağlantıları test sözleşmesine eklendi. Sürüm önbelleği v22. Fiziksel telefon kabulü ayrı.
+
+## Ortak tema tercihi · 30 Aralık 2026
+
+- Kare kartların eski ayrı tema anahtarı yalnız ana tercih yoksa taşınır. Tüm sayfalar mevcut arapca-theme tercihini kullanır; ilk boyamadan önce tema ayarlanır. Geri/ileri ve açık sekmeler arası tema değişimi izlenir. Çalışma verileri, ses dosyaları ve PDF/Anki içerikleri değişmez.
+- Koyu sistem temasında ana sayfada açık tema seçme, kare kartlara geçme, oradan koyu seçip geri dönme ve tüm bölümlerde tutarlılık ile iki sekme arasında tema eşitlemesi test edilir. Önbellek v23.

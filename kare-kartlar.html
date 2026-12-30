@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Arapça Atölyesi · Kare Kelime Kartları</title><meta name="description" content="340 Arapça kelime kaydı, görselli ve yalın kartlar; yerel ses ve Anki çalışması."><script defer src="view.js"></script>
+<head><meta charset="utf-8"><script src="theme.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Arapça Atölyesi · Kare Kelime Kartları</title><meta name="description" content="340 Arapça kelime kaydı, görselli ve yalın kartlar; yerel ses ve Anki çalışması."><script defer src="view.js"></script>
 <style>
 
 :root {color-scheme:light;--bg:#f5f5f1;--surface:#fff;--ink:#24302c;--muted:#52645a;--line:#ccd5ce;--accent:#17684f;--selected:#e4f0e9;--art:#edf4ed;--art-ink:#367358;--warm:#d3a146;--water:#477f98;--sky:#98bfd0;--on-accent:#fff;--focus:#17684f}
@@ -223,9 +223,6 @@ $("shuffle").addEventListener("click",()=>{shuffled=!shuffled;order=words.slice(
 $("stop").addEventListener("click",()=>stopSpeech());$("speed").addEventListener("change",()=>stopSpeech());
 function exportTSV(key){const f=downloads[key];if(f.url){const a=document.createElement("a");a.href=f.url;a.download=f.name;document.body.append(a);a.click();a.remove();return}const binary=Uint8Array.from(atob(f.base64),c=>c.charCodeAt(0));const blob=new Blob([binary],{type:f.mime||"text/tab-separated-values;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 $("export").addEventListener("click",()=>exportTSV("sesli"));document.querySelectorAll("[data-download]").forEach(b=>b.addEventListener("click",()=>exportTSV(b.dataset.download)));
-function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("ar-kare-full-theme",t)}catch(e){}$("theme").textContent=t==="dark"?"☀ Açık":"◐ Koyu"}
-let theme=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";try{const t=localStorage.getItem("ar-kare-full-theme");if(t==="dark"||t==="light")theme=t}catch(e){}
-setTheme(theme);$("theme").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 render();voiceStatus();
 window.addEventListener("pagehide",()=>stopSpeech(false));
 </script></body></html>

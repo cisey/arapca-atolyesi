@@ -12,7 +12,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
    source=(ROOT/'sw.js').read_text(encoding='utf8')
    if self.stale:
     # Reproduce the previous worker: no immediate activation.
-    source=source.replace('arapca-public-v21','arapca-public-v15').replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
+    source=source.replace('arapca-public-v22','arapca-public-v15').replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
    body=source.encode('utf8')
    self.send_response(200);self.send_header('Content-Type','application/javascript');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
   if self.stale and path.endswith('/course.js'):
@@ -39,6 +39,20 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
      page.goto(base+file);page.locator('#theme').wait_for()
      assert page.locator('html').get_attribute('data-theme')==theme
      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,theme,file)
+     if file=='index.html':
+      assert page.locator('#learning-path').bounding_box()['y']<page.locator('#daily-start').bounding_box()['y']
+      assert page.locator('#learning-path .path-step').count()==4
+      for step in page.locator('#learning-path .path-step').all():
+       box=step.bounding_box()
+       assert box['height']>=44 and box['width']>=44 and box['y']+box['height']<840,(width,theme,box)
+      assert page.locator('.path-extra a').count()==2
+      assert page.locator('footer a[href="kaynaklar.html"]').count()==1
+      assert page.locator('footer').evaluate("e=>getComputedStyle(e).textAlign")== 'center'
+      assert page.locator('#daily-start').get_attribute('href')=='gunluk.html'
+     if file=='pdf-notlari.html':
+      assert page.locator('.pdf-library-grid a[download]').count()==7
+      assert page.locator('.pdf-library-grid a strong').first.evaluate("e=>getComputedStyle(e).fontWeight")=='750'
+      assert page.locator('footer a[href="kaynaklar.html"]').count()==1
      if file=='kelimeler.html#vocab':
       page.locator('#study-card .card-ar').wait_for()
       assert page.locator('.course-notice summary').is_visible()
@@ -53,6 +67,17 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
        for sel in ('#topic-pdf','#topic-anki'):
         assert page.locator(sel).evaluate("e=>e.scrollWidth<=e.clientWidth+1"),(width,theme,sel)
        print(f"Compact vocabulary layout {width}px {theme}: card y={boxes['#study-card']['y']:.0f}px")
+   page.goto(base+'index.html')
+   initial_view=page.locator('html').get_attribute('data-view')
+   for mode in ('mobile','desktop'):
+    page.locator('button[data-view="'+mode+'"]').click()
+    assert page.locator('html').get_attribute('data-view')==mode
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    four=page.locator('#learning-path .path-step').all()
+    assert max(x.bounding_box()['y']+x.bounding_box()['height'] for x in four)<page.locator('.daily-compact').bounding_box()['y']
+    if width<=390:
+     assert max(x.bounding_box()['y']+x.bounding_box()['height'] for x in four)<700
+   page.locator('button[data-view="'+initial_view+'"]').click()
    page.goto(base+'kelimeler.html#vocab');page.locator('#study-card .card-ar').wait_for()
    assert page.locator('#modules option').count()==3 and page.locator('#modules').is_visible()
    assert page.locator('#search,.course-modules').count()==0
@@ -211,9 +236,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   # A synchronous controller-state predicate avoids a promise-valued polling race.
   a.wait_for_function("navigator.serviceWorker.controller!==window.__oldWorker&&navigator.serviceWorker.controller?.state==='activated'")
   keys=a.evaluate("caches.keys()")
-  assert 'arapca-public-v21' in keys and 'arapca-public-v15' not in keys,keys
+  assert 'arapca-public-v22' in keys and 'arapca-public-v15' not in keys,keys
   assert not v.is_closed()
-  cached=a.evaluate("""async()=>{const cache=await caches.open('arapca-public-v21');const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""")
+  cached=a.evaluate("""async()=>{const cache=await caches.open('arapca-public-v22');const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""")
   assert 'Şu / o (eril tekil)' in cached and 'ESKİ KART' not in cached,'stale script in new release cache'
   a.reload()
   a.locator('#next').click()

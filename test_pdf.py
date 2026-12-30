@@ -1,4 +1,5 @@
 """Public PDF asset integrity, navigation, and local download regression."""
+from contextlib import closing
 import functools, hashlib, html, http.server, json, os, re, sqlite3, tempfile, threading, unicodedata, zipfile
 from pathlib import Path
 from pypdf import PdfReader
@@ -35,7 +36,7 @@ with zipfile.ZipFile(anki) as z,tempfile.TemporaryDirectory() as temp:
  assert z.testzip() is None and set(z.namelist())=={'collection.anki2','media'}
  assert json.loads(z.read('media'))=={}
  db=Path(temp)/'collection.anki2';db.write_bytes(z.read(db.name))
- with sqlite3.connect(db) as con:
+ with closing(sqlite3.connect(db)) as con:
   assert con.execute('pragma integrity_check').fetchone()==('ok',)
   assert con.execute('select count(*) from notes').fetchone()==(340,)
   assert con.execute('select count(*) from cards').fetchone()==(340,)

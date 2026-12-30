@@ -12,7 +12,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
    source=(ROOT/'sw.js').read_text(encoding='utf8')
    if self.stale:
     # Reproduce the previous worker: no immediate activation.
-    source=source.replace('arapca-public-v23','arapca-public-v15').replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
+    source=source.replace('arapca-public-v24','arapca-public-v15').replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
    body=source.encode('utf8')
    self.send_response(200);self.send_header('Content-Type','application/javascript');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
   if self.stale and path.endswith('/course.js'):
@@ -39,6 +39,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
      page.goto(base+file);page.locator('#theme').wait_for()
      assert page.locator('html').get_attribute('data-theme')==theme
      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,theme,file)
+     assert page.locator('.pdf-panel a strong').all_text_contents()[:2]==['Kelime Kartları','Anki Destesi']
+     assert 'ücretsiz öğrenme projesi' not in page.locator('footer').inner_text()
+     assert 'Hesap veya ücret yok' not in page.locator('footer').inner_text()
+
      if file=='index.html':
       assert page.locator('#learning-path').bounding_box()['y']<page.locator('#daily-start').bounding_box()['y']
       assert page.locator('#learning-path .path-step').count()==4
@@ -236,9 +240,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   # A synchronous controller-state predicate avoids a promise-valued polling race.
   a.wait_for_function("navigator.serviceWorker.controller!==window.__oldWorker&&navigator.serviceWorker.controller?.state==='activated'")
   keys=a.evaluate("caches.keys()")
-  assert 'arapca-public-v23' in keys and 'arapca-public-v15' not in keys,keys
+  assert 'arapca-public-v24' in keys and 'arapca-public-v15' not in keys,keys
   assert not v.is_closed()
-  cached=a.evaluate("""async()=>{const cache=await caches.open('arapca-public-v23');const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""")
+  cached=a.evaluate("""async()=>{const cache=await caches.open('arapca-public-v24');const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""")
   assert 'Şu / o (eril tekil)' in cached and 'ESKİ KART' not in cached,'stale script in new release cache'
   a.reload()
   a.locator('#next').click()

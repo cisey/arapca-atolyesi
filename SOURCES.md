@@ -52,3 +52,7 @@ Temel dilbilgisi açıklamalarında Michigan State University [Elementary Arabic
 ## Yazdırılabilir öğrenme notları
 
 `pdf/` altındaki altı çalışma notu, izinli eğitim modülündeki güncel veriler ve özgün derslerden üretilmiştir. 340 kelime kartı, 206 fiil ailesi, 24 fiil-edat örneği, 8 dilbilgisi konusu ve 14 ayetin öğrenme açıklamalarını içerir. Kaynak/öğrenme ayrımı ve test dışı uyarıları korunur; orijinal kitabın PDF’si veya taranmış sayfaları değildir. İlim Talibi ekibine 27 Aralık 2026 tarihli kullanım izni için teşekkür ederiz.
+
+## Kare kartların hazır MP3 sesleri
+
+313 yayınlanabilir kartın mevcut `speak` metni değiştirilmeden Piper TTS 1.9.3 ve [ar_JO-clartts-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/ar/ar_JO/clartts/medium) ile sentetik MP3 üretilmiştir. Modelin [model kartı](https://huggingface.co/rhasspy/piper-voices/blob/main/ar/ar_JO/clartts/medium/MODEL_CARD) klasik Arapça ClArTTS (CC BY 4.0) ve CC0 taban modeli belirtir. [ClArTTS veri seti](https://huggingface.co/datasets/MBZUAI/ClArTTS), Kulkarni ve diğerleri, [Interspeech 2023](https://doi.org/10.21437/Interspeech.2023-2224), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model çıktıları 22.05 kHz mono MP3 olarak kodlanmıştır. Bunlar özgün ses kaydı veya Kur’an tilaveti değil, otomatik telaffuz örnekleridir; dil uzmanı onayı beklenmektedir. 290 kartlı Anki destesinin 266 kartında aynı MP3 dosyaları bulunur.

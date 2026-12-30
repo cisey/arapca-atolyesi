@@ -29,7 +29,7 @@ Ana sayfa yol haritasını gösterir. Dört ayrı bölüm (Kelimeler, Dilbilgisi
 
 ## Kare kelime kartları (30 Aralık)
 
-[340 kayıtlı kare kartlar](https://cisey.github.io/arapca-atolyesi/kare-kartlar.html) — 28 konu, görselli/yalın görünüm, arama, gizli anlam ve karıştırma. Cihazın yerel Arapça sesi destekleniyorsa 313 kartta ilk/tam biçimi dinleme; bağımsız okunmayan 27 kayıt için otomatik telaffuz yok. [290 kartlık ses destekli Anki dosyası](https://cisey.github.io/arapca-atolyesi/anki/arapca-anki-ses-destekli-290.apkg) 266 yerel TTS etiketi, 24 sessiz kart içerir. Ses dosyası içermez; yerel Arapça ses ve AnkiDroid 2.17+ gerekir. Anki 25.9.2 gerçek içe aktarma ve birleştirme testinde 290 not/290 kart; örnek ilerleme korundu. Gerçek telefon sesi ve uzman telaffuzu henüz doğrulanmadı. Önceki 340 kartlık deste korunur; iki desteyi birlikte içe aktarmak tekrar kart oluşturabilir.
+[340 kayıtlı kare kartlar](https://cisey.github.io/arapca-atolyesi/kare-kartlar.html) — 28 konu, görselli/yalın görünüm, arama, gizli anlam ve karıştırma. 313 kart için önceden üretilmiş MP3 yerel ses motoru olmadan çalar; 27 ek/kalıp bağımsız seslendirilmez. [290 kartlık MP3 sesli Anki dosyası](https://cisey.github.io/arapca-atolyesi/anki/arapca-anki-mp3-290.apkg) 266 gömülü MP3 içerir. Otomatik telaffuz henüz uzman onayı almadı; ilk biçim ve kaynak metin korunur. Önceki desteler için yedek alıp Anki’nin not türlerini birleştirme seçeneğini kullanın.
 
 ## Neyi hedefliyoruz?
 

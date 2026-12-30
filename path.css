@@ -41,3 +41,46 @@
   .word-course .course-count-row p{margin:0}
   .word-course .course-count-row a{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* Keep the four learning sections ahead of the optional daily exercise. */
+.path-main>footer.shell{text-align:center}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;align-items:center}
+.footer-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.path-home #learning-path{margin-bottom:16px}
+.path-home #learning-path .section-heading{display:block;margin-bottom:12px}
+.path-home #learning-path h1{font-size:clamp(1.75rem,3.5vw,2.35rem);line-height:1.16;margin:0 0 4px}
+.path-home #learning-path .small-note{margin:0}
+.path-home .path-step{position:relative;border-top:3px solid var(--accent);border-radius:14px;padding:14px;min-height:120px}
+.path-home .path-step strong{font-size:1.12rem;font-weight:750;color:var(--ink)}
+.path-home .path-step .path-number{background:var(--soft);color:var(--accent)}
+.path-home .daily-compact{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px}
+.daily-compact h2{font-size:1.12rem;margin:0 0 3px}.daily-compact p{margin:0}
+.path-home .daily-compact .secondary{justify-content:center}
+.path-home .path-extra h2{font-size:1.3rem;margin:0 0 12px}
+.path-home .path-extra a:not(.primary):not(.secondary){background:var(--soft);border:1px solid var(--line);padding:12px;margin:8px 0}
+.path-home .path-extra a:hover{border-color:var(--accent)}
+.path-home .path-extra a strong,.path-home .path-extra a small{display:block;line-height:1.35}
+.path-home .path-extra a strong{font-weight:750;color:var(--accent);font-size:1.06rem}
+.path-home .path-extra a small{font-size:.82rem;margin-top:4px}
+.resource-arrow{font-size:1.5rem;color:var(--accent);font-weight:700;flex:none}
+.pdf-page .pdf-library{margin:16px 0}
+.pdf-page .pdf-library h2{border-left:4px solid var(--accent);padding-left:10px;font-size:1.35rem}
+.pdf-page .pdf-library-grid a{background:var(--soft);padding:12px;min-height:60px}
+.pdf-page .pdf-library-grid a strong{display:block;color:var(--accent);font-size:1.05rem;font-weight:750;line-height:1.3}
+.pdf-page .pdf-library-grid a small{margin-top:4px;line-height:1.4}
+@media(max-width:800px){
+ .path-home #learning-path .section-heading{margin-bottom:10px}
+ .path-home .path-step{padding:11px;display:flex;gap:10px;min-height:100px}
+ .path-home .path-step strong{font-size:1.02rem}
+ .path-home .path-step small{line-height:1.35;margin:4px 0}
+ .path-home .path-step em{line-height:1.35}
+ .path-home .daily-compact .secondary{flex:1 1 170px}
+}
+@media(max-width:599px){
+ .path-home .new-path-grid,:root[data-view=mobile] .path-home .new-path-grid,:root[data-view=desktop] .path-home .new-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .path-home .path-step,:root[data-view=desktop] .path-home .path-step{display:flex;flex-direction:column;gap:7px;padding:10px;min-height:0}
+ .path-home .path-number,:root[data-view=desktop] .path-home .path-number{flex:none;width:32px;height:32px;margin:0;font-size:1.15rem;border-radius:9px}
+ .path-home .path-step small,:root[data-view=desktop] .path-home .path-step small{font-size:.8rem}
+ .path-home .path-step em{font-size:.76rem}
+ .pdf-page .pdf-library{padding:14px}
+}

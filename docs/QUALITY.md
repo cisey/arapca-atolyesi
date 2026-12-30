@@ -85,3 +85,8 @@ Kamuya açık uygulamada site dosyaları değiştiğinde çevrimdışı önbelle
 - Basılı s. 14: [صراط](https://corpus.quran.com/qurandictionary.jsp?q=SrT) yol; Fâtiha 1:2 âlemler; Türkçe yazımda mescit. Yerleşim ve mevki biçimleri zaten ayrılmıştır.
 - Basılı s. 14: [أمم](https://corpus.quran.com/qurandictionary.jsp?q=Amm), [قوم](https://corpus.quran.com/qurandictionary.jsp?q=qwm), [أنث](https://corpus.quran.com/qurandictionary.jsp?q=Anv) topluluk, halk ve dişi karşılıkları.
 - Kapsam: kaynak sayfalarının 340 kartı yerel PDF görselleriyle karşılaştırıldı; 327 kaynak Türkçe karşılığı ve kaynakta Türkçesi olmayan 13 özel ad ayrı ele alındı. Ek yapay zekâ dil incelemesinde 340 kartın tamamı küçük gruplar hâlinde değerlendirildi; model 220 kartta kaynak metin/OCR erişimi bildirdi, diğer 120 kartı anlam açısından değerlendirdi. Görsel kaynak karşılaştırması modelin değil yerel incelemenin sonucudur. Bu kontroller tam insan uzmanı veya telaffuz onayı değildir.
+
+## Ana sayfa görsel önceliği · 30 Aralık 2026
+
+- Dört öğrenme bölümü sayfanın başında; günlük ders ayrı, kompakt ikincil işlem. Kare kartlar ve PDF notları belirgin başlıklara sahip; teşekkür ve kaynaklar footer bağlantısıdır. Footer metni ortalanır. PDF/Anki indirme bağlantıları ve içerikleri korunur.
+- 320/390/1366 px açık/koyu temada mevcut öğrenme, tekrar ve çevrimdışı akış testleri; ayrıca mobil/masaüstü seçimi, dört bölümün günlük dersin üstünde kalması, footer ve PDF bağlantıları test sözleşmesine eklendi. Sürüm önbelleği v22. Fiziksel telefon kabulü ayrı.

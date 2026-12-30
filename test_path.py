@@ -1,9 +1,12 @@
 """Learning path: real pages, legacy routes, existing question policy, persistence and offline."""
 from pathlib import Path
-import functools,http.server,threading,os
+import functools,http.server,threading,os,re
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
+CACHE_NAME=re.search(r'const CACHE = "([^"]+)"',(ROOT/"sw.js").read_text(encoding="utf8")).group(1)
+STALE_CACHE="arapca-public-v15"
+assert CACHE_NAME!=STALE_CACHE
 class Quiet(http.server.SimpleHTTPRequestHandler):
  stale=False
  def do_GET(self):
@@ -12,7 +15,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
    source=(ROOT/'sw.js').read_text(encoding='utf8')
    if self.stale:
     # Reproduce the previous worker: no immediate activation.
-    source=source.replace('arapca-public-v24','arapca-public-v15').replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
+    source=source.replace(CACHE_NAME,STALE_CACHE).replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
    body=source.encode('utf8')
    self.send_response(200);self.send_header('Content-Type','application/javascript');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
   if self.stale and path.endswith('/course.js'):
@@ -95,6 +98,31 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
     if m=='vocab':
      with page.expect_download() as dl:page.locator('#topic-anki').click()
      assert dl.value.path().read_bytes()==(ROOT/'anki/kuranda-en-sik-gecen-kelimeler.apkg').read_bytes()
+     # Real learner entry: no answer clue in the Arabic-first prompt, then
+     # mark the result and explicitly move to the next hidden-answer card.
+     page.locator('#quiz').click()
+     assert page.locator('#study-card .card-ar').inner_text()=='هَذَا'
+     assert page.locator('#study-card h2').inner_text()=='Türkçesi?'
+     assert page.locator('.answer-panel').is_hidden()
+     assert page.locator('#counts').inner_text()=='1 / 591 soru · 0 yanıtlandı'
+     page.get_by_role('button',name='Cevabı göster').click()
+     assert page.locator('.answer-panel').is_visible() and 'bu (erkek)' in page.locator('.answer-panel').inner_text()
+     page.get_by_role('button',name='Bildim',exact=True).click()
+     assert page.locator('.feedback').get_attribute('data-result')=='correct'
+     assert page.locator('#counts').inner_text()=='1 / 591 soru · 1 yanıtlandı'
+     assert page.locator('#next').is_enabled() and page.locator('.answer-panel').is_visible()
+     page.locator('#next').click()
+     assert page.locator('#counts').inner_text()=='2 / 591 soru · 1 yanıtlandı'
+     assert page.locator('#study-card h2').inner_text()=='Arapçası?'
+     assert page.locator('#study-card .card-ar').inner_text()=='bu (erkek)'
+     assert page.locator('.answer-panel').is_hidden()
+     page.get_by_role('button',name='Cevabı göster').click()
+     page.get_by_role('button',name='Tekrar et',exact=True).click()
+     assert page.locator('.feedback').get_attribute('data-result')=='incorrect'
+     page.locator('#next').click()
+     assert page.locator('#counts').inner_text()=='3 / 591 soru · 2 yanıtlandı'
+     assert page.locator('.answer-panel').is_hidden()
+     page.locator('#learn').click()
     with page.expect_download() as dl:page.locator('#topic-pdf').click()
     assert dl.value.suggested_filename==file and dl.value.path().read_bytes()==(ROOT/'pdf'/file).read_bytes()
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -240,9 +268,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   # A synchronous controller-state predicate avoids a promise-valued polling race.
   a.wait_for_function("navigator.serviceWorker.controller!==window.__oldWorker&&navigator.serviceWorker.controller?.state==='activated'")
   keys=a.evaluate("caches.keys()")
-  assert 'arapca-public-v24' in keys and 'arapca-public-v15' not in keys,keys
+  assert CACHE_NAME in keys and STALE_CACHE not in keys,keys
   assert not v.is_closed()
-  cached=a.evaluate("""async()=>{const cache=await caches.open('arapca-public-v24');const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""")
+  cached=a.evaluate("""async(cacheName)=>{const cache=await caches.open(cacheName);const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""",CACHE_NAME)
   assert 'Şu / o (eril tekil)' in cached and 'ESKİ KART' not in cached,'stale script in new release cache'
   a.reload()
   a.locator('#next').click()

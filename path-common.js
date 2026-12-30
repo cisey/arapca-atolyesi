@@ -36,8 +36,5 @@
  window.addEventListener("storage",e=>{if(e.key?.startsWith(prefix)&&e.newValue){if(accept(e.key,parse(e.newValue)))changed()}else if(e.key===v1||e.key===null||e.key?.startsWith(prefix)){scan();changed()}});
  window.addEventListener("pageshow",()=>{scan();flush();changed()});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden){scan();flush();changed()}});
- const theme=document.getElementById("theme"),root=document.documentElement;
- if(theme&&!theme.onclick){function set(dark){root.dataset.theme=dark?"dark":"light";theme.setAttribute("aria-pressed",String(dark));theme.textContent=dark?"☀ Açık tema":"☾ Koyu tema";try{localStorage.setItem("arapca-theme",root.dataset.theme)}catch{}}
- let pref;try{pref=localStorage.getItem("arapca-theme")}catch{}set(pref==="dark"||(!pref&&matchMedia("(prefers-color-scheme: dark)").matches));theme.onclick=()=>set(root.dataset.theme!=="dark")}
  if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
 })();

@@ -18,11 +18,42 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   chrome=os.environ.get('CHROME_PATH'); fallback=Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe')
   if not chrome and os.name=='nt' and fallback.exists(): chrome=str(fallback)
   b=p.chromium.launch(executable_path=chrome,headless=True)
+  migration=b.new_context(color_scheme='dark')
+  old=migration.new_page()
+  old.add_init_script("if(!localStorage.getItem('arapca-theme'))localStorage.setItem('ar-kare-full-theme','light')")
+  old.goto(base+'kelimeler.html#vocab')
+  assert old.locator('html').get_attribute('data-theme')=='light'
+  assert old.evaluate("localStorage.getItem('arapca-theme')")=='light'
+  migration.close()
   for width in (320,390,1366):
    c=b.new_context(viewport={'width':width,'height':900},accept_downloads=True,color_scheme='light')
    c.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:undefined});window.SpeechSynthesisUtterance=undefined;")
    page=c.new_page(); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-   page.goto(base+'index.html');page.wait_for_function('navigator.serviceWorker.controller!==null');page.get_by_role('link',name='Kare Kelime Kartları',exact=False).click();page.wait_for_url(base+'kare-kartlar.html');page.locator('.tile').first.wait_for()
+   # Reproduce a conflicting older square-card preference under a dark OS.
+   # The main site choice must win and round-trip, including browser history.
+   page.emulate_media(color_scheme='dark')
+   page.goto(base+'index.html');page.wait_for_function('navigator.serviceWorker.controller!==null')
+   page.evaluate("localStorage.setItem('ar-kare-full-theme','dark')")
+   assert page.locator('html').get_attribute('data-theme')=='dark'
+   page.locator('#theme').click()
+   assert page.locator('html').get_attribute('data-theme')=='light'
+   page.get_by_role('link',name='Kare Kelime Kartları',exact=False).click();page.wait_for_url(base+'kare-kartlar.html');page.locator('.tile').first.wait_for()
+   assert page.locator('html').get_attribute('data-theme')=='light'
+   page.locator('#theme').click()
+   assert page.evaluate("localStorage.getItem('arapca-theme')")=='dark'
+   page.go_back()
+   assert page.locator('html').get_attribute('data-theme')=='dark'
+   page.locator('#theme').click()
+   for path in ('kelimeler.html#vocab','dilbilgisi.html#grammar','tekrar.html','sureler.html','gunluk.html','pdf-notlari.html','kaynaklar.html','course.html','kare-kartlar.html'):
+    page.goto(base+path)
+    assert page.locator('html').get_attribute('data-theme')=='light',(width,path)
+   tab=c.new_page();tab.goto(base+'index.html');tab.locator('#theme').click()
+   page.wait_for_function("document.documentElement.dataset.theme==='dark'")
+   assert page.locator('#theme').get_attribute('aria-pressed')=='true'
+   tab.locator('#theme').click()
+   page.wait_for_function("document.documentElement.dataset.theme==='light'")
+   tab.close()
+   assert page.locator('#theme').get_attribute('aria-pressed')=='false'
    assert page.locator('#pageinfo').inner_text().split(' / ')[1].startswith('340'); seen=set()
    while True:
     seen.update(page.locator('.tile').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.id)'))

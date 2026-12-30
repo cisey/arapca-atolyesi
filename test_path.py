@@ -12,7 +12,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
    source=(ROOT/'sw.js').read_text(encoding='utf8')
    if self.stale:
     # Reproduce the previous worker: no immediate activation.
-    source=source.replace('arapca-public-v19','arapca-public-v15').replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
+    source=source.replace('arapca-public-v20','arapca-public-v15').replace('cache.addAll(fresh)).then(() => self.skipWaiting())','cache.addAll(ASSETS))')
    body=source.encode('utf8')
    self.send_response(200);self.send_header('Content-Type','application/javascript');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
   if self.stale and path.endswith('/course.js'):
@@ -211,9 +211,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   # A synchronous controller-state predicate avoids a promise-valued polling race.
   a.wait_for_function("navigator.serviceWorker.controller!==window.__oldWorker&&navigator.serviceWorker.controller?.state==='activated'")
   keys=a.evaluate("caches.keys()")
-  assert 'arapca-public-v19' in keys and 'arapca-public-v15' not in keys,keys
+  assert 'arapca-public-v20' in keys and 'arapca-public-v15' not in keys,keys
   assert not v.is_closed()
-  cached=a.evaluate("""async()=>{const cache=await caches.open('arapca-public-v19');const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""")
+  cached=a.evaluate("""async()=>{const cache=await caches.open('arapca-public-v20');const keys=await cache.keys();const key=keys.find(k=>new URL(k.url).pathname.endsWith('/course.js'));if(!key)throw Error(JSON.stringify(keys.map(k=>k.url)));return (await cache.match(key)).text()}""")
   assert 'Şu / o (eril tekil)' in cached and 'ESKİ KART' not in cached,'stale script in new release cache'
   a.reload()
   a.locator('#next').click()

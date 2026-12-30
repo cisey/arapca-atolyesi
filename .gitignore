@@ -48,3 +48,4 @@ Thumbs.db
 # Only the validated public learning deck may be published.
 *.apkg
 !/anki/kuranda-en-sik-gecen-kelimeler.apkg
+!/anki/arapca-anki-ses-destekli-290.apkg

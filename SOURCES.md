@@ -34,7 +34,7 @@ Bir eğitim maddesinde kaynak anlamı, öğretim amaçlı açıklama ve standart
 ## Kamuya açık başlangıç uygulaması
 
 - Fâtiha 1–7, İhlâs 112:1–4 ve Kevser 108:1–3 için standart Arapça öğretim yazımı, Diyanet Kur’an Platformu ile metin ve University of Leeds Quranic Arabic Corpus ile gramer karşılaştırması temelinde kullanılır. Özel mushaf yazımı/işaretleri, üçüncü taraf açıklamaları ve kaynak kitaptan alıntı tablolar yayımlanmaz.
-- Türkçe gramer notları ve 43 alıştırma bağımsız öğretim açıklamalarıdır; resmî meal veya tefsir değildir. Kaynak kelime ve fiil bilgileri izinli ayrı öğrenme modülünde sunulur; özel referanslar, özgün PDF/HTML dosyaları, taranmış görseller ve ses pilotu kamuya dahil edilmez.
+- Türkçe gramer notları ve 43 alıştırma bağımsız öğretim açıklamalarıdır; resmî meal veya tefsir değildir. Kaynak kelime ve fiil bilgileri izinli ayrı öğrenme modülünde sunulur; özel referanslar, özgün kaynak PDF/HTML dosyaları ve taranmış görseller kamuya dahil edilmez. 30 Aralık kare kartlar sayfası yalnız mevcut izinli 340 kaydı, özgün görsel ipuçlarını ve cihazın yerel Arapça metin okumasını kullanır; ses kaydı veya özel kaynak dosyası dağıtmaz.
 - Diyanet ve Leeds bağlantıları ders sitesinde yer alır. Uzman dil ve telaffuz doğrulaması tamamlanana kadar açıkça belirtilen öğrenme amaçlı başlangıç sürümüdür.
 
 ## Kullanım izni ve teşekkür

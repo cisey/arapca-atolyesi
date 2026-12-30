@@ -2,7 +2,7 @@
 
 Kur’an Arapçasını öğrenmek için kelime çalışmasını temel dilbilgisi, fiil biçimleri ve kısa ayet çözümlemeleriyle birleştiren, Türkçe odaklı kişisel öğrenme araçları projesi.
 
-[**Canlı uygulamayı aç →**](https://cisey.github.io/arapca-atolyesi/) · [Kelime kartları](https://cisey.github.io/arapca-atolyesi/kelimeler.html#vocab) · [Kaynak ve teşekkür](SOURCES.md)
+[**Canlı uygulamayı aç →**](https://cisey.github.io/arapca-atolyesi/) · [Kelime kartları](https://cisey.github.io/arapca-atolyesi/kelimeler.html#vocab) · [Kare kelime kartları](https://cisey.github.io/arapca-atolyesi/kare-kartlar.html) · [Kaynak ve teşekkür](SOURCES.md)
 
 Bu çalışma öğrenenler için ücretsizdir; üyelik, ücretli API veya reklam gerektirmez. Öğrenme hedefi, Arapça biçimleri Türkçe açıklamalarla fark etmek ve bildiğimiz kelimeleri ayetlerde tanımaktır.
 
@@ -10,22 +10,26 @@ Bu çalışma öğrenenler için ücretsizdir; üyelik, ücretli API veya reklam
 
 Arayüz, [ortak tasarım standardı v1.0](https://github.com/cisey/cisey/blob/main/DESIGN_SYSTEM.md) ilkelerini izler; öğrenmeye özgü Arapça yazım, yeşil palet ve okunaklı kartlar korunur.
 
-Ana sayfa yol haritasını gösterir. Dört ayrı bölüm (Kelimeler, Dilbilgisi, Tekrar ve Sure çalışmaları), günlük kısa ders ve PDF kütüphanesi birbirine bağlanır. Çalışılan soruların tekrar durumu yalnız ilgili tarayıcıda, projeye özel yerel anahtar ile tutulur. Kurallar ve kaynak kartları değişmeden, cevaplar mevcut denetlenmiş soru üreticisini kullanır. Eski course.html ve PDF bağlantıları korunur; eski ana sayfa bağlantıları ilgili yeni sayfaya yönlenir. Arapça telaffuz doğrulaması tamamlanmadığı için ses eklenmemiştir.
+Ana sayfa yol haritasını gösterir. Dört ayrı bölüm (Kelimeler, Dilbilgisi, Tekrar ve Sure çalışmaları), günlük kısa ders ve PDF kütüphanesi birbirine bağlanır. Çalışılan soruların tekrar durumu yalnız ilgili tarayıcıda, projeye özel yerel anahtar ile tutulur. Kurallar ve kaynak kartları değişmeden, cevaplar mevcut denetlenmiş soru üreticisini kullanır. Eski course.html ve PDF bağlantıları korunur; eski ana sayfa bağlantıları ilgili yeni sayfaya yönlenir. Ana ders ekranları değişmedi; Kare Kelime Kartları sayfasında yalnız cihazın yerel Arapça metin okuması deneysel olarak kullanılabilir.
 
 | Bölüm | Kamuya açık durum | Hedef |
 |---|---|---|
 | Kelime kartları | 340 kart, 28 konu, 591 kaynak odaklı öz değerlendirme (31 kart iki yönde, 21 diğer satır TR→AR, 6 diğer satır AR→TR test dışı) | Geniş kelime seti, görsel çağrışım ve tekrar |
 | Fiil ve dilbilgisi | 206 kaynak aile (205 etkin), 779 biçim sorusu, 24 fiil-edat satırı (33 soru), 8 dilbilgisi konusu (40 soru) | Fiil biçimleri, kökler, zamirler ve edatlar |
 | Kısa sureler | Fâtiha, İhlâs, Kevser; 14 ayet, 54 kelime kullanımı, 43 soru | Bağlam içinde öğrenme |
-| Dinleme | Henüz yayımlanmadı | Uzman ve cihaz doğrulamasından sonra sesli öğrenme |
+| Dinleme | Kare kartlarda deneysel yerel TTS | Uzman ve gerçek telefon telaffuz doğrulaması bekliyor |
 
-**Durum:** Aşama 1, 2 ve 3 kişisel öğrenme paketleri hazır. Aşama 4 dinleme ön-kabul pilotu hazır; gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Kamuya açık uygulama izinli kelime ve fiil kartlarını, özgün temel dilbilgisi derslerini ve Fâtiha, İhlâs, Kevser için 43 alıştırmayı içerir. Özel çalışma dosyaları ve ses pilotu dağıtılmaz.
+**Durum:** Aşama 1, 2 ve 3 kişisel öğrenme paketleri hazır. Aşama 4 dinleme ön-kabul pilotu hazır; gerçek Android/Windows yerel Arapça ses, uçak modu ve yetkin kişi tarafından telaffuz doğrulaması henüz yapılmadı. Kamuya açık uygulama izinli kelime ve fiil kartlarını, özgün temel dilbilgisi derslerini ve Fâtiha, İhlâs, Kevser için 43 alıştırmayı içerir. Özel çalışma dosyaları ve kaynak PDF dağıtılmaz. Kare kartlar yalnız yerel cihaz sesini çağırır; ses kaydı dağıtılmaz.
 
 ## 28–29 Aralık çalışma notları
 
 - Kelime kartlarındaki mobil çalışma kontrolleri kompaktlaştırıldı; 340 kartlık Anki destesi yayımlandı (yukarıdaki kaynak ve doğrulama sınırları aynıdır).
 - 206/206 farklı fiil ailesi kaynak karşılaştırmasından geçirildi: 67 aile bağımsız Gemini karşılaştırması, 139 aile NotebookLM ile kaynak PDF görseli karşılaştırması. Dil uzmanı veya telaffuz onayı değildir; yeni ses veya kaynak içeriği yayımlanmadı.
-- [Görsel hikâyeler ve dinleme yol haritası](docs/ROADMAP.md): ilk 32 kelime için birbirinden bağımsız dört panelli hikâyeler, farklı görsel stiller, doğruluk kontrolü ve sonradan düzenlenebilir HTML etiketleri. Tıklanabilir Arapça ses ve görsel tekrar henüz pilot planıdır, canlı özellik değildir.
+- [Görsel hikâyeler ve dinleme yol haritası](docs/ROADMAP.md): ilk 32 kelime için birbirinden bağımsız dört panelli hikâyeler, farklı görsel stiller, doğruluk kontrolü ve sonradan düzenlenebilir HTML etiketleri. Hikâye pilotu ayrı kalır; 30 Aralık kare kartlarda cihazın yerel sesini çağıran deneysel dinleme eklendi.
+
+## Kare kelime kartları (30 Aralık)
+
+[340 kayıtlı kare kartlar](https://cisey.github.io/arapca-atolyesi/kare-kartlar.html) — 28 konu, görselli/yalın görünüm, arama, gizli anlam ve karıştırma. Cihazın yerel Arapça sesi destekleniyorsa 313 kartta ilk/tam biçimi dinleme; bağımsız okunmayan 27 kayıt için otomatik telaffuz yok. [290 kartlık ses destekli Anki dosyası](https://cisey.github.io/arapca-atolyesi/anki/arapca-anki-ses-destekli-290.apkg) 266 yerel TTS etiketi, 24 sessiz kart içerir. Ses dosyası içermez; yerel Arapça ses ve AnkiDroid 2.17+ gerekir. Anki 25.9.2 gerçek içe aktarma ve birleştirme testinde 290 not/290 kart; örnek ilerleme korundu. Gerçek telefon sesi ve uzman telaffuzu henüz doğrulanmadı. Önceki 340 kartlık deste korunur; iki desteyi birlikte içe aktarmak tekrar kart oluşturabilir.
 
 ## Neyi hedefliyoruz?
 

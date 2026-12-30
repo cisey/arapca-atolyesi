@@ -1,0 +1,1880 @@
+{
+  "p6-001": {
+    "file": "ar-p6-001.mp3",
+    "text": "هَذَا",
+    "seconds": 0.708,
+    "sha256": "db3d3902837490fd23e29797809ad2796c2fcf175ffa6c92c05ff70ee4cc81fa"
+  },
+  "p6-002": {
+    "file": "ar-p6-002.mp3",
+    "text": "ذَلِكَ",
+    "seconds": 0.882,
+    "sha256": "9d080c1b8a2cebc266b6a647b0680e243d721c8448f077771bff9d499617b6e5"
+  },
+  "p6-003": {
+    "file": "ar-p6-003.mp3",
+    "text": "هَذِهِ",
+    "seconds": 0.615,
+    "sha256": "95f1715e8cedf1fc7ad055f6c47776efb819bb345ac1bbdd1ab903807e4c63ac"
+  },
+  "p6-004": {
+    "file": "ar-p6-004.mp3",
+    "text": "تِلْكَ",
+    "seconds": 1.08,
+    "sha256": "df4a161c6e1e22d6a69c46440741e3ed88dd4536212508499e8ad0a20e13c5da"
+  },
+  "p6-005": {
+    "file": "ar-p6-005.mp3",
+    "text": "هَؤُلَاءِ",
+    "seconds": 0.952,
+    "sha256": "b532b9af6032417544e68e4c87f78a2815dc24a306de5adcee2f0ae701c676da"
+  },
+  "p6-006": {
+    "file": "ar-p6-006.mp3",
+    "text": "أُولَئِكَ",
+    "seconds": 0.952,
+    "sha256": "c770b21ac8600015fe6fbbad8cffdcc3a8ec21c9b9ebaaead6d2a965eb303796"
+  },
+  "p6-007": {
+    "file": "ar-p6-007.mp3",
+    "text": "الَّذِي",
+    "seconds": 0.952,
+    "sha256": "41501d41d81a3222e41ea868b49a6a83c8e247a284b6586c4489c51e862ee5d8"
+  },
+  "p6-008": {
+    "file": "ar-p6-008.mp3",
+    "text": "الَّتِي",
+    "seconds": 0.975,
+    "sha256": "d244db1540ebb7be36ac3c4738b1d86e1cbf87c472040bb389c949703ca911f0"
+  },
+  "p6-009": {
+    "file": "ar-p6-009.mp3",
+    "text": "الَّذِينَ",
+    "seconds": 0.952,
+    "sha256": "19c8abebe9ad94641e11e8d94db3c03357ef92f73e1733e596a874cda8bbd937"
+  },
+  "p6-010": {
+    "file": "ar-p6-010.mp3",
+    "text": "هَذِهِ",
+    "seconds": 0.604,
+    "sha256": "9f05c556024bbc8d625070c1d1cb4ac930077db89c3708500d080e1b57a018e5"
+  },
+  "p6-011": {
+    "file": "ar-p6-011.mp3",
+    "text": "تِلْكَ",
+    "seconds": 0.987,
+    "sha256": "3f705001fb27048ea8ad5ed710bd10dead785ba26cc21ac738ea88960795268a"
+  },
+  "p6-012": {
+    "file": "ar-p6-012.mp3",
+    "text": "الَّتِي",
+    "seconds": 0.975,
+    "sha256": "e18223fe0f1cf23019aaf9d6c9c6acf5deeddb3f230df936cadd31f7709a3e7e"
+  },
+  "p6-013": {
+    "file": "ar-p6-013.mp3",
+    "text": "لَا إِلَهَ",
+    "seconds": 0.894,
+    "sha256": "d4896cd5eed402dab27672c5eef498b45daedd2f641e22061c62ac4aa7f71bdc"
+  },
+  "p6-014": {
+    "file": "ar-p6-014.mp3",
+    "text": "إِلَّا اللَّه",
+    "seconds": 0.789,
+    "sha256": "108538a088722c3e0344e90f5c1b17abb38db87e40551f73fe5b71f79dedd97e"
+  },
+  "p6-015": {
+    "file": "ar-p6-015.mp3",
+    "text": "كَلَّا",
+    "seconds": 0.766,
+    "sha256": "7026f381b3ce7de8560e563ccd3b03c3b7ddf74f86bc5999a4e736f3f2188f72"
+  },
+  "p6-016": {
+    "file": "ar-p6-016.mp3",
+    "text": "لَنْ",
+    "seconds": 0.592,
+    "sha256": "3d84f584306ba0023c2c9a7730a86786ab19627ae569e806a3e7010fd02befce"
+  },
+  "p6-017": {
+    "file": "ar-p6-017.mp3",
+    "text": "لَمْ",
+    "seconds": 0.464,
+    "sha256": "b1637f44ae1a7aed5e6c5723ad03c1e6a989b81600c4b1d545fe1f42570abb77"
+  },
+  "p6-018": {
+    "file": "ar-p6-018.mp3",
+    "text": "مَا",
+    "seconds": 0.476,
+    "sha256": "017934923bdce60353f22fdc970dde299465d4f6b73286ceced8c3c7b0f3ee05"
+  },
+  "p6-019": {
+    "file": "ar-p6-019.mp3",
+    "text": "لَيْسَ",
+    "seconds": 0.464,
+    "sha256": "8a6fd239277f11c12cd2841fabb8f4d9c5ff5141f03eb0e21258cbb4a842829d"
+  },
+  "p6-020": {
+    "file": "ar-p6-020.mp3",
+    "text": "بَلَى",
+    "seconds": 0.824,
+    "sha256": "334fc98b8bebdc9f3efaee0344d2af780c3a86507ccd9be0b91b6adf6c39f707"
+  },
+  "p6-021": {
+    "file": "ar-p6-021.mp3",
+    "text": "غَيْر",
+    "seconds": 0.662,
+    "sha256": "94c12e7b62abc6bcfbfa8470bb0435f236c5089c912f93f84c97697d90f8d9d5"
+  },
+  "p6-022": {
+    "file": "ar-p6-022.mp3",
+    "text": "دُونَ",
+    "seconds": 0.453,
+    "sha256": "262a9c3a8c55083b82272e085b04152872f5a00a55808dceb8f8d3fafdc4adb7"
+  },
+  "p6-023": {
+    "file": "ar-p6-023.mp3",
+    "text": "إِلَّا",
+    "seconds": 0.755,
+    "sha256": "ef1ac96c895093c024540e59db4c2f0bcc5598b2cc18a5f11fe7070fc12cdd9a"
+  },
+  "p6-024": {
+    "file": "ar-p6-024.mp3",
+    "text": "نَعَمْ",
+    "seconds": 0.697,
+    "sha256": "65a73f0b383b390ec29dc593661792d853c6f42bbb53ff3bd5b04649862cf088"
+  },
+  "p7-036": {
+    "file": "ar-p7-036.mp3",
+    "text": "هُوَ",
+    "seconds": 0.372,
+    "sha256": "02e030f5eaeb3223f412e7fe4a639fc95ee3d31324ad60fa29682e663c391a23"
+  },
+  "p7-037": {
+    "file": "ar-p7-037.mp3",
+    "text": "هُمْ",
+    "seconds": 0.488,
+    "sha256": "df3c33b75006dd36c9c8231fe1e4fae2aa7242238d882cee6d5bef6be9a583a8"
+  },
+  "p7-038": {
+    "file": "ar-p7-038.mp3",
+    "text": "أَنْتَ",
+    "seconds": 0.929,
+    "sha256": "9c1f9f3ded46e38c34002f9d097e7d0812cbbb8030f78069a5405dc7befe3e84"
+  },
+  "p7-039": {
+    "file": "ar-p7-039.mp3",
+    "text": "أَنْتُمْ",
+    "seconds": 0.848,
+    "sha256": "bcc78277a62c49a082206ddc3d83e309505ec68fa75cc2757b41b98445142ad9"
+  },
+  "p7-040": {
+    "file": "ar-p7-040.mp3",
+    "text": "أَنَا",
+    "seconds": 0.708,
+    "sha256": "0f92fe47b3815faf1bc49d7bea9a7d46fff58cc016a191abd581440e7abe1582"
+  },
+  "p7-041": {
+    "file": "ar-p7-041.mp3",
+    "text": "نَحْنُ",
+    "seconds": 0.406,
+    "sha256": "3bc3e602525e815a404c94d1ce79dd217597ae97a901035cb09f83bb472e8b36"
+  },
+  "p7-042": {
+    "file": "ar-p7-042.mp3",
+    "text": "هِيَ",
+    "seconds": 0.383,
+    "sha256": "8c34e7d2e70f8a37d22cd809ea21b82d7bbdf2aeb51a01c541931eaaab6454e6"
+  },
+  "p7-043": {
+    "file": "ar-p7-043.mp3",
+    "text": "هُنَّ",
+    "seconds": 0.557,
+    "sha256": "1534dec478711ff766f3d80525d1ce835c1f3a714af3904340aa5c534a8e2f64"
+  },
+  "p7-044": {
+    "file": "ar-p7-044.mp3",
+    "text": "أَنْتِ",
+    "seconds": 0.789,
+    "sha256": "f1c1a72185424851b1052e2e89bd49c0222e189a06da93d58d35d6d2eae21734"
+  },
+  "p7-045": {
+    "file": "ar-p7-045.mp3",
+    "text": "هُمَا",
+    "seconds": 0.72,
+    "sha256": "c22551ba4958ceb14ccc00b493127130aee6a4c5e4d30c5f0097c83e5e8162ce"
+  },
+  "p7-046": {
+    "file": "ar-p7-046.mp3",
+    "text": "أَنْتُمَا",
+    "seconds": 0.917,
+    "sha256": "e5db8920c3288feb83a5f7a93592be34e7674c600fecb2f7d48c57f67bedaba0"
+  },
+  "p8-047": {
+    "file": "ar-p8-047.mp3",
+    "text": "فَوْقَ",
+    "seconds": 0.557,
+    "sha256": "dca4315f9146234784e6425cee85d08f7e693bf0170aa6f66272b7f9972cb514"
+  },
+  "p8-048": {
+    "file": "ar-p8-048.mp3",
+    "text": "تَحْتَ",
+    "seconds": 0.592,
+    "sha256": "b48967bb1302c6e5356c90dcc3bb9289541f1d407f6695e4ebd819f77778f0fa"
+  },
+  "p8-049": {
+    "file": "ar-p8-049.mp3",
+    "text": "بَيْنَ أَيْدِي",
+    "seconds": 1.277,
+    "sha256": "1f064038bc71180d20bb6194fbe41b3d40f341604ccc9e280d533ddae82758c7"
+  },
+  "p8-050": {
+    "file": "ar-p8-050.mp3",
+    "text": "خَلْفَ",
+    "seconds": 0.65,
+    "sha256": "aed67d3b7cfba247944808957bf53aab975cf3b011a9f6ec8b30fb1927e85b85"
+  },
+  "p8-051": {
+    "file": "ar-p8-051.mp3",
+    "text": "أَمَامَ",
+    "seconds": 0.673,
+    "sha256": "0e60a6f690330e41fd3aeea31cc7a4314fcfbedf6af9929a6993a4dea9cc8dea"
+  },
+  "p8-052": {
+    "file": "ar-p8-052.mp3",
+    "text": "وَرَاء",
+    "seconds": 0.778,
+    "sha256": "d6a495651033b597469b39e9ca35927fb2ac29a9585394584bbef7f59b1e3659"
+  },
+  "p8-053": {
+    "file": "ar-p8-053.mp3",
+    "text": "يَمِين",
+    "seconds": 0.627,
+    "sha256": "3b2475487c631a66078d3b9b5db0eeba0cdf9a3847dcfe5b02168b701a639985"
+  },
+  "p8-054": {
+    "file": "ar-p8-054.mp3",
+    "text": "شِمَال",
+    "seconds": 0.72,
+    "sha256": "3829ab88787470981e00991511e03825c50994153b84b6e958a91f01b41d7194"
+  },
+  "p8-055": {
+    "file": "ar-p8-055.mp3",
+    "text": "بَيْنَ",
+    "seconds": 0.673,
+    "sha256": "42e8ca8bef09625614f87309bc03fc4fa54dcd25653ba345ddf76ce85ea44a99"
+  },
+  "p8-056": {
+    "file": "ar-p8-056.mp3",
+    "text": "حَوْلَ",
+    "seconds": 0.511,
+    "sha256": "982fcff5a4232f6fe874603f1b83ae3c885005692d1cb0b235ab65a323139f9c"
+  },
+  "p8-057": {
+    "file": "ar-p8-057.mp3",
+    "text": "حَيْثُ",
+    "seconds": 0.499,
+    "sha256": "07b1ad12fe9e4a160d4e26f8344d518461ea190748761af6ba5b63c1ec2910e7"
+  },
+  "p8-058": {
+    "file": "ar-p8-058.mp3",
+    "text": "أَيْنَمَا",
+    "seconds": 0.871,
+    "sha256": "48acc5be7580c7e50d319717e4cee646a69c9431b6aaa8837736847be0ca253e"
+  },
+  "p8-059": {
+    "file": "ar-p8-059.mp3",
+    "text": "مَا",
+    "seconds": 0.488,
+    "sha256": "8381174d03dec830c6e7fbf924ead20fb2398f41b297c0ec1087f5f278500d89"
+  },
+  "p8-060": {
+    "file": "ar-p8-060.mp3",
+    "text": "مَنْ",
+    "seconds": 0.197,
+    "sha256": "f863165056d7524eedebf4a80c2216551e628878ecb6137bb804de092f0a18e6"
+  },
+  "p8-061": {
+    "file": "ar-p8-061.mp3",
+    "text": "مَتَى",
+    "seconds": 0.731,
+    "sha256": "08d8d85e3d3a051b4ebd0fd1f2c9c6f91f5d8d1d5fefc748d5c7619a67d60a65"
+  },
+  "p8-062": {
+    "file": "ar-p8-062.mp3",
+    "text": "أَيْنَ",
+    "seconds": 0.499,
+    "sha256": "24b53bac34e449058f7ae30d8da201a3b4c50e0021f13d7d626db4f74c538cac"
+  },
+  "p8-063": {
+    "file": "ar-p8-063.mp3",
+    "text": "كَيْفَ",
+    "seconds": 0.406,
+    "sha256": "548fd2458abb2a590334e16dc9234fef5b8f2417c2f2db3d69b9060e4452baef"
+  },
+  "p8-064": {
+    "file": "ar-p8-064.mp3",
+    "text": "كَمْ",
+    "seconds": 0.395,
+    "sha256": "ee89f268d901b4a5170e050ad7d3a5898845a954a6c1698d96992fe7a49d5a36"
+  },
+  "p8-065": {
+    "file": "ar-p8-065.mp3",
+    "text": "أَيُّ",
+    "seconds": 0.244,
+    "sha256": "0eeb224c8e3877ea7e4da9999359bc42a3bef632bdea068702e2fe6100669ac5"
+  },
+  "p8-066": {
+    "file": "ar-p8-066.mp3",
+    "text": "أَنَّى",
+    "seconds": 0.685,
+    "sha256": "12363f1d1bd380046101c1b677ef8d2a805e76ef4b190ada45126ef42ed99271"
+  },
+  "p8-067": {
+    "file": "ar-p8-067.mp3",
+    "text": "أَ",
+    "seconds": 1.254,
+    "sha256": "568da10855a89b5156e7308903195f0dcb4bad46e93954418d38c012d935c495"
+  },
+  "p8-068": {
+    "file": "ar-p8-068.mp3",
+    "text": "مَاذَا",
+    "seconds": 0.871,
+    "sha256": "b069bd5bda4260f79579d9a5040564fdb69d9c8f6379464745628be50ef55f64"
+  },
+  "p8-069": {
+    "file": "ar-p8-069.mp3",
+    "text": "لِمَ",
+    "seconds": 0.604,
+    "sha256": "27485085c8dce74a203f06af410bf5ab9c6a168ff36ac94004f86b50ec157f92"
+  },
+  "p8-070": {
+    "file": "ar-p8-070.mp3",
+    "text": "لَوْلَا",
+    "seconds": 0.569,
+    "sha256": "5d2e4cfcdc02984ef27d70fcddbf7da129e31c1848b37ba6549b675753c9edc4"
+  },
+  "p9-071": {
+    "file": "ar-p9-071.mp3",
+    "text": "ذُو",
+    "seconds": 0.43,
+    "sha256": "52ca270bfb96d8899cd361ebf4525bf60f266f6d313e2572f1129b93e3146b06"
+  },
+  "p9-072": {
+    "file": "ar-p9-072.mp3",
+    "text": "ذَات",
+    "seconds": 0.65,
+    "sha256": "bf2a7ad3bbb4cfddb59f932c84696c2da211b40a6e9b4f804d07d6b1ac3a61f2"
+  },
+  "p9-073": {
+    "file": "ar-p9-073.mp3",
+    "text": "أُوْلُواْ",
+    "seconds": 0.557,
+    "sha256": "fcad4a88839a24ef9942d7a7d3f8813b601c020eaca177fe1c8d804cc043d2b8"
+  },
+  "p9-074": {
+    "file": "ar-p9-074.mp3",
+    "text": "أَهْل",
+    "seconds": 0.557,
+    "sha256": "7c8f2beb37aeaec36d989ecbe162c6928dc99dd6ee41dc56f2921716ba6dabb6"
+  },
+  "p9-075": {
+    "file": "ar-p9-075.mp3",
+    "text": "آل",
+    "seconds": 0.464,
+    "sha256": "66c43b75aeec06080b5c6d3c8864fb320ba68342e6ebdd40282f90d62a3deb4f"
+  },
+  "p9-076": {
+    "file": "ar-p9-076.mp3",
+    "text": "أَلَا",
+    "seconds": 0.789,
+    "sha256": "17d563d314e1902b6641171e2f5e330be5db807e2143bf4dce31fbc6c76520fd"
+  },
+  "p9-077": {
+    "file": "ar-p9-077.mp3",
+    "text": "نِعْمَ",
+    "seconds": 0.464,
+    "sha256": "1042a3c135044a2066cd81937b8a3a39102b064ed541cfb53bfc74067233e040"
+  },
+  "p9-078": {
+    "file": "ar-p9-078.mp3",
+    "text": "بِئْسَ",
+    "seconds": 0.209,
+    "sha256": "8ce1694d7dbce2a1c8760806d07c2ba3b601a205a8675e5170cf5585c24a171c"
+  },
+  "p9-079": {
+    "file": "ar-p9-079.mp3",
+    "text": "بِئْسَمَا",
+    "seconds": 0.952,
+    "sha256": "4b3359fbe6b35c56287a036774cca3e69d21b33b266673158fe4160d5426d306"
+  },
+  "p9-080": {
+    "file": "ar-p9-080.mp3",
+    "text": "مَثَل",
+    "seconds": 0.731,
+    "sha256": "a8c8d844736ca57ecbd5e84e630549ddcb6e2ed93737bf528e3a50ef3d55862d"
+  },
+  "p9-082": {
+    "file": "ar-p9-082.mp3",
+    "text": "قَبْلَ",
+    "seconds": 0.546,
+    "sha256": "6bc01e1c53a0eb7dd1081fd4bc42b9b1bf12d269ca9b31131d43a11c72cb7e5d"
+  },
+  "p9-083": {
+    "file": "ar-p9-083.mp3",
+    "text": "بَعْد",
+    "seconds": 0.604,
+    "sha256": "064337e891e7a90e301f72bd2d2dba549ac9f89914c8a75f3ed64568e8324377"
+  },
+  "p9-084": {
+    "file": "ar-p9-084.mp3",
+    "text": "حِين",
+    "seconds": 0.255,
+    "sha256": "10e5a0837a784a72d793c40b38d4a6156155ab784ce711ad7c93f8bf08313201"
+  },
+  "p9-085": {
+    "file": "ar-p9-085.mp3",
+    "text": "إِذْ",
+    "seconds": 0.337,
+    "sha256": "8732299c3e3ce480cfbf47776fbef5b7e72ace31f0c8cc9da388b14810d1ad8a"
+  },
+  "p9-086": {
+    "file": "ar-p9-086.mp3",
+    "text": "إِذَا",
+    "seconds": 0.801,
+    "sha256": "cfe7e386169febead4c3f5b8413e691db1c594fc3a6d283bb1275aaa367d238a"
+  },
+  "p9-087": {
+    "file": "ar-p9-087.mp3",
+    "text": "ثُمَّ",
+    "seconds": 0.348,
+    "sha256": "1ce0aa655d2c8a154311d1adef5ded791f1e96fd278bb5e072ea27601d063fd7"
+  },
+  "p9-088": {
+    "file": "ar-p9-088.mp3",
+    "text": "فَ",
+    "seconds": 0.569,
+    "sha256": "587e56dc217f7d026521a11f3ea7eda5cdb37ffa64e102e1ee19d0c2fd82160b"
+  },
+  "p9-089": {
+    "file": "ar-p9-089.mp3",
+    "text": "بَل",
+    "seconds": 0.36,
+    "sha256": "ab7ae4d1b2ab5638c4d256f8979e1d00e641c30ee65f4a2c9d512c9eb5455bae"
+  },
+  "p9-090": {
+    "file": "ar-p9-090.mp3",
+    "text": "عِنْدَ",
+    "seconds": 0.639,
+    "sha256": "4f95c6894f1770f09ff81161b8fc6256d60446b2b0e393cde8f748528266188c"
+  },
+  "p10-094": {
+    "file": "ar-p10-094.mp3",
+    "text": "بِمَا",
+    "seconds": 0.743,
+    "sha256": "2374ca11a4ba96f81b51c9c31163dea0b8acbad3fa10256037123a690541b86f"
+  },
+  "p10-095": {
+    "file": "ar-p10-095.mp3",
+    "text": "عَمَّا",
+    "seconds": 0.697,
+    "sha256": "58595ee058e4711c674ef68bac2c7ec5e238acee1c094f1f5005b8bd32a39310"
+  },
+  "p10-096": {
+    "file": "ar-p10-096.mp3",
+    "text": "فِيمَا",
+    "seconds": 0.72,
+    "sha256": "b8c4196f3a465e49afa165a9c304d7d83eec0322b9f0c348679fc62394a635a8"
+  },
+  "p10-097": {
+    "file": "ar-p10-097.mp3",
+    "text": "كَمَا",
+    "seconds": 0.743,
+    "sha256": "4ec4e12279b6128b668ac8ac6aa24ed6fdcaaaa5782a31ff7619725e26fe07f0"
+  },
+  "p10-098": {
+    "file": "ar-p10-098.mp3",
+    "text": "لِمَا",
+    "seconds": 0.929,
+    "sha256": "c299bf3d0d95ea67027e68319ac54aee16a2a9d368c7df188dea4e279deb946e"
+  },
+  "p10-099": {
+    "file": "ar-p10-099.mp3",
+    "text": "مِمَّا",
+    "seconds": 0.662,
+    "sha256": "9c3c54496296879b7724c4ddba8498581002e4b009456a687c75e9b0a8c49e51"
+  },
+  "p10-100": {
+    "file": "ar-p10-100.mp3",
+    "text": "أَمَّا",
+    "seconds": 0.685,
+    "sha256": "1f4a10d7f31ef67301b3fe427ba6ba3004c6cea21b94ead4c65c0dc1918c0245"
+  },
+  "p10-101": {
+    "file": "ar-p10-101.mp3",
+    "text": "إِمَّا",
+    "seconds": 0.72,
+    "sha256": "f7cf5cc36cef127a40eb9d070ec73a708659f530499a4f20b39b0f5fef5b466e"
+  },
+  "p10-102": {
+    "file": "ar-p10-102.mp3",
+    "text": "أَنَّمَا",
+    "seconds": 0.836,
+    "sha256": "9b23d904aefb3048fdbaac709a7458ceb5e64fb9eed9e374d84e88a323f13419"
+  },
+  "p10-103": {
+    "file": "ar-p10-103.mp3",
+    "text": "إِنَّمَا",
+    "seconds": 0.871,
+    "sha256": "95e5a5dd9a39e83b4488be7346d57e52bf7a9f4709649bbea4bf156856bf5372"
+  },
+  "p10-104": {
+    "file": "ar-p10-104.mp3",
+    "text": "كَأَنَّمَا",
+    "seconds": 0.998,
+    "sha256": "7b4c75b327bb9999c2e235bb2e18a6038e753eb096906274fc81869cd684dcb0"
+  },
+  "p10-105": {
+    "file": "ar-p10-105.mp3",
+    "text": "كُلَّمَا",
+    "seconds": 0.848,
+    "sha256": "b0201c214aa9851a20060329f60eb190aa312e53a23b95b6a4331fa02adfd05d"
+  },
+  "p10-107": {
+    "file": "ar-p10-107.mp3",
+    "text": "عَنْ",
+    "seconds": 0.395,
+    "sha256": "4018640422c7cd95b696a086a899ea7562de58c690cc7fa73b5f71d93980cab8"
+  },
+  "p10-108": {
+    "file": "ar-p10-108.mp3",
+    "text": "فِي",
+    "seconds": 0.29,
+    "sha256": "381086c6d8cb593867171993f1195eb8cd407165a203299da582234e87d64b45"
+  },
+  "p10-111": {
+    "file": "ar-p10-111.mp3",
+    "text": "مِنْ",
+    "seconds": 0.232,
+    "sha256": "dccadf12a7810b7ae78a541771aebb7c5d1a808f4773b12c86f8a58566fd0af6"
+  },
+  "p10-112": {
+    "file": "ar-p10-112.mp3",
+    "text": "إِلَى",
+    "seconds": 0.778,
+    "sha256": "3e6e6ec67a74e78222004eb27abab4a85a96ab80aa45da548fb436a541b259b6"
+  },
+  "p10-113": {
+    "file": "ar-p10-113.mp3",
+    "text": "حَتَّى",
+    "seconds": 0.65,
+    "sha256": "79b043430696c0aa4771aebc86253cde86ac272dd4e115a8b3cad15e95139975"
+  },
+  "p10-114": {
+    "file": "ar-p10-114.mp3",
+    "text": "عَلَى",
+    "seconds": 0.813,
+    "sha256": "b1aeb3397d98534c365f15067ec009d7f57fda622d5e7b7e2e88f4f04bb0181d"
+  },
+  "p10-115": {
+    "file": "ar-p10-115.mp3",
+    "text": "مَعَ",
+    "seconds": 0.372,
+    "sha256": "25d42dcb80d1fac8b1ddf97a378882795febe6d8ea2c7f6e50807e7cccdaf7b8"
+  },
+  "p11-125": {
+    "file": "ar-p11-125.mp3",
+    "text": "أَمْ",
+    "seconds": 0.406,
+    "sha256": "a01d676003120878fbd920bbd4c51006ec5367590a4ae1d35c6deaa13ef0a5b0"
+  },
+  "p11-126": {
+    "file": "ar-p11-126.mp3",
+    "text": "أَوْ",
+    "seconds": 0.522,
+    "sha256": "5a6878a5a8577d6754ffe7b43b976a1c9b27e266378901bdcb1626ee5abd3527"
+  },
+  "p11-127": {
+    "file": "ar-p11-127.mp3",
+    "text": "بَعْض",
+    "seconds": 0.557,
+    "sha256": "e7f5580050e06921065d02bcfb094d8d3165fff50374897726a234bf0fd6cd48"
+  },
+  "p11-128": {
+    "file": "ar-p11-128.mp3",
+    "text": "كُلُّ",
+    "seconds": 0.72,
+    "sha256": "7cf5e93b44fae6ab27b98a869bef1d19bfd12f2a207e05c06d8210ccf0f0befb"
+  },
+  "p11-129": {
+    "file": "ar-p11-129.mp3",
+    "text": "إِنَّ",
+    "seconds": 0.232,
+    "sha256": "ef2b0d4a86e4b18c3cf36b74e08fe19825c2f8817646e9e30b6d2f996dc05732"
+  },
+  "p11-130": {
+    "file": "ar-p11-130.mp3",
+    "text": "أَنَّ",
+    "seconds": 0.569,
+    "sha256": "e466beb71955587f8f1933bf65a9dad595f2edba67605c60f57370989835684b"
+  },
+  "p11-131": {
+    "file": "ar-p11-131.mp3",
+    "text": "كَأَنَّ",
+    "seconds": 0.801,
+    "sha256": "411b7a3efde2e19cd4933632082c83301e3ba141e07f9d0b3f0e0d5731b498f7"
+  },
+  "p11-132": {
+    "file": "ar-p11-132.mp3",
+    "text": "لَكِنَّ",
+    "seconds": 0.882,
+    "sha256": "537ac60ecdee0239b16357923746f188bd6667323df84790427017296da893f0"
+  },
+  "p11-133": {
+    "file": "ar-p11-133.mp3",
+    "text": "لَعَلَّ",
+    "seconds": 0.244,
+    "sha256": "a49cc48ce0a3752472981da5ab3457f921653ba431e665f3055bd872c826d7d0"
+  },
+  "p11-134": {
+    "file": "ar-p11-134.mp3",
+    "text": "أَنْ",
+    "seconds": 0.604,
+    "sha256": "a55004a4566cb444829bc736125d26b67b2d4f54551fd9c0024446a7d8c52f99"
+  },
+  "p11-135": {
+    "file": "ar-p11-135.mp3",
+    "text": "إِنْ",
+    "seconds": 0.29,
+    "sha256": "f81b8111af1b70d5ce4bece969d5beb35defbee81d33582afd8600c57fd0c76d"
+  },
+  "p11-136": {
+    "file": "ar-p11-136.mp3",
+    "text": "إِيَّا",
+    "seconds": 0.43,
+    "sha256": "192148e6b9b9649e1d301dc98cb4491a1e1935c7f71f8543504ae81feeaa4586"
+  },
+  "p11-137": {
+    "file": "ar-p11-137.mp3",
+    "text": "عَسَى",
+    "seconds": 0.778,
+    "sha256": "0aeafd35be3b970b247abac2cbd1d5fd9b1597504d273189629ddcc4cc674130"
+  },
+  "p11-138": {
+    "file": "ar-p11-138.mp3",
+    "text": "لَمَّا",
+    "seconds": 0.65,
+    "sha256": "a5a0fd2a6c29128aa2d7c0aabe6e12f30d870fb924518f7d0a30dd48bb1e1cd8"
+  },
+  "p11-139": {
+    "file": "ar-p11-139.mp3",
+    "text": "لَوْ",
+    "seconds": 0.476,
+    "sha256": "e27f3dc9b8c208c850f3e05733c53418ddf0db07abf24b6cf67598b5081e32db"
+  },
+  "p11-140": {
+    "file": "ar-p11-140.mp3",
+    "text": "يَا",
+    "seconds": 0.348,
+    "sha256": "2ff3f7462caecfdc4a425ef5b75302f282b4f63dff5290f9049f8d85b3422487"
+  },
+  "p12-141": {
+    "file": "ar-p12-141.mp3",
+    "text": "خَبِير",
+    "seconds": 0.824,
+    "sha256": "d12c66b6d2d3d9dd6a94061cc498d59fd29751cae0cfb1b308074e1563e8c704"
+  },
+  "p12-142": {
+    "file": "ar-p12-142.mp3",
+    "text": "رَبّ",
+    "seconds": 0.395,
+    "sha256": "17dc79e46dacbc6ad50c05b57c26c1b56321f179f92c7a4e0f8c7b3f0fd1c310"
+  },
+  "p12-143": {
+    "file": "ar-p12-143.mp3",
+    "text": "رَحْمَن",
+    "seconds": 0.882,
+    "sha256": "179f27e0f8f47269966cdf4ab9a528cd6647ba953a590995ce8fdff7c679b0e8"
+  },
+  "p12-144": {
+    "file": "ar-p12-144.mp3",
+    "text": "سَلَام",
+    "seconds": 0.743,
+    "sha256": "cd7cd518b35b9a0c41e039cbe1edb21e69544d2620c0de9c1bb417337e7ac0da"
+  },
+  "p12-145": {
+    "file": "ar-p12-145.mp3",
+    "text": "سَمِيع",
+    "seconds": 0.813,
+    "sha256": "63bd161ba183c7d3238ab116f42b38af7758e2323f12b18fabeed2dbf2683c88"
+  },
+  "p12-146": {
+    "file": "ar-p12-146.mp3",
+    "text": "شَكُور",
+    "seconds": 0.789,
+    "sha256": "2321bc655be08b16d04415023472bd5dbb5084336e83abaf9d51e0c4202e0c19"
+  },
+  "p12-147": {
+    "file": "ar-p12-147.mp3",
+    "text": "عَزِيز",
+    "seconds": 0.697,
+    "sha256": "d4804b7c4300a6b6fa2f13f70389ee424c13047e8475d3b843e57620d62fa66e"
+  },
+  "p12-148": {
+    "file": "ar-p12-148.mp3",
+    "text": "غَفُور",
+    "seconds": 0.743,
+    "sha256": "8a36c0e8954fd0d78ec9710ee61384dcc98b68786e6849b797e324c7697de5b9"
+  },
+  "p12-149": {
+    "file": "ar-p12-149.mp3",
+    "text": "قَدِير",
+    "seconds": 0.859,
+    "sha256": "0626a7f65391450453dd5d028264ff8c2f32247c6974c4e5b5a5bac0c5ed1734"
+  },
+  "p12-150": {
+    "file": "ar-p12-150.mp3",
+    "text": "نَذِير",
+    "seconds": 0.778,
+    "sha256": "e69638fed190d1e49bbdc896d108bf3d3c5c97750582a21c85761097ede81955"
+  },
+  "p12-151": {
+    "file": "ar-p12-151.mp3",
+    "text": "نَصِير",
+    "seconds": 0.859,
+    "sha256": "e39ebe82c2c08f2f482c919a991c26e0fdec19399f9bb47eb00f97de93e2dbd7"
+  },
+  "p12-152": {
+    "file": "ar-p12-152.mp3",
+    "text": "وَكِيل",
+    "seconds": 0.604,
+    "sha256": "32435067b3dd26d6593227a1b5132ea27a3314a35891509bad4d04deb7d8fce4"
+  },
+  "p12-153": {
+    "file": "ar-p12-153.mp3",
+    "text": "أَوَّل",
+    "seconds": 0.708,
+    "sha256": "45487ba4e8c962c514604295c8f5cb69535c652f6c86789cf1537fe43d233b0d"
+  },
+  "p12-154": {
+    "file": "ar-p12-154.mp3",
+    "text": "آخِر",
+    "seconds": 0.813,
+    "sha256": "8a9e1da6f2b2d74a7e71a7c5805b4813c71f8cd111460282cfb15851c482b94b"
+  },
+  "p12-155": {
+    "file": "ar-p12-155.mp3",
+    "text": "آخَر",
+    "seconds": 0.848,
+    "sha256": "cde5b6731abe2ee58605140380fba2cc0430a916c09b0f2bf7bde67f7d4a9cc2"
+  },
+  "p12-156": {
+    "file": "ar-p12-156.mp3",
+    "text": "أَمِين",
+    "seconds": 0.58,
+    "sha256": "7649daa6279f9fa3c87a0d7f83a8113596fbcf947aacaf99e586c4080fd5b36f"
+  },
+  "p12-157": {
+    "file": "ar-p12-157.mp3",
+    "text": "بَصِير",
+    "seconds": 0.824,
+    "sha256": "808f931d8f10395112fd1a9aec3cd8cd07f1daf22eb46a4a04a0c73ebeeba3bf"
+  },
+  "p12-158": {
+    "file": "ar-p12-158.mp3",
+    "text": "بَعِيد",
+    "seconds": 0.557,
+    "sha256": "c364c27e6dc04af585961b4a47ee13c6465fbf394b865b62e5a0fbd6a87d7fcf"
+  },
+  "p12-159": {
+    "file": "ar-p12-159.mp3",
+    "text": "تَوَّاب",
+    "seconds": 0.685,
+    "sha256": "f163bce3f7e42be1b5c8ae24515f5633731511f96065a9808f4ac2a5d816c1e3"
+  },
+  "p12-160": {
+    "file": "ar-p12-160.mp3",
+    "text": "حَفِيظ",
+    "seconds": 0.766,
+    "sha256": "3fff6f5601d93f2df0c432f9efe5802f11ce7cabc2e9af4e8411f49f64d6d360"
+  },
+  "p12-161": {
+    "file": "ar-p12-161.mp3",
+    "text": "حَكِيم",
+    "seconds": 0.871,
+    "sha256": "2cc3056770390928aefac647ee16c5940b778d4b2e9249ab2bae0de196d8e553"
+  },
+  "p12-162": {
+    "file": "ar-p12-162.mp3",
+    "text": "حَلِيم",
+    "seconds": 0.604,
+    "sha256": "12b820a1b9a9971b11f4eb6ef0e5f79b9afd189e60358fc26bd5138747d6772e"
+  },
+  "p12-163": {
+    "file": "ar-p12-163.mp3",
+    "text": "حَمِيد",
+    "seconds": 0.766,
+    "sha256": "758dac031cbec91d623c11cafbea0e56c5a9811a3943d28dfff56f00d5dc60ca"
+  },
+  "p12-164": {
+    "file": "ar-p12-164.mp3",
+    "text": "حَمِيم",
+    "seconds": 0.836,
+    "sha256": "79b0d949d3364ff0ad6a59a96a85b6695bf144f42ff925951893901c6cd02e07"
+  },
+  "p13-165": {
+    "file": "ar-p13-165.mp3",
+    "text": "أَشَدّ",
+    "seconds": 0.929,
+    "sha256": "0f5a3583e2784c03b69fb62be752a55fd1ef8226d6f6862fc62663d4cdbf3215"
+  },
+  "p13-166": {
+    "file": "ar-p13-166.mp3",
+    "text": "أَعْلَى",
+    "seconds": 0.859,
+    "sha256": "97a4351f4256fb550e274c835944cc1e4a83fc37cb9d9d0aea12bfdfed446f08"
+  },
+  "p13-167": {
+    "file": "ar-p13-167.mp3",
+    "text": "أَعْلَم",
+    "seconds": 0.813,
+    "sha256": "71bf3d2da3c9c2967541926b91d32017eaa8e5a7cdebe216028c264db4364bb2"
+  },
+  "p13-168": {
+    "file": "ar-p13-168.mp3",
+    "text": "أَقْرَب",
+    "seconds": 0.708,
+    "sha256": "2973e4df0fd2225a206da86552b2b5c3f5632444944c858fe68edcd3005ae998"
+  },
+  "p13-169": {
+    "file": "ar-p13-169.mp3",
+    "text": "أَكْبَر",
+    "seconds": 0.755,
+    "sha256": "011bb513df09322b618c8afda3796466d4e5b59d6c3365f99f076707cd5681a7"
+  },
+  "p13-170": {
+    "file": "ar-p13-170.mp3",
+    "text": "أَكْثَر",
+    "seconds": 0.906,
+    "sha256": "f5595fb19cb507e3511dfca05239b4fc01dcf2fbf5825ace7df0e770e2e9e926"
+  },
+  "p13-171": {
+    "file": "ar-p13-171.mp3",
+    "text": "أَحْسَن",
+    "seconds": 0.824,
+    "sha256": "220c74644540f8e872fdc0ae32e7ba22424364b8f19bdec2a29dd29683308691"
+  },
+  "p13-172": {
+    "file": "ar-p13-172.mp3",
+    "text": "أَحَقّ",
+    "seconds": 0.499,
+    "sha256": "34bdeaec5104253539a1bbe4d94d14f4345a9042d8e2c2c57c6dfbf4f285b508"
+  },
+  "p13-173": {
+    "file": "ar-p13-173.mp3",
+    "text": "أَدْنَى",
+    "seconds": 0.697,
+    "sha256": "7136373828b4f542b84adf0c0d6bce689913d5a503977eb4d0c8218e664eb6fd"
+  },
+  "p13-174": {
+    "file": "ar-p13-174.mp3",
+    "text": "أَظْلَم",
+    "seconds": 0.65,
+    "sha256": "48397bfc3eac731348a31196be7966f4aac061fdd5c348d8bfc341ad687b4a51"
+  },
+  "p13-175": {
+    "file": "ar-p13-175.mp3",
+    "text": "أَهْدَى",
+    "seconds": 0.743,
+    "sha256": "560fd24a47b761f47211f9455090456a728f8fd9f1e688bf3605633a1ed2a237"
+  },
+  "p13-176": {
+    "file": "ar-p13-176.mp3",
+    "text": "أَوْلَى",
+    "seconds": 0.708,
+    "sha256": "fc6224c0e6de6ee8169cb9eaf56b0fdf309ede2a849ead926f5fe9a1c290e45e"
+  },
+  "p13-177": {
+    "file": "ar-p13-177.mp3",
+    "text": "شَدِيد",
+    "seconds": 0.848,
+    "sha256": "7bd9c479bb3c471b33ea0aad8d53ba4f1114f8b205d4d6a8c72a9e2d2ea0e5dc"
+  },
+  "p13-178": {
+    "file": "ar-p13-178.mp3",
+    "text": "عَلِيّ",
+    "seconds": 0.836,
+    "sha256": "89c09e01a1a0319d5bd243e557da6846760f50bf86d5971590a87a356cc6a5a7"
+  },
+  "p13-179": {
+    "file": "ar-p13-179.mp3",
+    "text": "عَلِيم",
+    "seconds": 0.627,
+    "sha256": "6d7aa616e785b587860d14e9fe2f4268ab62e3c5db9fd966faec0f7bb905af66"
+  },
+  "p13-180": {
+    "file": "ar-p13-180.mp3",
+    "text": "قَرِيب",
+    "seconds": 0.697,
+    "sha256": "05f1da0a45ed5c77af6581656fcc2cb4d9464b3dbbb87b02f8d662d792aebf24"
+  },
+  "p13-181": {
+    "file": "ar-p13-181.mp3",
+    "text": "كَبِير",
+    "seconds": 0.604,
+    "sha256": "067946cb0e15f076a6ef50188970b392de68fdf897eb780b3a12285fb4f07725"
+  },
+  "p13-182": {
+    "file": "ar-p13-182.mp3",
+    "text": "كَثِير",
+    "seconds": 0.673,
+    "sha256": "3b841b5efe2d70268283b8edc9e1cc94ebec15dcc82739f8dc83f3da600f26d8"
+  },
+  "p13-183": {
+    "file": "ar-p13-183.mp3",
+    "text": "سَرِيع",
+    "seconds": 0.906,
+    "sha256": "c5264edc055152d445c245fd4d44efe5bfa473840e2cc68dcd063fb8f3eb9e25"
+  },
+  "p13-184": {
+    "file": "ar-p13-184.mp3",
+    "text": "رَحِيم",
+    "seconds": 0.72,
+    "sha256": "2c6acd7100dde720f898833899b7c3a9c89d542fa8c80bbc7689db4a69af9ae2"
+  },
+  "p13-185": {
+    "file": "ar-p13-185.mp3",
+    "text": "عَظِيم",
+    "seconds": 0.697,
+    "sha256": "fcd726701ed8bf2ae8456c5c7b2ce087399f60c0cfb257568ef283934c02667e"
+  },
+  "p13-186": {
+    "file": "ar-p13-186.mp3",
+    "text": "قَلِيل",
+    "seconds": 0.639,
+    "sha256": "b440aacbd8a25fbcdee8dde405361d575234651bd916136c950093d3163ffbb6"
+  },
+  "p13-187": {
+    "file": "ar-p13-187.mp3",
+    "text": "كَرِيم",
+    "seconds": 0.824,
+    "sha256": "e2db308bb4c02ecfd18797272c688deba960cff2bbc87fc2043a747f857939a4"
+  },
+  "p13-188": {
+    "file": "ar-p13-188.mp3",
+    "text": "لَطِيف",
+    "seconds": 0.639,
+    "sha256": "43ec7f8b0dc0e1e3942f1ab784156adcc9ac3ae1a936e2410a36d43c5431a0f5"
+  },
+  "p14-189": {
+    "file": "ar-p14-189.mp3",
+    "text": "رَسُول",
+    "seconds": 1.057,
+    "sha256": "750f08059cac621926eb3c36bdf98b1bb51e5994011fa6357539da5845af3bc2"
+  },
+  "p14-190": {
+    "file": "ar-p14-190.mp3",
+    "text": "نَبِيّ",
+    "seconds": 0.813,
+    "sha256": "5232fe735379e3a1eee4d4825e73d65fda3fe8b707932abb77c743b715185d4b"
+  },
+  "p14-191": {
+    "file": "ar-p14-191.mp3",
+    "text": "نَبِيُّون",
+    "seconds": 0.929,
+    "sha256": "39ed424aa4454c64793dfcfc31d194fa41c1d73e7ddabb69a5b1c47a16991b66"
+  },
+  "p14-192": {
+    "file": "ar-p14-192.mp3",
+    "text": "آدَم",
+    "seconds": 0.731,
+    "sha256": "aab12a874949718b14f3f44c0bbda4735bb9db17f45ce0bb596b029be970976c"
+  },
+  "p14-193": {
+    "file": "ar-p14-193.mp3",
+    "text": "نُوح",
+    "seconds": 0.685,
+    "sha256": "087f9c4012924e93df5a3baf840a8e710967e26c3dad72f2838ce1cc79890aad"
+  },
+  "p14-194": {
+    "file": "ar-p14-194.mp3",
+    "text": "إِبْرَاهِيم",
+    "seconds": 0.882,
+    "sha256": "eacc3b6e9249fc1d73f681ad66885f34dbdf0b2f14c7b0b080159f2442c87787"
+  },
+  "p14-195": {
+    "file": "ar-p14-195.mp3",
+    "text": "لُوط",
+    "seconds": 0.673,
+    "sha256": "cbbf822e299873854902f33938785cae7a5744f8518404baccb092c040e929cd"
+  },
+  "p14-196": {
+    "file": "ar-p14-196.mp3",
+    "text": "إِسْمَاعِيل",
+    "seconds": 0.987,
+    "sha256": "7e22f6e5f5900721c92edc090995f7cd8ebe1ec09ad6aa241695bee3cf10b6ad"
+  },
+  "p14-197": {
+    "file": "ar-p14-197.mp3",
+    "text": "إِسْحَاق",
+    "seconds": 0.778,
+    "sha256": "dff203ddb9d100fbd934134b825d5e4859d6eba4aa11f8dc21f52ffd265ff9f7"
+  },
+  "p14-198": {
+    "file": "ar-p14-198.mp3",
+    "text": "يَعْقُوب",
+    "seconds": 0.789,
+    "sha256": "2c141ff2f3a8139751b27aececac6203ecd40f01ebedb9ded03261f1e5b5cb92"
+  },
+  "p14-199": {
+    "file": "ar-p14-199.mp3",
+    "text": "يُوسُف",
+    "seconds": 0.778,
+    "sha256": "bb75222e23e120b760da3a0461648ccd0f933f47d0ba37460409ede2610b93c0"
+  },
+  "p14-200": {
+    "file": "ar-p14-200.mp3",
+    "text": "هُود",
+    "seconds": 0.488,
+    "sha256": "f7f1a48175becc501819576058bf20237918b9ba41d48e0a3789e0687d079f7f"
+  },
+  "p14-201": {
+    "file": "ar-p14-201.mp3",
+    "text": "شُعَيْب",
+    "seconds": 0.801,
+    "sha256": "7c347af68e2a559629a374b6980ac21ddd625c5dfe823af2f7fa42cd58c7a9c6"
+  },
+  "p14-202": {
+    "file": "ar-p14-202.mp3",
+    "text": "صَالِح",
+    "seconds": 0.58,
+    "sha256": "b6ce7f444a6d539a297972cccc3c3361664440c9b1e3b75918a3ab8309fcb785"
+  },
+  "p14-203": {
+    "file": "ar-p14-203.mp3",
+    "text": "مُوسَى",
+    "seconds": 0.917,
+    "sha256": "e604384e55abdaac7770ba8c6a4cf7dbca66f142ec5ec0a9f230bc75073f62b7"
+  },
+  "p14-204": {
+    "file": "ar-p14-204.mp3",
+    "text": "عِيسَى ابْنُ مَرْيَمَ",
+    "seconds": 1.3,
+    "sha256": "d728fddc360516c342b76c310ced8ba24e4a39013be8a602de920c375bf974f1"
+  },
+  "p14-205": {
+    "file": "ar-p14-205.mp3",
+    "text": "شَيْطَان",
+    "seconds": 1.01,
+    "sha256": "1299d840da31ea8ac0ed1ff4393c81dce68d131f0fb62e52b10a5f6dcdd700e0"
+  },
+  "p14-206": {
+    "file": "ar-p14-206.mp3",
+    "text": "فِرْعَوْن",
+    "seconds": 0.917,
+    "sha256": "778cb7cdc1eb1b03f35d91d6ce68b76560e08567eeba87294d8fc1507345b554"
+  },
+  "p14-207": {
+    "file": "ar-p14-207.mp3",
+    "text": "عَاد",
+    "seconds": 0.499,
+    "sha256": "c31125f1ec0188ae0861139569bc7134613285e8c72fbdc163280aec10630ebf"
+  },
+  "p14-208": {
+    "file": "ar-p14-208.mp3",
+    "text": "ثَمُود",
+    "seconds": 0.708,
+    "sha256": "d36215cd22059acc8d213a6a2bb2b7f4893b5659522cc2272dc9ad443ccf2e66"
+  },
+  "p14-209": {
+    "file": "ar-p14-209.mp3",
+    "text": "آيَة",
+    "seconds": 0.511,
+    "sha256": "4c448eb6d37ced328c36b2fd172f8c556ffe3a616889c69222f0fa41c87ea0ee"
+  },
+  "p14-210": {
+    "file": "ar-p14-210.mp3",
+    "text": "بَيِّنَة",
+    "seconds": 0.848,
+    "sha256": "60816f5b09c28882915b6a7be78c7febd4b0a8875066ea8bf8f4a74fff80e3d5"
+  },
+  "p14-211": {
+    "file": "ar-p14-211.mp3",
+    "text": "قُرْآن",
+    "seconds": 0.824,
+    "sha256": "f3ee8663bcec592f7c44aa2be52b6037e939abb747e0b87903d0725aebf19b9f"
+  },
+  "p14-212": {
+    "file": "ar-p14-212.mp3",
+    "text": "أَنْعَام",
+    "seconds": 0.836,
+    "sha256": "4868b3c027d68e742c77493bf2fd6aa2d9512e958ee4babec1d42d2a42d56b3a"
+  },
+  "p14-213": {
+    "file": "ar-p14-213.mp3",
+    "text": "جَبَل",
+    "seconds": 0.697,
+    "sha256": "309d4d24270fa160151d425b6446cf119d266d68d53669fc915e95df589bb224"
+  },
+  "p14-214": {
+    "file": "ar-p14-214.mp3",
+    "text": "بَحْر",
+    "seconds": 0.499,
+    "sha256": "8f03b7a92e5bda109db31dc5b97044cbce9606ecbacd2122a4e783f33846e474"
+  },
+  "p14-215": {
+    "file": "ar-p14-215.mp3",
+    "text": "شَمْس",
+    "seconds": 0.627,
+    "sha256": "30e118c8e2beac7f35c0d68cc2500e22fcec2934bcb1a1f8135b30d41c937bfb"
+  },
+  "p14-216": {
+    "file": "ar-p14-216.mp3",
+    "text": "قَمَر",
+    "seconds": 0.708,
+    "sha256": "2e19ee00880da762699d459c9447b97947d6fc21d035abe41bfff6c5cd31eef9"
+  },
+  "p14-217": {
+    "file": "ar-p14-217.mp3",
+    "text": "لَيْل",
+    "seconds": 0.488,
+    "sha256": "e594fb4ff255836ab53242af34486ff4a2465cf6e9d494e3baa40f4b04f625dd"
+  },
+  "p14-218": {
+    "file": "ar-p14-218.mp3",
+    "text": "نَهَار",
+    "seconds": 0.778,
+    "sha256": "2c725462c22d5250477f978cb3c8e680b47ead94d46adc21de1ed0cb303b5907"
+  },
+  "p14-219": {
+    "file": "ar-p14-219.mp3",
+    "text": "أَرْض",
+    "seconds": 0.685,
+    "sha256": "a41b672ae9a4a72252d7ea8f75a71f1607651dfb44f47a7a86de47faa869a515"
+  },
+  "p14-220": {
+    "file": "ar-p14-220.mp3",
+    "text": "سَمَاء",
+    "seconds": 0.824,
+    "sha256": "dceef76f159ab2967824994b89e389b358b2b948464dea785747830e2598653a"
+  },
+  "p15-221": {
+    "file": "ar-p15-221.mp3",
+    "text": "صَاحِب",
+    "seconds": 0.685,
+    "sha256": "161c5b4f25f210aa92549f5d079bebc1bcf8bad8a6f14209c6c45be1aa1c0525"
+  },
+  "p15-222": {
+    "file": "ar-p15-222.mp3",
+    "text": "عَاقِبَة",
+    "seconds": 0.789,
+    "sha256": "c3b92aae797ebe689e14ac8c8e4eaffafe74e4d0b3a8e93f3dd8afc7f34f7c3d"
+  },
+  "p15-223": {
+    "file": "ar-p15-223.mp3",
+    "text": "عَذَاب",
+    "seconds": 0.801,
+    "sha256": "ac93a1e18c254d9805b73834c01384138fe1712a3232900ebdf5e7c2bfa8b81c"
+  },
+  "p15-224": {
+    "file": "ar-p15-224.mp3",
+    "text": "عِقَاب",
+    "seconds": 0.731,
+    "sha256": "1ed01ef7464a151ceaad220f6a241119e08f0185ae3ace1c236dd4ac7846e29d"
+  },
+  "p15-225": {
+    "file": "ar-p15-225.mp3",
+    "text": "قِيَامَة",
+    "seconds": 0.72,
+    "sha256": "129dfe4ecfeb71d6e267fa42cd64d3b2246609c2606e126bedf5276dad3d1ac8"
+  },
+  "p15-226": {
+    "file": "ar-p15-226.mp3",
+    "text": "لِقَاء",
+    "seconds": 0.72,
+    "sha256": "fc6e57939b242db5c0357aca0ea2d9e178903291672bf5e2350b7c034996d457"
+  },
+  "p15-227": {
+    "file": "ar-p15-227.mp3",
+    "text": "مُسَمَّى",
+    "seconds": 0.964,
+    "sha256": "584e732b3bb32e18c6f831717a25771e824118524888e637122aeec581091993"
+  },
+  "p15-228": {
+    "file": "ar-p15-228.mp3",
+    "text": "نَار",
+    "seconds": 0.29,
+    "sha256": "169062efec4c94f92c1835fb64e52f32c4a2a17f226e1e1bdee95aaba23f7aa3"
+  },
+  "p15-229": {
+    "file": "ar-p15-229.mp3",
+    "text": "نَهَر",
+    "seconds": 0.662,
+    "sha256": "dfb0bd47e4740fb5f27a351b26d8a99d3bc2a83882718fa4d06cce1cd3496ea1"
+  },
+  "p15-230": {
+    "file": "ar-p15-230.mp3",
+    "text": "وَيْل",
+    "seconds": 0.58,
+    "sha256": "106f8cf20fe7157dfeee8888d0ab41715a24eef337832e3793c9b07b4a095f80"
+  },
+  "p15-231": {
+    "file": "ar-p15-231.mp3",
+    "text": "يَوْم",
+    "seconds": 0.685,
+    "sha256": "587a965a0cd6105c6bc317cb61eeafffe458e0825f6dddc2ef00572618c14488"
+  },
+  "p15-232": {
+    "file": "ar-p15-232.mp3",
+    "text": "يَوْمَئِذٍ",
+    "seconds": 0.882,
+    "sha256": "6c088dbe56fd8ce9691dcb3375923f7e29097c5001391e7898cf14e1bb3325b9"
+  },
+  "p15-233": {
+    "file": "ar-p15-233.mp3",
+    "text": "أَبَدًا",
+    "seconds": 0.859,
+    "sha256": "e78e98b203aa407d457b2c20614685ae02116d92ea24eda3d0f662b2a2af6cae"
+  },
+  "p15-234": {
+    "file": "ar-p15-234.mp3",
+    "text": "أَجْر",
+    "seconds": 0.755,
+    "sha256": "b2d3d2360470fbf0f8683a3f0f4cb7f4a979e91025609c1bf6c121f41f908bd6"
+  },
+  "p15-235": {
+    "file": "ar-p15-235.mp3",
+    "text": "أَجَل",
+    "seconds": 0.871,
+    "sha256": "22c496d4e26706a16e7bb8a57359ac9f0be7057cec70378461d30f2a78c6466b"
+  },
+  "p15-236": {
+    "file": "ar-p15-236.mp3",
+    "text": "الْآخِرَة",
+    "seconds": 1.033,
+    "sha256": "0228dd73a63a8b87b82c357264fff29ba5dd4ef2ba7843812c0995ced4348513"
+  },
+  "p15-237": {
+    "file": "ar-p15-237.mp3",
+    "text": "أَلِيم",
+    "seconds": 0.604,
+    "sha256": "49973d549e0c852ed77d70e80d62516f82a3bc432bcebb0c969662067a68873b"
+  },
+  "p15-238": {
+    "file": "ar-p15-238.mp3",
+    "text": "ثَوَاب",
+    "seconds": 0.639,
+    "sha256": "da40306dcdc0e7975d010780b7cd24f82dc1176b330e12f5d7b221c58452792f"
+  },
+  "p15-239": {
+    "file": "ar-p15-239.mp3",
+    "text": "جَحِيم",
+    "seconds": 0.766,
+    "sha256": "0a55a0b7f988cd9676af99af095d128f527f135729b327a83af8fdaec779a30a"
+  },
+  "p15-240": {
+    "file": "ar-p15-240.mp3",
+    "text": "جَزَاء",
+    "seconds": 0.778,
+    "sha256": "1a212d469f26770ce9184c85e8428fac1cdde8a2e5bbc063d0a3a96ee6d990cf"
+  },
+  "p15-241": {
+    "file": "ar-p15-241.mp3",
+    "text": "جَنَّة",
+    "seconds": 0.813,
+    "sha256": "18b52d61ff5f1234f6a8e8e16a5eb0ecce3402b1e18e3b6d1764833859df0c37"
+  },
+  "p15-242": {
+    "file": "ar-p15-242.mp3",
+    "text": "جَهَنَّم",
+    "seconds": 0.894,
+    "sha256": "ec6b675cd50dacf23c2dff75a6bd9181827fdc6f4692965c7949962dec68aba9"
+  },
+  "p15-243": {
+    "file": "ar-p15-243.mp3",
+    "text": "حِسَاب",
+    "seconds": 0.685,
+    "sha256": "e5cc1812a6220e60681b6cc7b324b033ec626f635734177864277b0fa935f18d"
+  },
+  "p15-244": {
+    "file": "ar-p15-244.mp3",
+    "text": "سَاعَة",
+    "seconds": 0.557,
+    "sha256": "9fcfb4dd566abc84c8a78c379ce118b05f461c3c4e01bed553a6aad2d6e0ef6f"
+  },
+  "p16-245": {
+    "file": "ar-p16-245.mp3",
+    "text": "أَمْر",
+    "seconds": 0.464,
+    "sha256": "8a754d4caf04570d04576e246f52d93f777b61cd208cb04d457908ddfb1cdddb"
+  },
+  "p16-246": {
+    "file": "ar-p16-246.mp3",
+    "text": "تَقْوَى",
+    "seconds": 0.731,
+    "sha256": "443db99d4886fbcc635711dd839b07134ced62fb289170503fe6508e59942ecf"
+  },
+  "p16-247": {
+    "file": "ar-p16-247.mp3",
+    "text": "حَقّ",
+    "seconds": 0.279,
+    "sha256": "0555ddb0f68763cbf8372729e1d878feb3db8c250a01c6fbb110af2ea2f0d094"
+  },
+  "p16-248": {
+    "file": "ar-p16-248.mp3",
+    "text": "بَاطِل",
+    "seconds": 0.673,
+    "sha256": "96c3aafd270857a603da2a016f1d74b542cde0438e7f6454bdbd41559d1a1ca6"
+  },
+  "p16-249": {
+    "file": "ar-p16-249.mp3",
+    "text": "حِكْمَة",
+    "seconds": 0.894,
+    "sha256": "2f2a21a88c3c858aed4da15bc9082e4f20e65711847d14de6a3ba1a3690267bd"
+  },
+  "p16-250": {
+    "file": "ar-p16-250.mp3",
+    "text": "حَمْد",
+    "seconds": 0.569,
+    "sha256": "71080c2bbe5b0f2fe2adfec89249cb2dc263b1fedc3192d268cab8ab0bb927a4"
+  },
+  "p16-251": {
+    "file": "ar-p16-251.mp3",
+    "text": "دِين",
+    "seconds": 0.395,
+    "sha256": "f03633d7658b5f3b4d0f23c0053e79252be6404ef6f3365246bb5fb95d901b55"
+  },
+  "p16-252": {
+    "file": "ar-p16-252.mp3",
+    "text": "زَكَاة",
+    "seconds": 0.848,
+    "sha256": "c4d518c8d457f8a982a5210d7a8da0a8c840960fcd6ef0794e7831847c7eec2f"
+  },
+  "p16-253": {
+    "file": "ar-p16-253.mp3",
+    "text": "شَهِيد",
+    "seconds": 0.813,
+    "sha256": "87c77dc6ccc494c85df5948115d76119f2eb3b6c1180a1eaf49f5261ff1a9f0a"
+  },
+  "p16-254": {
+    "file": "ar-p16-254.mp3",
+    "text": "صَلَاة",
+    "seconds": 0.882,
+    "sha256": "df049ee381e512ef9719f291992b927e28c0b60c825199a6bde3dfd3ea8897b9"
+  },
+  "p16-255": {
+    "file": "ar-p16-255.mp3",
+    "text": "مُبِين",
+    "seconds": 0.743,
+    "sha256": "9069b32488eec73758c89401e5331774618a76778c55612f31419fe7160331f6"
+  },
+  "p16-256": {
+    "file": "ar-p16-256.mp3",
+    "text": "نُور",
+    "seconds": 0.697,
+    "sha256": "a504da3dd9d28ad4f479d36af2905bf6cd9c4a01f4e1316f7ee7d8ba58dd7a65"
+  },
+  "p16-257": {
+    "file": "ar-p16-257.mp3",
+    "text": "أَحَد",
+    "seconds": 0.685,
+    "sha256": "4af97eba952241bc0a877ae277f31564748b6dc5e2b4e397df356ef85ea59653"
+  },
+  "p16-258": {
+    "file": "ar-p16-258.mp3",
+    "text": "إِلَه",
+    "seconds": 0.58,
+    "sha256": "6ceba87ea6ab82a067b2679c63b766ad34bc98572af3fbd2c487f8c1958fd805"
+  },
+  "p16-259": {
+    "file": "ar-p16-259.mp3",
+    "text": "شَرِيك",
+    "seconds": 1.057,
+    "sha256": "7ad02ca12af674784f2032efac33b426899470d4bd6fd65172d4ada63374efbd"
+  },
+  "p16-260": {
+    "file": "ar-p16-260.mp3",
+    "text": "شَهَادَة",
+    "seconds": 0.917,
+    "sha256": "1451cdb1ab550486c7e3aaf616b549d50e92f81d1dd7ec40df0bf29e895f3bad"
+  },
+  "p16-261": {
+    "file": "ar-p16-261.mp3",
+    "text": "عَرْش",
+    "seconds": 0.476,
+    "sha256": "2ba72e171c903791557b61151d62e8f7411118d0d38ca8d4c0795b435455ff12"
+  },
+  "p16-262": {
+    "file": "ar-p16-262.mp3",
+    "text": "عَهْد",
+    "seconds": 0.499,
+    "sha256": "e90223adc10687de598d8de05ca6e15a4c465d224c24bc277c675287888d4749"
+  },
+  "p16-263": {
+    "file": "ar-p16-263.mp3",
+    "text": "غَيْب",
+    "seconds": 0.604,
+    "sha256": "d0b6ebd6536ed33d0ef310bdf72ece4c2765de9c50e0221b774b327f4f7d1ea5"
+  },
+  "p16-264": {
+    "file": "ar-p16-264.mp3",
+    "text": "كِتَاب",
+    "seconds": 0.789,
+    "sha256": "3b9c95c17f4bbe41f3163de8fa518ea39d0cd2b4af3a9f1e0b878df5f7cf2e3b"
+  },
+  "p16-265": {
+    "file": "ar-p16-265.mp3",
+    "text": "كَلِمَة",
+    "seconds": 0.743,
+    "sha256": "0fa194b0659766441cc1f9a2a442408bef6531ab499a4f4de3bbc11a691b5d5e"
+  },
+  "p16-266": {
+    "file": "ar-p16-266.mp3",
+    "text": "مَلَك",
+    "seconds": 0.894,
+    "sha256": "b94747f76db8d515d870e67f63497925fa16993f298f996935eab17b9237ee17"
+  },
+  "p16-267": {
+    "file": "ar-p16-267.mp3",
+    "text": "مِيثَاق",
+    "seconds": 0.662,
+    "sha256": "bbb19c81428e29b865354eebb9012c6ea34a2b316a6b4c074bd4e961ed9b27ac"
+  },
+  "p16-268": {
+    "file": "ar-p16-268.mp3",
+    "text": "وَاحِد",
+    "seconds": 0.766,
+    "sha256": "983ac200b522c88304c8a1e9edbcc7ea0b57b2d0340ba0c0e34395a51034f2f6"
+  },
+  "p17-269": {
+    "file": "ar-p17-269.mp3",
+    "text": "أَعْمَال",
+    "seconds": 0.743,
+    "sha256": "f6e8534c0da60d3415c5fd440b02c92233d5cbf6aeed101007bdba8a0eadf872"
+  },
+  "p17-270": {
+    "file": "ar-p17-270.mp3",
+    "text": "حَسَنَة",
+    "seconds": 0.836,
+    "sha256": "f6ecb9f6b40c49f1a45981511c3d38333d28136fbf86a79d72f58487be271365"
+  },
+  "p17-271": {
+    "file": "ar-p17-271.mp3",
+    "text": "سَيِّئَة",
+    "seconds": 0.766,
+    "sha256": "af0559981eb37326fb8632af03adbcde819ee9a676c71302deca6a99db11cedf"
+  },
+  "p17-272": {
+    "file": "ar-p17-272.mp3",
+    "text": "خَيْر",
+    "seconds": 0.464,
+    "sha256": "5c37db8b0f6dbcab96d2d42a2e01ddf8f6e58fd7e850d6586a4184c31505c93e"
+  },
+  "p17-273": {
+    "file": "ar-p17-273.mp3",
+    "text": "شَرّ",
+    "seconds": 0.534,
+    "sha256": "6c704fee1d6c9f6fe2335d4b07e1aa29611497246494bc78c2e1e3d803323e0f"
+  },
+  "p17-274": {
+    "file": "ar-p17-274.mp3",
+    "text": "إِثْم",
+    "seconds": 0.383,
+    "sha256": "96895ced2fc44d17c9ca55e4c48252165c37a3e470199789a063f11d97f14b31"
+  },
+  "p17-275": {
+    "file": "ar-p17-275.mp3",
+    "text": "ذَنْب",
+    "seconds": 0.43,
+    "sha256": "a9050e34d9c9f601e12687df7ee30640880b3dd209b7ffd1672e87bf3fa94c27"
+  },
+  "p17-276": {
+    "file": "ar-p17-276.mp3",
+    "text": "جُنَاح",
+    "seconds": 0.673,
+    "sha256": "48dd428a740bc1d90e56a535c897d40a7368bdd4e62fcc76b090e0ebc4c74772"
+  },
+  "p17-277": {
+    "file": "ar-p17-277.mp3",
+    "text": "حَرَام",
+    "seconds": 0.731,
+    "sha256": "63d07616686117ecdf2691ed4c60c8c10e905daade88146b9dd5c92733fd07a4"
+  },
+  "p17-278": {
+    "file": "ar-p17-278.mp3",
+    "text": "اِسْم",
+    "seconds": 0.499,
+    "sha256": "a0fc8febc058664d0bf92193306a3f4658b37d39f3d2b4a7d8ad2cbf37230e5e"
+  },
+  "p17-279": {
+    "file": "ar-p17-279.mp3",
+    "text": "حَدِيث",
+    "seconds": 0.708,
+    "sha256": "271f7f45e47799d494b0315527db1cc8646b579f865da533b4c02b1ef899ea10"
+  },
+  "p17-280": {
+    "file": "ar-p17-280.mp3",
+    "text": "طَيِّبَة",
+    "seconds": 0.778,
+    "sha256": "f090a050dfbfb1ca9d7550defbca9641be84810db75918256ffdc3bbf19aba4b"
+  },
+  "p17-281": {
+    "file": "ar-p17-281.mp3",
+    "text": "آلَاء",
+    "seconds": 0.743,
+    "sha256": "e7db481b3cf26b2f40b8d8af01abdc1155cb6fba46aaadef7bd4095bc6e96b40"
+  },
+  "p17-282": {
+    "file": "ar-p17-282.mp3",
+    "text": "سُلْطَان",
+    "seconds": 0.766,
+    "sha256": "5c82590559805afa5c05ec889818ac3459ccebc0b0f993954539a2c25b00c421"
+  },
+  "p17-283": {
+    "file": "ar-p17-283.mp3",
+    "text": "فَضْل",
+    "seconds": 0.569,
+    "sha256": "a9a5ebf7f91053b5aa7391f8e3e164454f5838a1b73287b2572de811c3cce58d"
+  },
+  "p17-284": {
+    "file": "ar-p17-284.mp3",
+    "text": "مَاء",
+    "seconds": 0.43,
+    "sha256": "2ef55efd1e94adbeac145bbd3ef99fc4fee3b76fa3d17c983a4b3275fc3174e3"
+  },
+  "p17-285": {
+    "file": "ar-p17-285.mp3",
+    "text": "مُلْك",
+    "seconds": 0.917,
+    "sha256": "9bd25774c78130b1d32460fa0e53c1dec17d21ae072c0bf3b45a70c54847d646"
+  },
+  "p17-286": {
+    "file": "ar-p17-286.mp3",
+    "text": "نِعْمَة",
+    "seconds": 0.894,
+    "sha256": "79cecae587db8a8ee8622388e41884995c0ef025c416894e38c1b02c19e3c2fd"
+  },
+  "p17-287": {
+    "file": "ar-p17-287.mp3",
+    "text": "أَجْمَعُون",
+    "seconds": 0.998,
+    "sha256": "7672d9682967ebbdb6124a022a5011453b24382d932bc4b69f98183ef06376a4"
+  },
+  "p17-288": {
+    "file": "ar-p17-288.mp3",
+    "text": "إِذَنْ",
+    "seconds": 0.65,
+    "sha256": "70c6eb52f3f417f0b621814c6639a4b1990e4a5389aa41d2b66f51552d8a6bb2"
+  },
+  "p17-289": {
+    "file": "ar-p17-289.mp3",
+    "text": "بَأْس",
+    "seconds": 0.348,
+    "sha256": "0bdd2ce85b81d308250bf00035706b40679bdcff915bc262672b80294913e745"
+  },
+  "p17-290": {
+    "file": "ar-p17-290.mp3",
+    "text": "جَمِيع",
+    "seconds": 0.894,
+    "sha256": "b3bd4a86ddcfd57c640690ca54dd500dba2543950d71d647545ffdab349f3e7a"
+  },
+  "p17-291": {
+    "file": "ar-p17-291.mp3",
+    "text": "سَوَاء",
+    "seconds": 0.848,
+    "sha256": "601a9496adf98b5ab83adefea4a6dc800de2c4fe2ef90b6173735bfa8737a0e4"
+  },
+  "p17-292": {
+    "file": "ar-p17-292.mp3",
+    "text": "فَرِيق",
+    "seconds": 0.662,
+    "sha256": "4784ff7a696a55cb33ee0d2f1a806a1dfcd06c243dd8bf8d5c87e6c5defd4ffd"
+  },
+  "p18-293": {
+    "file": "ar-p18-293.mp3",
+    "text": "أُمٌّ",
+    "seconds": 0.476,
+    "sha256": "665447413a1ca0a35829d448d48f8fb8d31696343b1ac100e0805e2f5fc8a9b1"
+  },
+  "p18-294": {
+    "file": "ar-p18-294.mp3",
+    "text": "أَب",
+    "seconds": 0.232,
+    "sha256": "674c0954b3bb1303c3c758037cb1e6b38c97bac8bbb19117dd395832b1ef208e"
+  },
+  "p18-295": {
+    "file": "ar-p18-295.mp3",
+    "text": "زَوْج",
+    "seconds": 0.72,
+    "sha256": "b21d2fd3dbf4259df9408e38707917eadc0fcd239ee5d15e152b279047bcd701"
+  },
+  "p18-296": {
+    "file": "ar-p18-296.mp3",
+    "text": "رَجُل",
+    "seconds": 0.789,
+    "sha256": "d01171bbb357f7881e01dedf7631b0d698720bc951d61e7541970786d0aec293"
+  },
+  "p18-297": {
+    "file": "ar-p18-297.mp3",
+    "text": "اِمْرَأَة",
+    "seconds": 0.975,
+    "sha256": "a229d6ae428e5958631a4533f49f9f8e69654835cb82b45f24e3a35932a77379"
+  },
+  "p18-298": {
+    "file": "ar-p18-298.mp3",
+    "text": "وَلَد",
+    "seconds": 0.58,
+    "sha256": "4dbb9da19b40a170e1f8d779dcf7b4e899ab8ad331b7cca992efe3cc55c73be8"
+  },
+  "p18-299": {
+    "file": "ar-p18-299.mp3",
+    "text": "وَالِد",
+    "seconds": 0.685,
+    "sha256": "83e259b0a448428fbce0a0f3a00d1e3a919f389135d600430b1268336039ad63"
+  },
+  "p18-300": {
+    "file": "ar-p18-300.mp3",
+    "text": "ذُرِّيَّة",
+    "seconds": 0.824,
+    "sha256": "2de4cd6accdbe7589f4761fcd812711f9a278aad48624abd1ab66ab9e4cf1e94"
+  },
+  "p18-301": {
+    "file": "ar-p18-301.mp3",
+    "text": "اِبْن",
+    "seconds": 0.348,
+    "sha256": "dc50ad42e14e7610159281055077d63fbc160145f4e2c8fec3834d1c41405e7a"
+  },
+  "p18-302": {
+    "file": "ar-p18-302.mp3",
+    "text": "بَنُون",
+    "seconds": 0.801,
+    "sha256": "9c2af1db1163eb5da42114b307c79d29dadcb159af76dfec53f6e65f2b54cf25"
+  },
+  "p18-303": {
+    "file": "ar-p18-303.mp3",
+    "text": "أَخ",
+    "seconds": 0.348,
+    "sha256": "a18d06737072f7cebc6ade4ce6055e460fda19bca8b50d6e922a1163da9fcfd5"
+  },
+  "p18-304": {
+    "file": "ar-p18-304.mp3",
+    "text": "إِخْوَان",
+    "seconds": 0.813,
+    "sha256": "9ad04c31d39f16e727fbcea5c9d0690ba6d12332a1b8e704f689aa5004649a05"
+  },
+  "p18-305": {
+    "file": "ar-p18-305.mp3",
+    "text": "وَجْه",
+    "seconds": 0.522,
+    "sha256": "d82ebc9dc666e514db442babdd2df6bbd93adcbea5f41dcc26716933bb645723"
+  },
+  "p18-306": {
+    "file": "ar-p18-306.mp3",
+    "text": "عَيْن",
+    "seconds": 0.592,
+    "sha256": "aa36b139284e82fe76823eb5bff0d5f621594973e97d4b9ce673d2e460fa8ef4"
+  },
+  "p18-307": {
+    "file": "ar-p18-307.mp3",
+    "text": "أَبْصَار",
+    "seconds": 0.859,
+    "sha256": "1ea9b81936b98508a7e6d56fc960ea83d419fc3c7eaa5e232a12258a5d6ee6dd"
+  },
+  "p18-308": {
+    "file": "ar-p18-308.mp3",
+    "text": "أَفْوَاه",
+    "seconds": 0.789,
+    "sha256": "6432723d614f11e1d1183154db5d772cb99a437504460c4187d2952d7280bb62"
+  },
+  "p18-309": {
+    "file": "ar-p18-309.mp3",
+    "text": "لِسَان",
+    "seconds": 0.894,
+    "sha256": "58ebf7883b352f4345400f9a934bd7a10c440798adc60b8281e97d6abf3212a2"
+  },
+  "p18-310": {
+    "file": "ar-p18-310.mp3",
+    "text": "قَلْب",
+    "seconds": 0.464,
+    "sha256": "301d4f859e9ee87e3c93c22132b019f87fb899df6cf25703f0c3021d78253f66"
+  },
+  "p18-311": {
+    "file": "ar-p18-311.mp3",
+    "text": "صَدْر",
+    "seconds": 0.639,
+    "sha256": "b89f2aaa45df3c014733f1a371f791affb4b0541573b56f03d965d166134a9da"
+  },
+  "p18-312": {
+    "file": "ar-p18-312.mp3",
+    "text": "يَد",
+    "seconds": 0.418,
+    "sha256": "6f688c3455f60e578cdfdd4f9877550815e0d86340466742908a610aeb8e49d9"
+  },
+  "p18-313": {
+    "file": "ar-p18-313.mp3",
+    "text": "رِجْلٌ",
+    "seconds": 0.522,
+    "sha256": "88a29e13888caed4aaa221f13193165b984158d6b89209cf8acdc6dd4e325f7f"
+  },
+  "p18-314": {
+    "file": "ar-p18-314.mp3",
+    "text": "نَفْس",
+    "seconds": 0.441,
+    "sha256": "6b6c403a5d0a9a3b08eefe1bc60ae227b14af720556916b5c133b6185f39cc06"
+  },
+  "p18-315": {
+    "file": "ar-p18-315.mp3",
+    "text": "رُوح",
+    "seconds": 0.36,
+    "sha256": "d98894e81a0b986ca3e766ce10380a9bb4791a77f2521ec24f39bc3ff2eb6c94"
+  },
+  "p18-316": {
+    "file": "ar-p18-316.mp3",
+    "text": "قُوَّة",
+    "seconds": 0.708,
+    "sha256": "893d803e2d1c975fe367e76ce7610325313519ab69c75a5fdebccd4257b41855"
+  },
+  "p19-317": {
+    "file": "ar-p19-317.mp3",
+    "text": "بَيْت",
+    "seconds": 0.522,
+    "sha256": "d1cc34cc3e3a1063034668ac245343b6d95a9c59f18397951478e0d8b1af0069"
+  },
+  "p19-318": {
+    "file": "ar-p19-318.mp3",
+    "text": "دَار",
+    "seconds": 0.325,
+    "sha256": "43b26bbebd32497791b5ec55adad447532ef570063a852f76595d9bbdc0c3587"
+  },
+  "p19-319": {
+    "file": "ar-p19-319.mp3",
+    "text": "دُنْيَا",
+    "seconds": 0.755,
+    "sha256": "16716d22ccbe6cb91fa96b6ab6ea0196b56030b200240f15886cd51d3a3dded3"
+  },
+  "p19-320": {
+    "file": "ar-p19-320.mp3",
+    "text": "سَبِيل",
+    "seconds": 0.685,
+    "sha256": "49222254745420c679cb1c115c4f74babd97c9059a5d212a02d9965822894334"
+  },
+  "p19-321": {
+    "file": "ar-p19-321.mp3",
+    "text": "صِرَاط",
+    "seconds": 0.824,
+    "sha256": "6195015c4551b424739d79813645c24630e1fb7c7686b8666e5f5903895b60a9"
+  },
+  "p19-322": {
+    "file": "ar-p19-322.mp3",
+    "text": "عَالَم",
+    "seconds": 0.697,
+    "sha256": "a0062f16b9e5d6670ec07ee4f8c42f13227544524012e7a3d8640d2b279525ef"
+  },
+  "p19-323": {
+    "file": "ar-p19-323.mp3",
+    "text": "فِتْنَة",
+    "seconds": 0.824,
+    "sha256": "93c1afeaf168669641b2f0e6f4dcf77924e1bd153e3f37ae62685a20a16dcb22"
+  },
+  "p19-324": {
+    "file": "ar-p19-324.mp3",
+    "text": "قَرْيَة",
+    "seconds": 0.72,
+    "sha256": "d648b2414c50b685bcd00ee2a831be04460592233dddd2a38bed86ae26ac4d95"
+  },
+  "p19-325": {
+    "file": "ar-p19-325.mp3",
+    "text": "مَال",
+    "seconds": 0.511,
+    "sha256": "a2539f478731df0fbf2ab6812b91019389dfaee0f5f8ac91b6bf3981437fdda7"
+  },
+  "p19-326": {
+    "file": "ar-p19-326.mp3",
+    "text": "مَتَاع",
+    "seconds": 0.836,
+    "sha256": "95c531b43557061989e82d62860d6b46aee0e4f38637699d66807e4638782624"
+  },
+  "p19-327": {
+    "file": "ar-p19-327.mp3",
+    "text": "مَسْجِد",
+    "seconds": 0.848,
+    "sha256": "40af3d91b4dd804f87ce48fc80fbb468ef44875c354202841d6cfed64c7dafc2"
+  },
+  "p19-328": {
+    "file": "ar-p19-328.mp3",
+    "text": "مَكَان",
+    "seconds": 0.697,
+    "sha256": "13a7bca7b5296b0955b295ec9c66225c26df61f2785acb34a106565b169e5257"
+  },
+  "p19-329": {
+    "file": "ar-p19-329.mp3",
+    "text": "أُمَّة",
+    "seconds": 0.604,
+    "sha256": "48425055a7aa13fd9ffcb1d664e8e07c5a213b4e8dcf3bae434ad77a9a25e951"
+  },
+  "p19-330": {
+    "file": "ar-p19-330.mp3",
+    "text": "قَوْم",
+    "seconds": 0.546,
+    "sha256": "5fc6747a223454df874016708c85f99de500948a493a83927e7bb000fa504f90"
+  },
+  "p19-331": {
+    "file": "ar-p19-331.mp3",
+    "text": "إِنْسَان",
+    "seconds": 0.882,
+    "sha256": "6444c972a45ee88c9417bd324b479ece4b63b3dba1357006de86f832abec97bc"
+  },
+  "p19-332": {
+    "file": "ar-p19-332.mp3",
+    "text": "نَاس",
+    "seconds": 0.511,
+    "sha256": "0da35ae34b4a7fc4b5006761e7dca172de9951b52eab666237ee398ccb376734"
+  },
+  "p19-333": {
+    "file": "ar-p19-333.mp3",
+    "text": "ذَكَر",
+    "seconds": 0.848,
+    "sha256": "b33c33dd9624eec68ca1f4fd271fee80d6bfe36b3befa8d4cd6d1676245a1edf"
+  },
+  "p19-334": {
+    "file": "ar-p19-334.mp3",
+    "text": "أُنْثَى",
+    "seconds": 0.755,
+    "sha256": "30ffb65f7d59d0162b79f616ebc59f54d6dfb3c5c42d3b64b7b9935c2ea2653c"
+  },
+  "p19-335": {
+    "file": "ar-p19-335.mp3",
+    "text": "عَبْد",
+    "seconds": 0.453,
+    "sha256": "65e3e79f4699e34597586171a0bebb64b8b41176f00a3cd28ef61c053cb95135"
+  },
+  "p19-336": {
+    "file": "ar-p19-336.mp3",
+    "text": "عَدُوّ",
+    "seconds": 0.697,
+    "sha256": "e7f1a9c080a9a66d16ccb7f97c561fab170c1c2faad6a1de74f1358788304d6a"
+  },
+  "p19-337": {
+    "file": "ar-p19-337.mp3",
+    "text": "كُفَّار",
+    "seconds": 0.848,
+    "sha256": "982f2b12dde8ae4c351905e93109142513870edaeb04039a055f2acf5a1fa3ec"
+  },
+  "p19-338": {
+    "file": "ar-p19-338.mp3",
+    "text": "مُجْرِم",
+    "seconds": 0.708,
+    "sha256": "460a62ca1b43fc16b15f77c3b474031bacd858596141781bef534945302ef68a"
+  },
+  "p19-339": {
+    "file": "ar-p19-339.mp3",
+    "text": "مَلَأ",
+    "seconds": 0.65,
+    "sha256": "8bf9f742a93b5f685f85cf2491d1e93a4c5fb733575d79cecf99ac25d46426e8"
+  },
+  "p19-340": {
+    "file": "ar-p19-340.mp3",
+    "text": "وَلِيّ",
+    "seconds": 0.859,
+    "sha256": "ff088c4c3a0023172d983166898c8dc84f4231b79f063b5e2ebb79e18b129e59"
+  }
+}

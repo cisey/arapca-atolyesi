@@ -41,7 +41,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
    pg.wait_for_url(base+NAME)
    assert pg.locator('.story-card').count()==12 and pg.evaluate('window.starts.length')==0
    assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth")
-   assert pg.evaluate("Array.from(document.images).every(x=>x.complete&&x.naturalWidth>0)")
+   for img in pg.locator(".art").all():
+    img.scroll_into_view_if_needed();img.evaluate("(x)=>x.decode()");assert img.evaluate("(x)=>x.naturalWidth>0")
    ctx.set_offline(True)
    for btn in pg.locator('.arabic-audio').all():
     before=pg.evaluate('window.starts.length')

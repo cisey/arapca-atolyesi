@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kelime Keşfi · Arapça Atölyesi</title><script src="theme.js"></script><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="oyun.css"></head>
+<body><header><div class="shell top"><a class="brand" href="index.html">Arapça Atölyesi</a><button type="button" id="theme">Tema</button></div></header>
+<main class="shell game-shell">
+<div class="game-heading"><h1>Kelime Keşfi</h1><span class="game-badge">Pilot</span></div>
+<p class="game-intro">Nesnelere dokun, kelimeleri keşfet. Sonra sahnede Arapçası verilen nesneyi bul.</p>
+<nav class="game-switch" aria-label="Sahne seç"><button id="outdoor" type="button">Doğa</button><button id="indoor" type="button">Ev</button></nav>
+<div id="instructions" class="game-instructions"><h2 id="scene-title">Keşfet</h2><p id="scene-hint">Bir nesneye dokun.</p></div>
+<div class="mission-title" id="mission-title" hidden><span id="mission-progress"></span><strong id="mission-ar" lang="ar" dir="rtl"></strong><button id="mission-sound" type="button" aria-label="Kelimeyi dinle">▶</button></div>
+<div id="scene" class="game-scene" aria-label="Keşif sahnesi"></div>
+<div id="detail" class="game-detail" hidden><strong id="word-ar" lang="ar" dir="rtl"></strong><span id="word-tr"></span><button id="word-sound" type="button" aria-label="Kelimeyi dinle">▶</button></div>
+<p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+<button id="start" class="game-primary" type="button">Göreve başla</button>
+<button id="leave" type="button" class="game-secondary" hidden>Keşfe dön</button>
+<section id="summary" hidden><h2>Görev tamamlandı</h2><p id="score"></p><div id="mistakes"></div><button class="game-primary" id="again" type="button">Yeniden oyna</button></section>
+<noscript>Oyunu açmak için JavaScript etkin olmalı.</noscript>
+<p class="game-footer">Hesap ve süre sınırı yok. Mevcut kartlar ve sesler kullanılır; çalışma geçmişin değişmez.</p>
+</main><script src="course-data.js"></script><script src="kare-kartlar-ses.js"></script><script src="oyun-model.js"></script><script src="oyun.js"></script></body></html>

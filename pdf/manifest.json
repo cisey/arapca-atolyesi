@@ -9,8 +9,8 @@
       "file": "kelime-kartlari.pdf",
       "title": "Kelime Kartları",
       "pages": 31,
-      "bytes": 3818299,
-      "sha256": "88893b8d91e0e2053d6dd2aaf12ef81f77646815d3d64a63dd9e00cdb4089c40"
+      "bytes": 3827695,
+      "sha256": "72183c38798501dc36c4faca7c615dcf1cc265a3cb916cf3208d4f3987deddfc"
     },
     {
       "file": "temel-dilbilgisi.pdf",
@@ -559,7 +559,7 @@
     }
   ],
   "compatibleWebCourse": {
-    "blobSha": "65b9502d43e822403657ffa517cba36ef41dc73b",
+    "blobSha": "1030779912d6474f26480212caaed4b25a191d3c",
     "vocabReviewOnly": [
       "p10-094",
       "p10-095",

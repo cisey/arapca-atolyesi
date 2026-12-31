@@ -5,7 +5,7 @@ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className
 function ar(tag,cls,text){const n=el(tag,cls);n.lang="ar";n.dir="rtl";n.textContent=text;return n}
 const labels={past:"Geçmiş zaman",present:"Muzâri",imperative:"Emir",agent:"İsm-i fâil",masdar:"Mastar"};
 const modes={"vocab":"Kelime Kartları","verbs":"Fiil Aileleri","edat":"Fiil + Edat","grammar":"Temel Dilbilgisi"};
-const topicPdfs={"vocab":"kelime-kartlari.pdf?v=20261228-titles","verbs":"fiil-aileleri.pdf","edat":"fiil-edat.pdf","grammar":"temel-dilbilgisi.pdf"};
+const topicPdfs={"vocab":"kelime-kartlari.pdf?v=20261231-comic","verbs":"fiil-aileleri.pdf","edat":"fiil-edat.pdf","grammar":"temel-dilbilgisi.pdf"};
 const groups={vocab:Object.fromEntries(D.vocabGroups.map(g=>[g.id,g.topic+" · "+g.category])),verbs:D.verbGroups,edat:D.edatGroups,grammar:Object.fromEntries(D.grammar.map(g=>[g.id,g.title]))};
 const categories={vocab:c=>c.group,verbs:c=>c.category,edat:c=>c.group,grammar:c=>c.id};
 let moduleName="vocab",mode="learn",pos=0,items=[],shuffleMode=false,mark=new Map();
@@ -48,7 +48,7 @@ function questions(m,c){
 }
 function selectModule(m){if(!Array.from($("modules").options).some(o=>o.value===m))return;moduleName=m;pos=0;shuffleMode=false;const sel=$("group");sel.replaceChildren(new Option("Tüm konular",""));for(const [id,name] of Object.entries(groups[m]))sel.append(new Option(name,id));$("modules").value=m;const pdf=$("topic-pdf");if(pdf){pdf.href="pdf/"+topicPdfs[m];pdf.setAttribute("aria-label",modes[m]+" PDF indir")}if(location.hash!=="#"+m){try{history.replaceState(null,"","#"+m)}catch{location.hash=m}}rebuild()}
 function buildItems(){const cat=$("group").value;const cards=D[moduleName].filter(c=>!cat||categories[moduleName](c)===cat);const out=mode==="quiz"?cards.flatMap(c=>questions(moduleName,c)):cards;if(shuffleMode){for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}}return out}
-function rebuild(){items=buildItems();pos=0;render()}
+function rebuild(){for(const link of document.querySelectorAll("[data-comic-group]"))link.hidden=moduleName!=="vocab"||!!$("group").value&&$("group").value!==link.dataset.comicGroup;items=buildItems();pos=0;render()}
 function para(label,text,cls){const n=el("p",cls);n.append(el("strong",null,label+" "),el("span",null,text));return n}
 // Learning meanings are the same reviewed, concise display counterparts as the digital vocabulary booklet.
 const VOCAB_LEARNING_GLOSSES=Object.freeze({

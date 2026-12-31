@@ -21,3 +21,5 @@ jobs:
       - run: python test_pdf.py
       - run: python test_path.py
       - run: python test_kare_kartlar.py
+      - run: node --test tests/oyun.test.cjs
+      - run: python test_oyun.py

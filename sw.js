@@ -1,5 +1,5 @@
-const CACHE = "arapca-public-v25-recall";
-const ASSETS = ["./", "./index.html", "./style.css","./theme.js", "./lessons.js", "./app.js","./course.html","./course.css","./course-data.js","./course.js","./view.js","./downloads.js","./path.css","./path-active-ids.js","./path-common.js","./path-home.js","./path-course.js","./legacy-route.js","./kelimeler.html","./dilbilgisi.html","./tekrar.html","./sureler.html","./gunluk.html","./pdf-notlari.html","./kaynaklar.html","./kare-kartlar.html","./kare-kartlar-ses.js"];
+const CACHE = "arapca-public-v26-comic";
+const ASSETS = ["./", "./index.html", "./style.css","./theme.js", "./lessons.js", "./app.js","./course.html","./course.css","./course-data.js","./course.js","./view.js","./downloads.js","./path.css","./path-active-ids.js","./path-common.js","./path-home.js","./path-course.js","./legacy-route.js","./kelimeler.html","./dilbilgisi.html","./tekrar.html","./sureler.html","./gunluk.html","./pdf-notlari.html","./kaynaklar.html","./kare-kartlar.html","./kare-kartlar-ses.js","./kayip-anahtarin-pesinde.html"];
 self.addEventListener("install", event => {
   // Fetch the complete new release before activating, even if older tabs are open.
   // Bypass the HTTP cache to avoid precaching stale files from a previous release.

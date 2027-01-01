@@ -51,7 +51,7 @@ Sonraki adım: Aşama 4 ön-kabul pilotunu gerçek Android/Windows cihazlarda ye
 
 ## Öğrenme yolu yenilemesi (pilot)
 
-[Ortak tasarım standardı](https://github.com/cisey/cisey/blob/main/DESIGN_SYSTEM.md) esas alınır. Arapça yazı ve kartların okunabilirliği için ürünün kendi rol renkleri ve aralıkları korunur.
+Ortak tasarım standardı esas alınır. Arapça yazı ve kartların okunabilirliği için ürünün kendi rol renkleri ve aralıkları korunur.
 
 - Ana sayfada tek öğrenme başlangıcı; bağımsız dört bölüm ve PDF/kaynak sayfaları.
 - Kaynak sırasındaki test için güvenli beş kart (önce kelimeler, sonra fiiller ve fiil-edat), bir mevcut doğrulanmış kural/örnek ve aynı kartlara ait mevcut sorularla kısa ders; tüm kaynak kartları katalogda kalır.

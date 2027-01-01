@@ -16,7 +16,7 @@ Bu çalışma öğrenenler için ücretsizdir; üyelik, ücretli API veya reklam
 
 ### Öğrenme yolumuz
 
-Arayüz, [ortak tasarım standardı v1.0](https://github.com/cisey/cisey/blob/main/DESIGN_SYSTEM.md) ilkelerini izler; öğrenmeye özgü Arapça yazım, yeşil palet ve okunaklı kartlar korunur.
+Arayüz, ortak tasarım standardı v1.0 ilkelerini izler; öğrenmeye özgü Arapça yazım, yeşil palet ve okunaklı kartlar korunur.
 
 Ana sayfa yol haritasını gösterir. Dört ayrı bölüm (Kelimeler, Dilbilgisi, Tekrar ve Sure çalışmaları), günlük kısa ders ve PDF kütüphanesi birbirine bağlanır. Çalışılan soruların tekrar durumu yalnız ilgili tarayıcıda, projeye özel yerel anahtar ile tutulur. Kurallar ve kaynak kartları değişmeden, cevaplar mevcut denetlenmiş soru üreticisini kullanır. Eski course.html ve PDF bağlantıları korunur; eski ana sayfa bağlantıları ilgili yeni sayfaya yönlenir. Ana ders ekranları değişmedi; Kare Kelime Kartları sayfasında yalnız cihazın yerel Arapça metin okuması deneysel olarak kullanılabilir.
 
@@ -91,7 +91,7 @@ This work is free for learners; it requires no membership, paid API or advertisi
 
 ### Our learning path
 
-The interface follows the [shared design standard v1.0](https://github.com/cisey/cisey/blob/main/DESIGN_SYSTEM.md); learning-specific Arabic typography, the green palette and readable cards are preserved.
+The interface follows the shared design standard v1.0; learning-specific Arabic typography, the green palette and readable cards are preserved.
 
 The home page shows the roadmap. Four separate sections (Vocabulary, Grammar, Review and Surah studies), the short daily lesson and the PDF library are interconnected. The review status of practiced questions is stored only in the relevant browser, using a project-specific local key. The rules and source cards remain unchanged, and answers use the existing reviewed question generator. Older course.html and PDF links are maintained; old homepage links redirect to the corresponding new page. The primary lesson screens are unchanged; on the Square Vocabulary Cards page only, local Arabic text-to-speech on the device is available experimentally.
 

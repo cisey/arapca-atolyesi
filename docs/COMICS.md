@@ -5,5 +5,5 @@
 - İlgili PDF sayfasını görüntüle, gerçek URI anotasyonunu ve kalan sayfaların değişmediğini kontrol et. HTML'de 320/390/1366, çevrimdışı ses, otomatik ses olmaması ve bağlantı filtrelerini test et. Önce PR/CI, sonra onaylı canlı yayın.
 - İlk örnek: g5 (Nerede? / Yön Ve Konum), kelime-kartlari.pdf s.7, kayip-anahtarin-pesinde.html. İki çapraz edat örneği hikâyededir; ikinci konu sayfasına otomatik bağlanmaz.
 
-- Çizgi Hikâyeler dizini: yalnız yayın onayı bulunan dört hikâye, 48 kart ve mevcut 48 MP3. Kayıp Anahtar eski URL ve mevcut PDF s.7 bağlantısı korunur. Diğer hikâyeler için konu/PDF bağlantıları bu adayın kapsamı dışındadır; kaynak eşleştirmesi ve ayrıca PDF görüntü/URI kontrolüyle eklenir.
+- Çizgi Hikâyeler dizini: kullanıcının yayın onayı verdiği 12 hikâye, 143 kart ve mevcut 143 MP3. Kayıp Anahtar eski URL ve mevcut PDF s.7 bağlantısı korunur. Yeni hikâyeler için ek konu/PDF bağlantıları bu adayın kapsamı dışındadır; kaynak eşleştirmesi ve ayrıca PDF görüntü/URI kontrolüyle eklenir.
 - Ses/görsel bütünlüğü `media/cizgi-hikayeler-manifest.json`, kaynaklar `cizgi-hikayeler-kaynak.html` ve ByteAI tam lisans dosyası ile korunur. Yayında olmayan değerlendirme ve özel geri bildirimler kamusal pakete girmez.

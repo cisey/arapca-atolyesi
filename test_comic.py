@@ -1,4 +1,4 @@
-"""Four approved noncommercial comics: exact media, old PDF URL, real Chromium playback and offline paths."""
+"""Twelve approved noncommercial comics: exact media, old PDF URL, real Chromium playback and offline paths."""
 from pathlib import Path
 import hashlib,json,re,os,threading,http.server,functools,sys
 from html.parser import HTMLParser
@@ -6,9 +6,11 @@ from pypdf import PdfReader
 ROOT=Path(__file__).resolve().parent
 NAME='kayip-anahtarin-pesinde.html'
 URL='https://cisey.github.io/arapca-atolyesi/'+NAME
-PAGES=['mavi-defter-nerede.html','toplulugun-sozlugu.html',NAME,'firtinadan-sonra.html']
+PAGES=['bir-album-uc-nesil.html','bir-bahcenin-bereketi.html','bir-gun-bin-isaret.html','bir-iyilik-gunu.html','bir-senlik-on-iki-karsilastirma.html','evden-kasabaya.html','keremin-iyilik-gunu.html','kutuphanede-gonullu-ekip.html','mavi-defter-nerede.html','toplulugun-sozlugu.html',NAME,'firtinadan-sonra.html']
 m=json.loads((ROOT/'media/cizgi-hikayeler-manifest.json').read_text(encoding='utf8'))
 assert [s['page'] for s in m['stories']]==PAGES
+COUNTS={s['page']:len(s['cards']) for s in m['stories']}
+assert [COUNTS[p] for p in PAGES]==[12,12,12,12,12,12,12,11,12,12,12,12]
 assert m['audio_license']=='ByteAI Non-Commercial License v1.0'
 assert m['model_revision']=='90817724610644fcafc2e76d5af4a50846cc9eed'
 ids=[]
@@ -23,7 +25,7 @@ class ComicParser(HTMLParser):
 sw=(ROOT/'sw.js').read_text()
 for s in m['stories']:
  p=ROOT/s['page'];source=p.read_text(encoding='utf8');html=ComicParser();html.feed(source)
- assert len(s['cards'])==12 and len(html.ids)==12 and html.ids==[c['id'] for c in s['cards']]
+ assert len(html.ids)==COUNTS[s['page']] and html.ids==[c['id'] for c in s['cards']]
  assert html.image==[c['image']['path'] for c in s['cards']] and html.audio==[c['audio']['path'] for c in s['cards']]
  assert './'+s['page'] in sw
  for c in s['cards']:
@@ -31,7 +33,7 @@ for s in m['stories']:
   for kind in ['image','audio']:
    a=c[kind];b=(ROOT/a['path']).read_bytes();assert len(b)==a['bytes'] and hashlib.sha256(b).hexdigest()==a['sha256'];assert './'+a['path'] in sw
  assert 'issuecomment' not in source and 'chatgpt.site' not in source and 'cisey/cisey' not in source and 'data:image/' not in source and 'data:audio/' not in source
-assert len(ids)==len(set(ids))==48
+assert len(ids)==len(set(ids))==143
 license=(ROOT/'media/licenses/BYTEAI-NC-LICENSE.txt').read_text(encoding='utf8')
 assert 'ByteAI Non-Commercial License v1.0' in license and 'audio/outputs' in license and 'THIRD-PARTY LICENSE NOTICES' in license
 rights=(ROOT/'cizgi-hikayeler-kaynak.html').read_text(encoding='utf8')
@@ -42,7 +44,7 @@ assert index.count('href="cizgi-hikayeler.html"')==1 and 'Çizgi Hikâyeler' in 
 pdf=PdfReader(ROOT/'pdf/kelime-kartlari.pdf')
 links=[(i+1,a.get_object().get('/A',{}).get('/URI')) for i,p in enumerate(pdf.pages) for a in p.get('/Annots',[]) if a.get_object().get('/A',{}).get('/URI')==URL]
 assert links==[(7,URL)] and 'Çizgiromanla çalış' in pdf.pages[6].extract_text()
-print('Static: 4 approved stories, 48 images + 48 voices hash/size, exact old PDF URI, license and no private-review fields PASS')
+print('Static: 12 approved stories, 143 images + 143 voices hash/size, exact old PDF URI, license and no private-review fields PASS')
 if '--static' in sys.argv:sys.exit(0)
 from playwright.sync_api import sync_playwright
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -59,7 +61,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
    pg.goto(base+'index.html');pg.wait_for_function('navigator.serviceWorker.controller!==null')
    pg.locator('#theme').click();assert pg.locator('html').get_attribute('data-theme')=='dark'
    pg.locator('.path-extra a[href="cizgi-hikayeler.html"]').click();pg.wait_for_url(base+'cizgi-hikayeler.html')
-   assert pg.locator('.comic-link').count()==4 and pg.locator('html').get_attribute('data-theme')=='dark'
+   assert pg.locator('.comic-link').count()==12 and pg.locator('html').get_attribute('data-theme')=='dark'
    assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth")
    # Existing vocabulary topic link still opens the exact old URL.
    pg.goto(base+'kelimeler.html#vocab');pg.locator('#group').select_option('g5')
@@ -71,7 +73,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
    for page_name in PAGES:
     pg.goto(base+'cizgi-hikayeler.html')
     pg.locator('.comic-link[href="'+page_name+'"]').click();pg.wait_for_url(base+page_name)
-    assert pg.locator('.story-card').count()==12 and pg.evaluate('window.starts.length')==0
+    assert pg.locator('.story-card').count()==COUNTS[page_name] and pg.evaluate('window.starts.length')==0
     assert pg.locator('html').get_attribute('data-theme')=='dark'
     for theme in ['light','dark']:
      if pg.locator('html').get_attribute('data-theme')!=theme:pg.locator('#theme').click()
@@ -87,5 +89,5 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
     assert not pg.locator('.audio-error:visible').count()
     pg.reload();pg.locator('.story-card').first.wait_for();assert pg.evaluate('window.starts.length')==0
    assert not errors,errors
-   ctx.close();print(f'Chromium {width}px: 4 stories, images, light/dark, offline, manual same-page playback PASS')
+   ctx.close();print(f'Chromium {width}px: 12 stories, images, light/dark, offline, manual same-page playback PASS')
   b.close()

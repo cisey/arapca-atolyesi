@@ -1,0 +1,1141 @@
+{
+  "purpose": "noncommercial educational comic assets",
+  "source": "İlim Talibi (izinli eğitim uyarlaması)",
+  "audio_model": "byte-ai-sa/byte-tts-v1",
+  "model_revision": "90817724610644fcafc2e76d5af4a50846cc9eed",
+  "audio_license": "ByteAI Non-Commercial License v1.0",
+  "stories": [
+    {
+      "id": "mavi-defter-nerede",
+      "title": "Mavi Defter Nerede?",
+      "page": "mavi-defter-nerede.html",
+      "cards": [
+        {
+          "id": "p8-059",
+          "caption": "Yusuf kütüphanede küçük bir kutu bulur. “Kutuda ne var?” diye merak eder.",
+          "caption_md": "Yusuf kütüphanede küçük bir kutu bulur. “Kutuda **ne** var?” diye merak eder.",
+          "arabic": "مَا",
+          "turkish": "ne?, o şey ki",
+          "quiet": "Bağlama göre “o şey ki” anlamı da vardır.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-059.jpg",
+            "sha256": "abd15eb867619a2fbaaaf569578489d260e0f2147ae76202c17d0f97898d280a",
+            "bytes": 86606,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-059.mp3",
+            "sha256": "dc8339ea716ed612c199dc33dd0f0b4c532989d38d7e3919789a88ad8ccaef40",
+            "bytes": 15884
+          }
+        },
+        {
+          "id": "p8-060",
+          "caption": "Kütüphaneci Hamza amcaya sorar: “Bu kutuyu kim bıraktı?” Arkadaşı Murat bırakmıştır.",
+          "caption_md": "Kütüphaneci Hamza amcaya sorar: “Bu kutuyu **kim** bıraktı?” Arkadaşı Murat bırakmıştır.",
+          "arabic": "مَنْ",
+          "turkish": "kim?, kimse",
+          "quiet": "مَنْ (kim?) ve مِنْ (…den) farklıdır.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-060.jpg",
+            "sha256": "97359cdd876c43b34996dd2e5110ac3074a1e66fbefd8be815c6d4fade1f53b6",
+            "bytes": 87757,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-060.mp3",
+            "sha256": "5557cfbd286f8d579785de58a6482c7fa0f3e3338b5bca358d913c0b80831dfe",
+            "bytes": 12716
+          }
+        },
+        {
+          "id": "p8-061",
+          "caption": "“Kutuyu ne zaman bıraktı?” Hamza amca duvardaki saate işaret eder; biraz önce getirmiştir.",
+          "caption_md": "“Kutuyu **ne zaman** bıraktı?” Hamza amca duvardaki saate işaret eder; biraz önce getirmiştir.",
+          "arabic": "مَتَى",
+          "turkish": "ne zaman?",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-061.jpg",
+            "sha256": "5ba3789d035593e68198fe78f6c7fc52adc157f311b0b0a4807d2dbf77058d4f",
+            "bytes": 82637,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-061.mp3",
+            "sha256": "e8cdef75155e6d2197b3da5ad80c73dd01eb853c8acf7ff6b9187ac0652b0b58",
+            "bytes": 16748
+          }
+        },
+        {
+          "id": "p8-062",
+          "caption": "Yusuf mavi defterini de aramaktadır. “Defter nerede?” diye sorar; ikisi raflara ve masalara bakar.",
+          "caption_md": "Yusuf mavi defterini de aramaktadır. “Defter **nerede**?” diye sorar; ikisi raflara ve masalara bakar.",
+          "arabic": "أَيْنَ",
+          "turkish": "nerede?",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-062.jpg",
+            "sha256": "b83ce84d7b45229c5a4afd857194282faf49ec87ebcfcb20d647f04b456b1e6c",
+            "bytes": 87913,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-062.mp3",
+            "sha256": "524049cc546e91353d3c6d522104601d8876433491f71f9b8f47c70e2ccbeafa",
+            "bytes": 15884
+          }
+        },
+        {
+          "id": "p8-063",
+          "caption": "“Bu kutu nasıl açılıyor?” Hamza amca küçük pirinç mandalı kaldırıp kapağı açar.",
+          "caption_md": "“Bu kutu **nasıl** açılıyor?” Hamza amca küçük pirinç mandalı kaldırıp kapağı açar.",
+          "arabic": "كَيْفَ",
+          "turkish": "nasıl?",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-063.jpg",
+            "sha256": "ca771bc9e1901c8d11e50ff95dbe8a637f5533fb9266b6fa2102cb8927686b57",
+            "bytes": 87658,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-063.mp3",
+            "sha256": "88b0c84863c56086cb37c8fd8b11abbe151bf763b9e792a56777c784ad63bcc3",
+            "bytes": 16172
+          }
+        },
+        {
+          "id": "p8-064",
+          "caption": "Kutuda üç ayraç vardır. Yusuf sorar: “Kaç ayraç var?” Üç tane!",
+          "caption_md": "Kutuda üç ayraç vardır. Yusuf sorar: “**Kaç** ayraç var?” Üç tane!",
+          "arabic": "كَمْ",
+          "turkish": "Kaç, ne kadar?",
+          "quiet": "Soru bağlamında “kaç, ne kadar”; başka bağlamlarda “nice” anlamı olabilir.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-064.jpg",
+            "sha256": "5ea81dfe5d2be9a0fc4998b2f9c5830d4f4624971c866f66ab378530af3c0b32",
+            "bytes": 85224,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-064.mp3",
+            "sha256": "d4707e40622d1804051a27dd14e105d67d6f110ae30d11efec5ab9d159bce187",
+            "bytes": 14732
+          }
+        },
+        {
+          "id": "p8-065",
+          "caption": "“Hangi ayraç benim defterime ait?” Mavi, kırmızı yıldızlı ayracı tanır.",
+          "caption_md": "“**Hangi** ayraç benim defterime ait?” Mavi, kırmızı yıldızlı ayracı tanır.",
+          "arabic": "أَيُّ",
+          "turkish": "hangi?",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-065.jpg",
+            "sha256": "0c1e0dec6d18185c6b15a9d073a399f332ee8c194a835da6f055b354597fe1d9",
+            "bytes": 86293,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-065.mp3",
+            "sha256": "c6028574b7dad7b6ca8202138db0ed56de65a8ac20622e22cb364bcb9895f7eb",
+            "bytes": 15020
+          }
+        },
+        {
+          "id": "p8-066",
+          "caption": "“Bu ayraç nereden geldi?” Hamza amca pencere yanındaki okuma bölümünü gösterir.",
+          "caption_md": "“Bu ayraç **nereden** geldi?” Hamza amca pencere yanındaki okuma bölümünü gösterir.",
+          "arabic": "أَنَّى",
+          "turkish": "nereden?, nasıl?",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-066.jpg",
+            "sha256": "f9b05a5b14a1cabcd6fc1c59554ca191979a23b74ede32e44b50033600f270fa",
+            "bytes": 89477,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-066.mp3",
+            "sha256": "1604de0ef4ec411caa2a6d4d7dcf3f645d2e9695024579e1b62327c685e6e46f",
+            "bytes": 15308
+          }
+        },
+        {
+          "id": "p8-067",
+          "caption": "Yusuf pencere kenarındaki masaya yaklaşır: “Defter burada mı?” diye sorar.",
+          "caption_md": "Yusuf pencere kenarındaki masaya yaklaşır: “Defter burada **mı**?” diye sorar.",
+          "arabic": "أَ",
+          "turkish": "…mi?",
+          "quiet": "İki soru edatından yalnız أَ biçiminin onaylı kaydı var. Standart yazım هَلْ.",
+          "forms": "Kaynak: أَ، هَلْ",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-067.jpg",
+            "sha256": "65322a1d7500ae90d33e0f9e0b3b86c057f06d876b4fcef7233828990ee4a397",
+            "bytes": 87403,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-067.mp3",
+            "sha256": "7a805d52e37e1d7565bad3009c41baa0253c3181c7fef54c394f7c588abb9f09",
+            "bytes": 12716
+          }
+        },
+        {
+          "id": "p8-068",
+          "caption": "Masadaki üç kitabın arkasına konmuş mavi, kırmızı yıldızlı defterini bulur. “Ne buldun?” diye soran Hamza amcaya gösterir.",
+          "caption_md": "Masadaki üç kitabın arkasına konmuş mavi, kırmızı yıldızlı defterini bulur. “**Ne** buldun?” diye soran Hamza amcaya gösterir.",
+          "arabic": "مَاذَا",
+          "turkish": "ne?",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-068.jpg",
+            "sha256": "4a3498fdb5e2f880e8a5f1b1ea774b17a01efad9bec7439a619703a2142c6f1f",
+            "bytes": 89203,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-068.mp3",
+            "sha256": "4a542203b8ba0856f10975408eb196c8c553314dff8f3013c10eae76be1d5fbe",
+            "bytes": 17900
+          }
+        },
+        {
+          "id": "p8-069",
+          "caption": "Yusuf, arkadaşı Murat ile karşılaşır: “Defterimi niçin buraya bıraktın?” Murat onu dağınık masada kaybolmasın diye güvene almıştır.",
+          "caption_md": "Yusuf, arkadaşı Murat ile karşılaşır: “Defterimi **niçin** buraya bıraktın?” Murat onu dağınık masada kaybolmasın diye güvene almıştır.",
+          "arabic": "لِمَ",
+          "turkish": "niçin?",
+          "quiet": "İki biçim de “niçin?” sorusunu kurar. Ses yalnız لِمَ biçimine ait.",
+          "forms": "Kaynak: لِمَ، لِمَاذَا",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-069.jpg",
+            "sha256": "6dce458564f96ac3dc96d877f25e46b6e21d339347ea1d73f5cba9575b1795c3",
+            "bytes": 91339,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-069.mp3",
+            "sha256": "939a115d182a55d674ba0ba2d029968fb50fcd0aea595eb2e1b4b95c961d7011",
+            "bytes": 15884
+          }
+        },
+        {
+          "id": "p8-070",
+          "caption": "Yusuf teşekkür eder. “Hamza amcanın yardımı olmasaydı, defterimi bulamayacaktım.”",
+          "caption_md": "Yusuf teşekkür eder. “Hamza amcanın yardımı **olmasaydı**, defterimi bulamayacaktım.”",
+          "arabic": "لَوْلَا",
+          "turkish": "… olmasaydı; neden …mıyor/madı? (bağlama göre)",
+          "quiet": "Kaynak karşılığı: “aksi halde”. Karşı-olgusal koşulda “… olmasaydı”, teşvik veya kınama bağlamında “neden …mıyor/madı?”. Standart yazım birleşiktir.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/image/p8-070.jpg",
+            "sha256": "92c784f8bc67a0bc72084fe2326a927f8c3a3c2388234e981bd5aa155a622fdb",
+            "bytes": 92041,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/mavi-defter-nerede/audio/p8-070.mp3",
+            "sha256": "608d95182a5024442a8b0218ddae51913a9f46a200c8bdfe94cdaa24d52f7498",
+            "bytes": 17612
+          }
+        }
+      ]
+    },
+    {
+      "id": "toplulugun-sozlugu",
+      "title": "Topluluğun Sözlüğü",
+      "page": "toplulugun-sozlugu.html",
+      "cards": [
+        {
+          "id": "p19-329",
+          "caption": "Mahalledeki okuma merkezinde Emre ve Zeynep komşularıyla buluşur. Halim hoca, “Ümmet kelimesi bir insan topluluğunu anlatır; anlamı geçtiği bağlama bağlıdır,” der.",
+          "caption_md": "Mahalledeki okuma merkezinde Emre ve Zeynep komşularıyla buluşur. Halim hoca, “**Ümmet** kelimesi bir insan topluluğunu anlatır; anlamı geçtiği bağlama bağlıdır,” der.",
+          "arabic": "أُمَّة",
+          "turkish": "ümmet; millet",
+          "quiet": "Ümmet; topluluk; millet (bağlama göre).",
+          "forms": "Kaynak: أُمَّة (أُمَم)",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-329.jpg",
+            "sha256": "f2fa965164d2d6a9f7671d2a5b221f4b56967a57f352476daf65cd7c6f37f21b",
+            "bytes": 174400,
+            "size": [
+              700,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-329.mp3",
+            "sha256": "cd306993744f680474f90fd56cd31ad940ccd10ddb9669ebd5c9c43869b45ded",
+            "bytes": 16748
+          }
+        },
+        {
+          "id": "p19-330",
+          "caption": "Halim hoca eski bir harita açar: “Tarihte farklı halklar ve kavimler vardı. Kavim, bir halk veya topluluk demektir.” Haritadaki insanları görünüşlerine göre sınıflandırmazlar.",
+          "caption_md": "Halim hoca eski bir harita açar: “Tarihte farklı halklar ve **kavimler** vardı. Kavim, bir halk veya topluluk demektir.” Haritadaki insanları görünüşlerine göre sınıflandırmazlar.",
+          "arabic": "قَوْم",
+          "turkish": "kavim",
+          "quiet": "Kavim; halk; topluluk.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-330.jpg",
+            "sha256": "c9e8c9937bc30343089aa2dab6c888dd5b452dd4765e8de2c36e293d18848eb9",
+            "bytes": 183937,
+            "size": [
+              700,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-330.mp3",
+            "sha256": "5d21c3f8906c5714fbf52ab5a3023adac4e7e083e75d3614d92e14ec3787f37b",
+            "bytes": 16748
+          }
+        },
+        {
+          "id": "p19-331",
+          "caption": "Emre pencere kenarında tek başına kitap okur. Halim hocanın anlattığı gibi, insan kelimesi tek bir bireyi hatırlatır.",
+          "caption_md": "Emre pencere kenarında tek başına kitap okur. Halim hocanın anlattığı gibi, **insan** kelimesi tek bir bireyi hatırlatır.",
+          "arabic": "إِنْسَان",
+          "turkish": "insan",
+          "quiet": "Standart yazım başlangıç hemzesi ile إِنْسَان; kaynakta اِنْسَان.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-331.jpg",
+            "sha256": "2073b5c2210419e6c5ee0d8d64642cc9e80ef13367c0a6b21d3008a0aa38c618",
+            "bytes": 98293,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-331.mp3",
+            "sha256": "73103ea1f7bc68ad1e93b18aed62ee43bddafc411f539edc605a2027b986ebdd",
+            "bytes": 18764
+          }
+        },
+        {
+          "id": "p19-332",
+          "caption": "Okuma saatine daha çok insan gelir. Bir arada öğrenen farklı yaşlardaki insanlar, çoğul anlamı hatırlatır.",
+          "caption_md": "Okuma saatine daha çok insan gelir. Bir arada öğrenen farklı yaşlardaki **insanlar**, çoğul anlamı hatırlatır.",
+          "arabic": "نَاس",
+          "turkish": "insanlar",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-332.jpg",
+            "sha256": "244bd2f13e695d969b248b9f57bc230f394ca7d8c4a61fb8310edf230140ddf9",
+            "bytes": 96873,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-332.mp3",
+            "sha256": "4cfd9cb49fdf379ddcf0082a449b0fdf863954b6a4ceda03355e6949c2517e9b",
+            "bytes": 17900
+          }
+        },
+        {
+          "id": "p19-333",
+          "caption": "Emre raftan birkaç kitap alır. Erkek kelimesini ve çoğul biçimini birlikte tekrar eder.",
+          "caption_md": "Emre raftan birkaç kitap alır. **Erkek** kelimesini ve çoğul biçimini birlikte tekrar eder.",
+          "arabic": "ذَكَر",
+          "turkish": "erkek",
+          "quiet": "",
+          "forms": "Kaynak: ذَكَر (ذُكُور)",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-333.jpg",
+            "sha256": "bd35accb9cddc1930e0dbd113ad748508c5d93c6676e2a90eb24c6036f1ceabc",
+            "bytes": 89147,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-333.mp3",
+            "sha256": "789fbb9e4e90bb7b09384a9324ba95c026499dd8f8040bd685675ae85e9f2837",
+            "bytes": 17324
+          }
+        },
+        {
+          "id": "p19-334",
+          "caption": "Zeynep kendi kitabını seçer. Kadın kelimesini öğrenirken “dişi” anlamının da bağlama göre kullanıldığını hatırlar.",
+          "caption_md": "Zeynep kendi kitabını seçer. **Kadın** kelimesini öğrenirken “dişi” anlamının da bağlama göre kullanıldığını hatırlar.",
+          "arabic": "أُنْثَى",
+          "turkish": "kadın",
+          "quiet": "Yalnızca yetişkin kadın değil; genel olarak dişi (bağlama göre).",
+          "forms": "Kaynak: أُنْثَى (إِنَاث)",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-334.jpg",
+            "sha256": "62944845937071d1a1674565d23376618c82c2ab0e823f3b06e0d6bd92100318",
+            "bytes": 89363,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-334.mp3",
+            "sha256": "fa7baeacac7683e37930755cd62582c285ce21fcfc018616c286d6f9ddb6b70f",
+            "bytes": 16748
+          }
+        },
+        {
+          "id": "p19-335",
+          "caption": "Halim hoca tarih bölümünde kulluk ve kölelik gibi farklı bağlamları anlatır. Kitaptaki açık, boş halka yalnız tarihî kölelik kavramını hatırlatır; hiçbir insanı etiketlemez.",
+          "caption_md": "Halim hoca tarih bölümünde **kulluk** ve **kölelik** gibi farklı bağlamları anlatır. Kitaptaki açık, boş halka yalnız tarihî kölelik kavramını hatırlatır; hiçbir insanı etiketlemez.",
+          "arabic": "عَبْد",
+          "turkish": "kul, esir, köle",
+          "quiet": "Kaynak karşılığı: kul, esir, köle. Kulluk ve tarihî kölelik anlamları bağlama göre ayrılır; insanlara yönelik bir etiket değildir.",
+          "forms": "Kaynak: عَبْد (عِبَاد)",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-335.jpg",
+            "sha256": "ca11b5eb0b20449a3f27a543a598bdce534ef130c0163d399898bc1a1b4042f7",
+            "bytes": 87582,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-335.mp3",
+            "sha256": "dd3229557ed113ce854565d5cd654d5a84782c2f5bd6e0aeabda2a139495c43e",
+            "bytes": 16748
+          }
+        },
+        {
+          "id": "p19-336",
+          "caption": "Masanın üzerindeki karşılıklı satranç taşları, Halim hocaya “düşman” sözcüğünü anlatmak için bir benzetme fırsatı verir. Oyundaki rakip gerçek düşman değildir.",
+          "caption_md": "Masanın üzerindeki karşılıklı satranç taşları, Halim hocaya “**düşman**” sözcüğünü anlatmak için bir benzetme fırsatı verir. Oyundaki rakip gerçek düşman değildir.",
+          "arabic": "عَدُوّ",
+          "turkish": "düşman",
+          "quiet": "Düşman kelimesi kişilerin dinini veya kimliğini değil, belirli bir ilişkiyi anlatır.",
+          "forms": "Kaynak: عَدُوّ (أَعْدَاء)",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-336.jpg",
+            "sha256": "a4227cb947fa575f38534a73ada238fdb0b672d4a812ac4bb6f4059bb70fdeea",
+            "bytes": 135050,
+            "size": [
+              700,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-336.mp3",
+            "sha256": "0826a0ded98e6bf418bced8f66afa8e4e61fbf42a0ead72393742e2d58a46617",
+            "bytes": 17900
+          }
+        },
+        {
+          "id": "p19-337",
+          "caption": "Metin incelemeye devam ederler: İnkâr edenler anlamı inanç bağlamında kullanılır; başka bir bağlamda çiftçiler karşılığı da bulunur. Bu sözcük insanların yüzüne, kıyafetine veya kökenine bakılarak söylenmez.",
+          "caption_md": "Metin incelemeye devam ederler: **İnkâr edenler** anlamı inanç bağlamında kullanılır; başka bir bağlamda çiftçiler karşılığı da bulunur. Bu sözcük insanların yüzüne, kıyafetine veya kökenine bakılarak söylenmez.",
+          "arabic": "كُفَّار",
+          "turkish": "İnkâr edenler (bağlama göre)",
+          "quiet": "Kaynak karşılığı: “kafirler”. İnanç bağlamındaki çoğul ad; PDF’de 57:20 için “çiftçiler” karşılığı da belirtilir.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-337.jpg",
+            "sha256": "9af7041c13feeee28cec7369ccd6cf26b5fcb17950ddbfe33b5a3a578e3721e7",
+            "bytes": 87447,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-337.mp3",
+            "sha256": "dc4e653e8d3c8d94d3288bb97ba16fb9a00336db5bf7a2675570ee8f4ac25795",
+            "bytes": 18476
+          }
+        },
+        {
+          "id": "p19-338",
+          "caption": "Hukuk kitabının yanındaki adalet terazisi, suç işlemiş kişi anlamını hatırlatır. Birini suçlu diye adlandırmak için görünüş değil kanıt ve adil değerlendirme gerekir.",
+          "caption_md": "Hukuk kitabının yanındaki adalet terazisi, suç işlemiş kişi anlamını hatırlatır. Birini **suçlu** diye adlandırmak için görünüş değil kanıt ve adil değerlendirme gerekir.",
+          "arabic": "مُجْرِم",
+          "turkish": "suçlu",
+          "quiet": "Bir suç işlemiş kişi; dış görünüşten suçluluk çıkarılmaz.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-338.jpg",
+            "sha256": "ee6147fd7d5493c8c9b82f7b7e24385975accd8ec3d5f39328460d21df65dfde",
+            "bytes": 93479,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-338.mp3",
+            "sha256": "75a96a5d5a821a6eb252ef4afce588559f4ce86e64908da3a7551472c362ee04",
+            "bytes": 18476
+          }
+        },
+        {
+          "id": "p19-339",
+          "caption": "Okuma etkinliğini planlayan merkez sorumluları ve gönüllüler bir araya gelir. “Önde gelenler” bir topluluğun öne çıkan üyelerini anlatabilir.",
+          "caption_md": "Okuma etkinliğini planlayan merkez sorumluları ve gönüllüler bir araya gelir. “**Önde gelenler**” bir topluluğun öne çıkan üyelerini anlatabilir.",
+          "arabic": "مَلَأ",
+          "turkish": "Önde gelenler",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-339.jpg",
+            "sha256": "a4ea4a125ba41c40852336aa7dbb837a83e65ce926e180262b3c046fe28de7fe",
+            "bytes": 160438,
+            "size": [
+              700,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-339.mp3",
+            "sha256": "63f995323212e235a54da2ec7ced683f9594760a33cf936a9e0688c92c3eb11d",
+            "bytes": 16748
+          }
+        },
+        {
+          "id": "p19-340",
+          "caption": "Okuma saati bitince Emre ve Zeynep birbirlerinin kitaplarını toplamaya yardım eder. Dost, yakınlık ve koruyuculuk anlamlarını birlikte tekrar ederler.",
+          "caption_md": "Okuma saati bitince Emre ve Zeynep birbirlerinin kitaplarını toplamaya yardım eder. **Dost**, yakınlık ve koruyuculuk anlamlarını birlikte tekrar ederler.",
+          "arabic": "وَلِيّ",
+          "turkish": "dost",
+          "quiet": "Dost; koruyucu; veli (bağlama göre).",
+          "forms": "Kaynak: وَلِيّ (أَوْلِيَاء)",
+          "image": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/image/p19-340.jpg",
+            "sha256": "f9338361c3bef85b502931d93b3078acbed27d955b8a4713c17341f4115e3d54",
+            "bytes": 90318,
+            "size": [
+              500,
+              500
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/toplulugun-sozlugu/audio/p19-340.mp3",
+            "sha256": "574325cc0d4467b0fce2acddb6131863d60bfb9fd8b7d151a30aa56b06520f16",
+            "bytes": 17900
+          }
+        }
+      ]
+    },
+    {
+      "id": "kayip-anahtarin-pesinde",
+      "title": "Kayıp Anahtarın Peşinde",
+      "page": "kayip-anahtarin-pesinde.html",
+      "cards": [
+        {
+          "id": "p10-112",
+          "caption": "Anahtarı arayan iki arkadaş çalışma odasına doğru ilerliyor.",
+          "caption_md": "Anahtarı arayan iki arkadaş çalışma odasına **doğru** ilerliyor.",
+          "arabic": "إِلَى",
+          "turkish": "e doğru, içine",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p10-112.jpg",
+            "sha256": "b619ede2dbafcd8b25985225f7f8eb625e896591b5c13d0ba1f5bc441e7416f4",
+            "bytes": 110675,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p10-112.mp3",
+            "sha256": "07ea402fd531f431cc883d26c021fc35fd6678d1dd7502f7ad4cc7dce3d59b6f",
+            "bytes": 15308
+          }
+        },
+        {
+          "id": "p8-053",
+          "caption": "Selim dolabın sağındaki mavi saksının yanına bakıyor.",
+          "caption_md": "Selim dolabın **sağındaki** mavi saksının yanına bakıyor.",
+          "arabic": "يَمِين",
+          "turkish": "sağında; yemin",
+          "quiet": "Çoğul: أَيْمَان · Bu sahnede yalnız “sağında” anlamı gösteriliyor.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p8-053.jpg",
+            "sha256": "79017f48b07e30b17c66b657fcd263222163dc1c66c83133a548681e8aed66a4",
+            "bytes": 108468,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p8-053.mp3",
+            "sha256": "7b61b61e6eba01c68688142146adf7c0cd7335f3cc04fb10de52b7168324fbf3",
+            "bytes": 19052
+          }
+        },
+        {
+          "id": "p8-054",
+          "caption": "Kerem dolabın solundaki hasır sepeti kontrol ediyor.",
+          "caption_md": "Kerem dolabın **solundaki** hasır sepeti kontrol ediyor.",
+          "arabic": "شِمَال",
+          "turkish": "solunda",
+          "quiet": "Çoğul: شَمَائِل",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p8-054.jpg",
+            "sha256": "c5718d580c48111c2988eda8afc9897febf983be5e6c465d7aacec7bdee267f0",
+            "bytes": 104033,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p8-054.mp3",
+            "sha256": "0dfb160ce048c02c9758117ef5b9144a0ad582fbbaf7c69ece7cc9cffb735a21",
+            "bytes": 18764
+          }
+        },
+        {
+          "id": "p8-047",
+          "caption": "İki arkadaş dolabın üstündeki rafta duran sarı kutuya bakıyor.",
+          "caption_md": "İki arkadaş dolabın **üstündeki** rafta duran sarı kutuya bakıyor.",
+          "arabic": "فَوْقَ",
+          "turkish": "üstünde, üzerinde",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p8-047.jpg",
+            "sha256": "3a2550d9c15bf826ee3df761e6b6650879fbc3e28a96b53f4e5f683e99761784",
+            "bytes": 100618,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p8-047.mp3",
+            "sha256": "6cefde8588157cdc4cc7c9c5d52d2946d6c7e286d74a6182c10a0598b4acbe83",
+            "bytes": 16172
+          }
+        },
+        {
+          "id": "p8-051",
+          "caption": "Selim, dolabın tam önünde yere bakarak anahtarını arıyor.",
+          "caption_md": "Selim, dolabın tam **önünde** yere bakarak anahtarını arıyor.",
+          "arabic": "أَمَامَ",
+          "turkish": "önünde",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p8-051.jpg",
+            "sha256": "13789ac278e750e6eda474e55f77a3ac520f647ace535dd3a80bd449d87124a1",
+            "bytes": 103805,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p8-051.mp3",
+            "sha256": "f55264ab3ee267bc69cfdbf8687b5f7f6b25b6f42dee28b00ced197ececad203",
+            "bytes": 17036
+          }
+        },
+        {
+          "id": "p8-048",
+          "caption": "Kerem masanın altındaki gri sırt çantasını kontrol ediyor.",
+          "caption_md": "Kerem masanın **altındaki** gri sırt çantasını kontrol ediyor.",
+          "arabic": "تَحْتَ",
+          "turkish": "altında, altı",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p8-048.jpg",
+            "sha256": "560498722ca543a3973ebbe458abd46146a395787bbd631c69e9423de213fc44",
+            "bytes": 104032,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p8-048.mp3",
+            "sha256": "60a65850c99a8ffd6f4110a5f751831727d6929f9eb60422c834821d8c1b44c6",
+            "bytes": 16172
+          }
+        },
+        {
+          "id": "p8-056",
+          "caption": "İki arkadaş masanın etrafını dolaşarak aramayı sürdürüyor.",
+          "caption_md": "İki arkadaş masanın **etrafını** dolaşarak aramayı sürdürüyor.",
+          "arabic": "حَوْلَ",
+          "turkish": "etrafında",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p8-056.jpg",
+            "sha256": "c59d42be40af527eaf39c0f24c355af95a488f4c792479ed784d23f3f17eb658",
+            "bytes": 108258,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p8-056.mp3",
+            "sha256": "f16e3376e2a2c7406343e84dc91cf173c28bfeafb007a4c99ff568eddf01b986",
+            "bytes": 16460
+          }
+        },
+        {
+          "id": "p8-049",
+          "caption": "Kerem önündeki açık defterin sayfalarına bakıyor.",
+          "caption_md": "Kerem **önündeki** açık defterin sayfalarına bakıyor.",
+          "arabic": "بَيْنَ أَيْدِي",
+          "turkish": "önünde, karşısında",
+          "quiet": "Diğer biçim: بَيْنَ يَدَيْ · Ses yalnız ilk biçimi okur.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p8-049.jpg",
+            "sha256": "c4436635da757c0033db374a50b857dbfe93594bbf26042c5d12f48d632f910b",
+            "bytes": 105029,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p8-049.mp3",
+            "sha256": "f0f494864eb4dc9911b8d0eeff58124f09d14f7555ac723bd370db08fbedffbe",
+            "bytes": 23084
+          }
+        },
+        {
+          "id": "p8-050",
+          "caption": "Selim sandalyenin arka tarafını kontrol ediyor.",
+          "caption_md": "Selim sandalyenin **arka** tarafını kontrol ediyor.",
+          "arabic": "خَلْفَ",
+          "turkish": "arka, geri, sonraki",
+          "quiet": "Bu sahnede yalnız mekânsal anlam kullanılıyor.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p8-050.jpg",
+            "sha256": "5bf70f9cf5ff2ef488302215f5400c3dc0121d40fe1c16358e4e9fe8402b697b",
+            "bytes": 104966,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p8-050.mp3",
+            "sha256": "0155a99eec13355f37e25879a45e034324ac0b8dbc64bc9a683468beedfc1390",
+            "bytes": 17036
+          }
+        },
+        {
+          "id": "p8-052",
+          "caption": "Kerem monitörün arkasında kalan boşluğu kontrol ediyor.",
+          "caption_md": "Kerem monitörün **arkasında** kalan boşluğu kontrol ediyor.",
+          "arabic": "وَرَاء",
+          "turkish": "arkasında",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p8-052.jpg",
+            "sha256": "5ed02180dab21f976194c8db0c8bcb9d46272e487092b2034549ab9ed90700f1",
+            "bytes": 96078,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p8-052.mp3",
+            "sha256": "3f6480b0e4aafc5e9d56d3e97e91bf567eacc3d0ebcc9e47b12cc79a6bc5865e",
+            "bytes": 17324
+          }
+        },
+        {
+          "id": "p8-055",
+          "caption": "İki yeşil kitabın arasındaki kırmızı keseyi fark ediyorlar.",
+          "caption_md": "İki yeşil kitabın **arasındaki** kırmızı keseyi fark ediyorlar.",
+          "arabic": "بَيْنَ",
+          "turkish": "arasında",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p8-055.jpg",
+            "sha256": "6655068934baaa8705e0a256131df713f3ce0d99b979422c0a481c9a152b148c",
+            "bytes": 100669,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p8-055.mp3",
+            "sha256": "020990801c26648d323ff9a76a1645d7e0612d8fbc1f2e8bd7f700d976a03e9d",
+            "bytes": 16460
+          }
+        },
+        {
+          "id": "p10-108",
+          "caption": "Kırmızı kesenin içinde kayıp anahtar ortaya çıkıyor.",
+          "caption_md": "Kırmızı kesenin **içinde** kayıp anahtar ortaya çıkıyor.",
+          "arabic": "فِي",
+          "turkish": "içinde",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/image/p10-108.jpg",
+            "sha256": "84d71f50ad859278171cfa9276eda799f63da45b96048642a69a20aacf51148d",
+            "bytes": 88509,
+            "size": [
+              525,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/kayip-anahtarin-pesinde/audio/p10-108.mp3",
+            "sha256": "7ffef46270f9b7c4a68d5b8507586a251f5fa635b1644d62ec2fb2d894091f8a",
+            "bytes": 16172
+          }
+        }
+      ]
+    },
+    {
+      "id": "firtinadan-sonra",
+      "title": "Fırtınadan Sonra",
+      "page": "firtinadan-sonra.html",
+      "cards": [
+        {
+          "id": "p13-177",
+          "caption": "Yusuf ve Ayşe sundurmanın altında beklerken şiddetli yağmur ve rüzgârı izler.",
+          "caption_md": "Yusuf ve Ayşe sundurmanın altında beklerken **şiddetli** yağmur ve rüzgârı izler.",
+          "arabic": "شَدِيد",
+          "turkish": "şiddetli",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-177.jpg",
+            "sha256": "4e601aaa20b297e75f4d6dcb2fbc393064da687238a0e60b2b40679d53813fd0",
+            "bytes": 89021,
+            "size": [
+              501,
+              503
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-177.mp3",
+            "sha256": "77c031f03bec4b57f381c7ef12d1c68f683ad5e6b27ec1782086dd459499f80c",
+            "bytes": 19340
+          }
+        },
+        {
+          "id": "p13-178",
+          "caption": "Bulutların arasındaki yüksek dağın zirvesi yüce kelimesini hatırlatır.",
+          "caption_md": "Bulutların arasındaki yüksek dağın zirvesi **yüce** kelimesini hatırlatır.",
+          "arabic": "عَلِيّ",
+          "turkish": "yüce",
+          "quiet": "Yücelik çağrışımı için dağın yüksekliği gösterilir; bu, ilahi yüceliğin temsili değildir.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-178.jpg",
+            "sha256": "92ab37f7335481565477fcbe50f7cd66aba80b1b03a917f9d7ee7b3d23ac1c14",
+            "bytes": 89901,
+            "size": [
+              500,
+              503
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-178.mp3",
+            "sha256": "e3dd48f76834bc97eb6658b2629ab2d7b1ab0323d79fb2b8ea54f44c188d6ba6",
+            "bytes": 17612
+          }
+        },
+        {
+          "id": "p13-179",
+          "caption": "Yusuf ve Ayşe, çok bilgili kütüphaneci Mehmet’in daha önce hava olayları hakkında sorularını yanıtladığı bir günü hatırlarlar.",
+          "caption_md": "Yusuf ve Ayşe, **çok bilgili** kütüphaneci Mehmet’in daha önce hava olayları hakkında sorularını yanıtladığı bir günü hatırlarlar.",
+          "arabic": "عَلِيم",
+          "turkish": "alim",
+          "quiet": "Çok bilen, bilgisi geniş. عَلِيم ile عَالِم farklı kalıplardır; insan bilgisi sınırlıdır.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-179.jpg",
+            "sha256": "f8e2eb4217b5eb4c4e27f8939b6c68652aad7c499be718013a0811ceb4d793bf",
+            "bytes": 120616,
+            "size": [
+              700,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-179.mp3",
+            "sha256": "d947b2aef3053c3f919b17defa886b03a3b0ab9f35710c443e8a8dc27331599f",
+            "bytes": 17900
+          }
+        },
+        {
+          "id": "p13-180",
+          "caption": "Yusuf hemen yakındaki kütüphane kapısını işaret eder.",
+          "caption_md": "Yusuf hemen **yakındaki** kütüphane kapısını işaret eder.",
+          "arabic": "قَرِيب",
+          "turkish": "yakın, yakında",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-180.jpg",
+            "sha256": "016b526d7364468ca32e5922353fced91426e4fae84419c7c0ba8d29fc2fe5ec",
+            "bytes": 90137,
+            "size": [
+              500,
+              503
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-180.mp3",
+            "sha256": "d8b5d59c4959911d8dc3808d90d663676bd47c505b8532c845461b42a83883a7",
+            "bytes": 17900
+          }
+        },
+        {
+          "id": "p13-181",
+          "caption": "Taş kütüphanenin büyük kemerli kapısının önüne gelirler.",
+          "caption_md": "Taş kütüphanenin **büyük** kemerli kapısının önüne gelirler.",
+          "arabic": "كَبِير",
+          "turkish": "büyük",
+          "quiet": "كَبِيرَة dişil biçimdir.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-181.jpg",
+            "sha256": "b19c79b01f0caf3fee2ba06fbe90306730fe71aa9a51b638f460f752130c5879",
+            "bytes": 94235,
+            "size": [
+              501,
+              502
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-181.mp3",
+            "sha256": "1f511ef0ef09ed1f00d564321754b386f584ad803ea85d3978f2793958e5b58c",
+            "bytes": 18188
+          }
+        },
+        {
+          "id": "p13-182",
+          "caption": "İçeride çok sayıda kitapla dolu raflar vardır.",
+          "caption_md": "İçeride **çok** sayıda kitapla dolu raflar vardır.",
+          "arabic": "كَثِير",
+          "turkish": "çok",
+          "quiet": "كَثِيرَة dişil biçimdir.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-182.jpg",
+            "sha256": "b674633cc1d544430aa9fd38d63aa03c73d0c57bbf3270c79e7e1a6bb1ae7595",
+            "bytes": 90175,
+            "size": [
+              500,
+              502
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-182.mp3",
+            "sha256": "10cf811d668e4be892c665718dea416ecadb3c81e02c18b9a616813fbf280cda",
+            "bytes": 17900
+          }
+        },
+        {
+          "id": "p13-183",
+          "caption": "Yağmur yeniden bastırınca Yusuf, ıslanan yaşlı misafir için hızlıca kuru bir havlu getirir.",
+          "caption_md": "Yağmur yeniden bastırınca Yusuf, ıslanan yaşlı misafir için **hızlıca** kuru bir havlu getirir.",
+          "arabic": "سَرِيع",
+          "turkish": "hızlı",
+          "quiet": "",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-183.jpg",
+            "sha256": "d4123a8a42d9dd48ad97b877e08d64ba16bedb043b1c1450aa868e751379e748",
+            "bytes": 140706,
+            "size": [
+              700,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-183.mp3",
+            "sha256": "e23f616edf4c34af3407e01be9a2091ea4813aa25e9169c1acfdba7b1a5d8516",
+            "bytes": 18476
+          }
+        },
+        {
+          "id": "p13-184",
+          "caption": "Ayşe, yaşlı misafire merhametli davranır; üşümemesi için ona kuru havlu uzatır.",
+          "caption_md": "Ayşe, yaşlı misafire **merhametli** davranır; üşümemesi için ona kuru havlu uzatır.",
+          "arabic": "رَحِيم",
+          "turkish": "merhametli, bağışlayıcı",
+          "quiet": "Merhametli, esirgeyen. Bağışlayıcı anlamı için غَفُور da kullanılır. Hikâyedeki merhamet insan davranışıdır.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-184.jpg",
+            "sha256": "6ffef0c5857b4b3326f08c8c504399cf65180fdf27e0bea22eaa1475fe677c23",
+            "bytes": 130031,
+            "size": [
+              700,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-184.mp3",
+            "sha256": "15c061dead04f3d785def5d90e52485c4e5ae377d64a776b58ed6c0cdd150439",
+            "bytes": 18476
+          }
+        },
+        {
+          "id": "p13-185",
+          "caption": "Yağmur dindiğinde uzakta, vadinin üzerinde pek büyük tarihî taş köprüyü görürler.",
+          "caption_md": "Yağmur dindiğinde uzakta, vadinin üzerinde **pek büyük** tarihî taş köprüyü görürler.",
+          "arabic": "عَظِيم",
+          "turkish": "Azim, Çok ulu, büyük",
+          "quiet": "Pek büyük, çok ulu. Kararlılık (عَزْم) ile karıştırma. Köprü yalnız büyüklük çağrışımıdır.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-185.jpg",
+            "sha256": "913ed188cef3cf65337d61db94f4e0dc0391dfd5afbced87435044998b99ed7a",
+            "bytes": 92565,
+            "size": [
+              502,
+              504
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-185.mp3",
+            "sha256": "011076b4b8b483866f6e927c57a2573d10d9fa9f78c6a2b30270cda30c2ddf4e",
+            "bytes": 18764
+          }
+        },
+        {
+          "id": "p13-186",
+          "caption": "Bardağın dibinde az miktarda su vardır.",
+          "caption_md": "Bardağın dibinde **az** miktarda su vardır.",
+          "arabic": "قَلِيل",
+          "turkish": "az",
+          "quiet": "قَلِيلَة dişil biçimdir.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-186.jpg",
+            "sha256": "c0e4375883c077ae73479ab860473e0997a6cc0cbebd56c397763e62598fd4ad",
+            "bytes": 89970,
+            "size": [
+              700,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-186.mp3",
+            "sha256": "c7bd5ab4b7c0cee8bbd1a2f86fd9a2adca8ce0954ab1d442612c9417f694f94b",
+            "bytes": 18188
+          }
+        },
+        {
+          "id": "p13-187",
+          "caption": "Cömert kütüphaneci Mehmet, kardeşlere sıcak çay ikram eder.",
+          "caption_md": "**Cömert** kütüphaneci Mehmet, kardeşlere sıcak çay ikram eder.",
+          "arabic": "كَرِيم",
+          "turkish": "şerefli",
+          "quiet": "Şerefli, değerli, cömert (bağlama göre).",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-187.jpg",
+            "sha256": "703ecb531a6442aba9d2a96ab9f3aef7df079614b403b1dfbe0c4a849a45f67a",
+            "bytes": 124192,
+            "size": [
+              700,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-187.mp3",
+            "sha256": "a492fa804f5c797cf256a6f0b6aae7e44dfd6479c5cf282eb28483975940648d",
+            "bytes": 17612
+          }
+        },
+        {
+          "id": "p13-188",
+          "caption": "Ayşe, yaşlı misafire lütufkâr davranır; nazikçe yardım eder.",
+          "caption_md": "Ayşe, yaşlı misafire **lütufkâr** davranır; nazikçe yardım eder.",
+          "arabic": "لَطِيف",
+          "turkish": "latif; lütufkar",
+          "quiet": "Lütufkâr; incelikleri bilen (bağlama göre). İnsan davranışı ile kelime hatırlatılır.",
+          "forms": "",
+          "image": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/image/p13-188.jpg",
+            "sha256": "a9c28eefe094255ab82010006ff4cd9e79051ef5a51c8a77baa5f1e226ea47b0",
+            "bytes": 121508,
+            "size": [
+              700,
+              700
+            ]
+          },
+          "audio": {
+            "path": "media/cizgi-hikayeler/firtinadan-sonra/audio/p13-188.mp3",
+            "sha256": "5ff41e937bb432cf1d9b9fb3a61f11eb267defd4c4015332a871904f262a5704",
+            "bytes": 19052
+          }
+        }
+      ]
+    }
+  ]
+}

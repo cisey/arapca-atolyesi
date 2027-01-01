@@ -52,7 +52,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
       for step in page.locator('#learning-path .path-step').all():
        box=step.bounding_box()
        assert box['height']>=44 and box['width']>=44 and box['y']+box['height']<840,(width,theme,box)
-      assert page.locator('.path-extra a').count()==2
+      assert page.locator('.path-extra a').count()==3
+      assert page.locator('.path-extra a[href="cizgi-hikayeler.html"]').count()==1
       assert page.locator('footer a[href="kaynaklar.html"]').count()==1
       assert page.locator('footer').evaluate("e=>getComputedStyle(e).textAlign")== 'center'
       assert page.locator('#daily-start').get_attribute('href')=='gunluk.html'

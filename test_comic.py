@@ -1,24 +1,52 @@
-"""Approved noncommercial comic: source integrity, PDF link, manual playback."""
+"""Four approved noncommercial comics: exact media, old PDF URL, real Chromium playback and offline paths."""
 from pathlib import Path
-import base64,hashlib,json,re,os,threading,http.server,functools
+import hashlib,json,re,os,threading,http.server,functools,sys
+from html.parser import HTMLParser
 from pypdf import PdfReader
-from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
 NAME='kayip-anahtarin-pesinde.html'
 URL='https://cisey.github.io/arapca-atolyesi/'+NAME
-s=(ROOT/NAME).read_text(encoding='utf8')
-audio=json.loads(re.search(r'const AUDIO_DATA=(\{.*?\});\nlet player=',s,re.S).group(1))
-ids=['p10-112','p8-053','p8-054','p8-047','p8-051','p8-048','p8-056','p8-049','p8-050','p8-052','p8-055','p10-108']
-assert list(audio)==ids
-for a in audio.values():assert hashlib.sha256(base64.b64decode(a['base64'])).hexdigest()==a['sha256']
-assert len(re.findall('data:image/jpeg;base64,',s))==12
-assert 'ByteAI Non-Commercial License v1.0' in s and '90817724610644fcafc2e76d5af4a50846cc9eed' in s
-assert not re.search(r'<audio\b[^>]*autoplay',s,re.I)
+PAGES=['mavi-defter-nerede.html','toplulugun-sozlugu.html',NAME,'firtinadan-sonra.html']
+m=json.loads((ROOT/'media/cizgi-hikayeler-manifest.json').read_text(encoding='utf8'))
+assert [s['page'] for s in m['stories']]==PAGES
+assert m['audio_license']=='ByteAI Non-Commercial License v1.0'
+assert m['model_revision']=='90817724610644fcafc2e76d5af4a50846cc9eed'
+ids=[]
+class ComicParser(HTMLParser):
+ def __init__(self):super().__init__();self.ids=[];self.image=[];self.audio=[]
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if tag=='article' and a.get('class')=='story-card':self.ids.append(a['data-source-id'])
+  if tag=='img' and a.get('class')=='art':self.image.append(a['src'])
+  if tag=='button' and a.get('class')=='arabic-audio':self.audio.append(a['data-audio'])
+  if tag=='audio':assert 'autoplay' not in a
+sw=(ROOT/'sw.js').read_text()
+for s in m['stories']:
+ p=ROOT/s['page'];source=p.read_text(encoding='utf8');html=ComicParser();html.feed(source)
+ assert len(s['cards'])==12 and len(html.ids)==12 and html.ids==[c['id'] for c in s['cards']]
+ assert html.image==[c['image']['path'] for c in s['cards']] and html.audio==[c['audio']['path'] for c in s['cards']]
+ assert './'+s['page'] in sw
+ for c in s['cards']:
+  ids.append(c['id'])
+  for kind in ['image','audio']:
+   a=c[kind];b=(ROOT/a['path']).read_bytes();assert len(b)==a['bytes'] and hashlib.sha256(b).hexdigest()==a['sha256'];assert './'+a['path'] in sw
+ assert 'issuecomment' not in source and 'chatgpt.site' not in source and 'cisey/cisey' not in source and 'data:image/' not in source and 'data:audio/' not in source
+assert len(ids)==len(set(ids))==48
+license=(ROOT/'media/licenses/BYTEAI-NC-LICENSE.txt').read_text(encoding='utf8')
+assert 'ByteAI Non-Commercial License v1.0' in license and 'audio/outputs' in license and 'THIRD-PARTY LICENSE NOTICES' in license
+rights=(ROOT/'cizgi-hikayeler-kaynak.html').read_text(encoding='utf8')
+assert 'ticari amaç taşımaz' in rights and 'MIT dahil' in rights and '90817724610644fcafc2e76d5af4a50846cc9eed' in rights
+assert 'review_issues' not in json.dumps(m) and 'owner_review' not in json.dumps(m) and 'issuecomment' not in json.dumps(m)
+index=(ROOT/'index.html').read_text(encoding='utf8')
+assert index.count('href="cizgi-hikayeler.html"')==1 and 'Çizgi Hikâyeler' in index
 pdf=PdfReader(ROOT/'pdf/kelime-kartlari.pdf')
 links=[(i+1,a.get_object().get('/A',{}).get('/URI')) for i,p in enumerate(pdf.pages) for a in p.get('/Annots',[]) if a.get_object().get('/A',{}).get('/URI')==URL]
 assert links==[(7,URL)] and 'Çizgiromanla çalış' in pdf.pages[6].extract_text()
+print('Static: 4 approved stories, 48 images + 48 voices hash/size, exact old PDF URI, license and no private-review fields PASS')
+if '--static' in sys.argv:sys.exit(0)
+from playwright.sync_api import sync_playwright
 class Quiet(http.server.SimpleHTTPRequestHandler):
- def log_message(self,*a): pass
+ def log_message(self,*a):pass
 with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT))) as server:
  threading.Thread(target=server.serve_forever,daemon=True).start()
  base=f'http://127.0.0.1:{server.server_port}/'
@@ -26,31 +54,38 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
   b=p.chromium.launch(executable_path=os.environ.get('CHROME_PATH'),headless=True,args=['--mute-audio'])
   for width in [320,390,1366]:
    ctx=b.new_context(viewport={'width':width,'height':900},color_scheme='light')
-   pg=ctx.new_page()
-   pg.add_init_script("""window.starts=[]; const OriginalAudio=window.Audio; window.Audio=function(...args){const a=new OriginalAudio(...args);a.addEventListener('playing',()=>window.starts.push(a.src.slice(0,25)));return a};""")
-   pg.goto(base+'kelimeler.html#vocab')
-   pg.evaluate('navigator.serviceWorker.ready')
-   pg.wait_for_function('navigator.serviceWorker.controller!==null')
-   pg.locator('#group').select_option('g5')
-   a=pg.locator('[data-comic-group="g5"] a')
-   assert a.is_visible()
-   pg.locator('#group').select_option('g1')
-   assert not a.is_visible()
-   pg.locator('#group').select_option('g5')
-   a.click()
-   pg.wait_for_url(base+NAME)
-   assert pg.locator('.story-card').count()==12 and pg.evaluate('window.starts.length')==0
+   pg=ctx.new_page(); errors=[]; pg.on('pageerror',lambda e:errors.append(str(e)))
+   pg.add_init_script("window.starts=[];document.addEventListener('playing',e=>{if(e.target.id==='comic-audio')window.starts.push(e.target.currentSrc)},true)")
+   pg.goto(base+'index.html');pg.wait_for_function('navigator.serviceWorker.controller!==null')
+   pg.locator('#theme').click();assert pg.locator('html').get_attribute('data-theme')=='dark'
+   pg.locator('.path-extra a[href="cizgi-hikayeler.html"]').click();pg.wait_for_url(base+'cizgi-hikayeler.html')
+   assert pg.locator('.comic-link').count()==4 and pg.locator('html').get_attribute('data-theme')=='dark'
    assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth")
-   for img in pg.locator(".art").all():
-    img.scroll_into_view_if_needed();img.evaluate("(x)=>x.decode()");assert img.evaluate("(x)=>x.naturalWidth>0")
-   ctx.set_offline(True)
-   for btn in pg.locator('.arabic-audio').all():
-    before=pg.evaluate('window.starts.length')
-    btn.click();pg.wait_for_function('(n)=>window.starts.length===n+1',arg=before,timeout=5000)
-   assert pg.evaluate('window.starts.length')==12
-   assert not pg.locator('.audio-error:visible').count()
-   pg.reload();pg.locator('.story-card').first.wait_for()
+   # Existing vocabulary topic link still opens the exact old URL.
+   pg.goto(base+'kelimeler.html#vocab');pg.locator('#group').select_option('g5')
+   x=pg.locator('[data-comic-group="g5"] a');assert x.is_visible()
+   pg.locator('#group').select_option('g1');assert not x.is_visible()
+   pg.locator('#group').select_option('g5');x.click();pg.wait_for_url(base+NAME)
    assert pg.locator('.story-card').count()==12 and pg.evaluate('window.starts.length')==0
-   ctx.close()
+   ctx.set_offline(True)
+   for page_name in PAGES:
+    pg.goto(base+'cizgi-hikayeler.html')
+    pg.locator('.comic-link[href="'+page_name+'"]').click();pg.wait_for_url(base+page_name)
+    assert pg.locator('.story-card').count()==12 and pg.evaluate('window.starts.length')==0
+    assert pg.locator('html').get_attribute('data-theme')=='dark'
+    for theme in ['light','dark']:
+     if pg.locator('html').get_attribute('data-theme')!=theme:pg.locator('#theme').click()
+     assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    for im in pg.locator('.art').all():
+     im.scroll_into_view_if_needed();im.evaluate('(x)=>x.decode()');assert im.evaluate('(x)=>x.naturalWidth>0')
+    buttons=pg.locator('.arabic-audio').all();tested=buttons if width==390 else buttons[:2]
+    for i,btn in enumerate(tested):
+     before=pg.evaluate('window.starts.length');expected=btn.get_attribute('data-audio');btn.click()
+     pg.wait_for_function('(n)=>window.starts.length===n+1',arg=before,timeout=5000)
+     assert pg.url==base+page_name and pg.evaluate('window.starts.at(-1)').endswith(expected)
+     if i:assert tested[i-1].get_attribute('aria-pressed')=='false'
+    assert not pg.locator('.audio-error:visible').count()
+    pg.reload();pg.locator('.story-card').first.wait_for();assert pg.evaluate('window.starts.length')==0
+   assert not errors,errors
+   ctx.close();print(f'Chromium {width}px: 4 stories, images, light/dark, offline, manual same-page playback PASS')
   b.close()
-print('Comic: 12 images and voices, exact target PDF link, manual offline playback 320/390/1366')

@@ -325,7 +325,7 @@ def build_vocab_booklet(data, browser, out):
     allcards=data['vocab']; assert len(groups)==28 and len(allcards)==340
     sheets=[]; ids=[]; cardPages=[]
     # A released, verified comic link belongs only to its matching group page.
-    comic_topics={'g5': 'https://cisey.github.io/arapca-atolyesi/kayip-anahtarin-pesinde.html'}
+    comic_topics={'g4': 'https://cisey.github.io/arapca-atolyesi/kutuphanede-gonullu-ekip.html', 'g5': 'https://cisey.github.io/arapca-atolyesi/kayip-anahtarin-pesinde.html', 'g6': 'https://cisey.github.io/arapca-atolyesi/mavi-defter-nerede.html', 'g15': 'https://cisey.github.io/arapca-atolyesi/bir-senlik-on-iki-karsilastirma.html', 'g16': 'https://cisey.github.io/arapca-atolyesi/firtinadan-sonra.html', 'g18': 'https://cisey.github.io/arapca-atolyesi/bir-gun-bin-isaret.html', 'g23': 'https://cisey.github.io/arapca-atolyesi/bir-iyilik-gunu.html', 'g24': 'https://cisey.github.io/arapca-atolyesi/bir-bahcenin-bereketi.html', 'g25': 'https://cisey.github.io/arapca-atolyesi/bir-album-uc-nesil.html', 'g26': 'https://cisey.github.io/arapca-atolyesi/keremin-iyilik-gunu.html', 'g27': 'https://cisey.github.io/arapca-atolyesi/evden-kasabaya.html', 'g28': 'https://cisey.github.io/arapca-atolyesi/toplulugun-sozlugu.html'}
     def pagination(i,group=None):
      link=f'<a href="{E(comic_topics[group])}">Çizgiromanla çalış →</a>' if group in comic_topics else ''
      return f'<footer><span>{link}</span><strong>{i:02d} / 31</strong></footer>'

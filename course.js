@@ -5,7 +5,7 @@ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className
 function ar(tag,cls,text){const n=el(tag,cls);n.lang="ar";n.dir="rtl";n.textContent=text;return n}
 const labels={past:"Geçmiş zaman",present:"Muzâri",imperative:"Emir",agent:"İsm-i fâil",masdar:"Mastar"};
 const modes={"vocab":"Kelime Kartları","verbs":"Fiil Aileleri","edat":"Fiil + Edat","grammar":"Temel Dilbilgisi"};
-const topicPdfs={"vocab":"kelime-kartlari.pdf?v=20261231-comic","verbs":"fiil-aileleri.pdf","edat":"fiil-edat.pdf","grammar":"temel-dilbilgisi.pdf"};
+const topicPdfs={"vocab":"kelime-kartlari.pdf?v=20270101-comics12","verbs":"fiil-aileleri.pdf","edat":"fiil-edat.pdf","grammar":"temel-dilbilgisi.pdf"};
 const groups={vocab:Object.fromEntries(D.vocabGroups.map(g=>[g.id,g.topic+" · "+g.category])),verbs:D.verbGroups,edat:D.edatGroups,grammar:Object.fromEntries(D.grammar.map(g=>[g.id,g.title]))};
 const categories={vocab:c=>c.group,verbs:c=>c.category,edat:c=>c.group,grammar:c=>c.id};
 let moduleName="vocab",mode="learn",pos=0,items=[],shuffleMode=false,mark=new Map();

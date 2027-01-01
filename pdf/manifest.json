@@ -9,8 +9,8 @@
       "file": "kelime-kartlari.pdf",
       "title": "Kelime Kartları",
       "pages": 31,
-      "bytes": 3827695,
-      "sha256": "72183c38798501dc36c4faca7c615dcf1cc265a3cb916cf3208d4f3987deddfc"
+      "bytes": 3840398,
+      "sha256": "b15d3fa28c6af95858d1701654083bc09807cef59e4c43d589f4a04b8dbe7a38"
     },
     {
       "file": "temel-dilbilgisi.pdf",
@@ -559,7 +559,7 @@
     }
   ],
   "compatibleWebCourse": {
-    "blobSha": "1030779912d6474f26480212caaed4b25a191d3c",
+    "blobSha": "cbd3b492485f27794c18bfc0e5665e205fa2ee21",
     "vocabReviewOnly": [
       "p10-094",
       "p10-095",
@@ -593,11 +593,90 @@
       "p9-085",
       "p9-086"
     ],
-    "note": "Only web display/navigation/filter controls changed; PDF source provenance above refers to the original generation. The PDF generator reads only this unchanged review-ID set from course.js."
+    "note": "Only web display/navigation/filter/download-version controls changed; PDF source provenance above refers to the original generation. The PDF generator reads only this unchanged review-ID set from course.js."
   },
   "vocabHeadingPresentation": {
     "style": "Turkish Title Case",
     "previousPdfSha256": "47ad50f18c2c0318c601565c44a42221fdf5609f93799558b1b9f1174ae14551",
     "changes": "Title and category typography only; original card content, pagination, and navigation preserved."
+  },
+  "vocabComicLinks": {
+    "previousPdfSha256": "72183c38798501dc36c4faca7c615dcf1cc265a3cb916cf3208d4f3987deddfc",
+    "changedPages": [
+      6,
+      8,
+      17,
+      18,
+      20,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "links": [
+      {
+        "page": 6,
+        "group": "g4",
+        "url": "https://cisey.github.io/arapca-atolyesi/kutuphanede-gonullu-ekip.html"
+      },
+      {
+        "page": 7,
+        "group": "g5",
+        "url": "https://cisey.github.io/arapca-atolyesi/kayip-anahtarin-pesinde.html"
+      },
+      {
+        "page": 8,
+        "group": "g6",
+        "url": "https://cisey.github.io/arapca-atolyesi/mavi-defter-nerede.html"
+      },
+      {
+        "page": 17,
+        "group": "g15",
+        "url": "https://cisey.github.io/arapca-atolyesi/bir-senlik-on-iki-karsilastirma.html"
+      },
+      {
+        "page": 18,
+        "group": "g16",
+        "url": "https://cisey.github.io/arapca-atolyesi/firtinadan-sonra.html"
+      },
+      {
+        "page": 20,
+        "group": "g18",
+        "url": "https://cisey.github.io/arapca-atolyesi/bir-gun-bin-isaret.html"
+      },
+      {
+        "page": 25,
+        "group": "g23",
+        "url": "https://cisey.github.io/arapca-atolyesi/bir-iyilik-gunu.html"
+      },
+      {
+        "page": 26,
+        "group": "g24",
+        "url": "https://cisey.github.io/arapca-atolyesi/bir-bahcenin-bereketi.html"
+      },
+      {
+        "page": 27,
+        "group": "g25",
+        "url": "https://cisey.github.io/arapca-atolyesi/bir-album-uc-nesil.html"
+      },
+      {
+        "page": 28,
+        "group": "g26",
+        "url": "https://cisey.github.io/arapca-atolyesi/keremin-iyilik-gunu.html"
+      },
+      {
+        "page": 29,
+        "group": "g27",
+        "url": "https://cisey.github.io/arapca-atolyesi/evden-kasabaya.html"
+      },
+      {
+        "page": 30,
+        "group": "g28",
+        "url": "https://cisey.github.io/arapca-atolyesi/toplulugun-sozlugu.html"
+      }
+    ],
+    "change": "Eleven new footer links only. Existing g5 page 7 URL and 29 internal named destinations preserved."
   }
 }

@@ -42,9 +42,20 @@ assert 'review_issues' not in json.dumps(m) and 'owner_review' not in json.dumps
 index=(ROOT/'index.html').read_text(encoding='utf8')
 assert index.count('href="cizgi-hikayeler.html"')==1 and 'Çizgi Hikâyeler' in index
 pdf=PdfReader(ROOT/'pdf/kelime-kartlari.pdf')
-links=[(i+1,a.get_object().get('/A',{}).get('/URI')) for i,p in enumerate(pdf.pages) for a in p.get('/Annots',[]) if a.get_object().get('/A',{}).get('/URI')==URL]
-assert links==[(7,URL)] and 'Çizgiromanla çalış' in pdf.pages[6].extract_text()
-print('Static: 12 approved stories, 143 images + 143 voices hash/size, exact old PDF URI, license and no private-review fields PASS')
+pdfmanifest=json.loads((ROOT/'pdf/manifest.json').read_text(encoding='utf8'))
+expected_links=[(x['page'],x['url']) for x in pdfmanifest['vocabComicLinks']['links']]
+valid_urls={'https://cisey.github.io/arapca-atolyesi/'+p for p in PAGES}
+links=[(i+1,a.get_object().get('/A',{}).get('/URI')) for i,p in enumerate(pdf.pages) for a in p.get('/Annots',[]) if a.get_object().get('/A',{}).get('/URI') in valid_urls]
+assert links==expected_links and len(links)==12 and (7,URL) in links
+assert set(u for _,u in links)==valid_urls
+for page,url in links:assert 'Çizgiromanla çalış' in pdf.pages[page-1].extract_text()
+groups={x['group']:set(x['ids']) for x in pdfmanifest['vocabCardPages']}
+story_ids={x['page']:set(c['id'] for c in x['cards']) for x in m['stories']}
+for link in pdfmanifest['vocabComicLinks']['links']:
+ page=link['url'].rsplit('/',1)[-1];g=link['group'];actual=story_ids[page]
+ if g=='g5':assert len(actual&groups[g])==10 and len(actual)==12
+ else:assert actual==groups[g],(g,page)
+print('Static: 12 approved stories, 143 images + 143 voices hash/size, 12 exact PDF topic URIs, license and no private-review fields PASS')
 if '--static' in sys.argv:sys.exit(0)
 from playwright.sync_api import sync_playwright
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -91,3 +102,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
    assert not errors,errors
    ctx.close();print(f'Chromium {width}px: 12 stories, images, light/dark, offline, manual same-page playback PASS')
   b.close()
+

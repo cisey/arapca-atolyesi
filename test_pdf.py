@@ -6,7 +6,7 @@ from pypdf import PdfReader
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
 manifest=json.loads((ROOT/'pdf/manifest.json').read_text(encoding='utf-8'))
-def pdf_href(name):return 'pdf/'+name+('?v=20261231-comic' if name=='kelime-kartlari.pdf' else '')
+def pdf_href(name):return 'pdf/'+name+('?v=20270101-comics12' if name=='kelime-kartlari.pdf' else '')
 expected={'kelime-kartlari.pdf':31,'temel-dilbilgisi.pdf':8,'fiil-aileleri.pdf':19,'fiil-edat.pdf':3,'fatiha.pdf':7,'ihlas-kevser.pdf':7}
 docs=manifest['documents']
 assert {x['file']:x['pages'] for x in docs}==expected

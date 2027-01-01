@@ -93,7 +93,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
     page.locator("#modules").select_option(m)
     assert page.locator('#counts').inner_text().startswith(f'1 / {n} kart')
     file={'vocab':'kelime-kartlari.pdf','verbs':'fiil-aileleri.pdf','edat':'fiil-edat.pdf'}[m]
-    href='pdf/'+file+('?v=20261231-comic' if m=='vocab' else '')
+    href='pdf/'+file+('?v=20270101-comics12' if m=='vocab' else '')
     assert page.locator('#topic-pdf').get_attribute('href')==href
     assert page.locator('#topic-anki').is_visible()==(m=='vocab')
     if m=='vocab':

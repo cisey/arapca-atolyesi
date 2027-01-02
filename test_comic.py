@@ -99,6 +99,55 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dir
      if i:assert tested[i-1].get_attribute('aria-pressed')=='false'
     assert not pg.locator('.audio-error:visible').count()
     pg.reload();pg.locator('.story-card').first.wait_for();assert pg.evaluate('window.starts.length')==0
+   # Kerem pilot, actual cached page and media; never modifies main path history.
+   pg.goto(base+'keremin-iyilik-gunu.html')
+   pg.evaluate("""() => {localStorage.setItem('arapca-learning-path-v1','{"version":1,"records":{}}');localStorage.setItem('arapca-learning-path-v2:event:sentinel','{"sentinel":true}');}""")
+   pg.locator('#kerem-calis-btn').click()
+   pilot=pg.locator('#kerem-calis-panel')
+   assert pilot.is_visible() and not pg.locator('section.story').is_visible()
+   assert pg.locator('section.story').evaluate('(e)=>e.inert')
+   assert pilot.locator('.pilot-ar').inner_text()=='وَجْه'
+   for theme in ['light','dark']:
+    if pg.locator('html').get_attribute('data-theme')!=theme:pg.locator('#theme').click()
+    assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert pilot.get_by_role('button',name='Cevabı aç').evaluate('(e)=>e.getBoundingClientRect().height>=44')
+   reveal=pilot.get_by_role('button',name='Cevabı aç')
+   hint=pilot.get_by_role('button',name='Görsel ipucu')
+   answer=pilot.locator('#pilot-ans-input')
+   assert reveal.is_disabled() and hint.is_disabled() and pilot.locator('img').count()==0
+   answer.fill('yüz');pilot.get_by_role('button',name='İlk yanıtı kaydet').click()
+   assert answer.is_disabled() and hint.is_enabled() and reveal.is_enabled()
+   hint.click();assert pilot.locator('img').count()==1 and pilot.locator('img').get_attribute('alt')=='Görsel ipucu'
+   reveal.click();assert pilot.locator('img').count()==1 and pilot.locator('.pilot-answer').inner_text().startswith('yüz')
+   assert pg.evaluate('document.activeElement.hasAttribute("data-revealed-answer")')
+   pilot.get_by_role('button',name='Hatırladım').click()
+   assert pilot.get_by_role('button',name='Sonraki kart').is_enabled()
+   assert pg.evaluate('document.activeElement.hasAttribute("data-next-btn")')
+   pilot.get_by_role('button',name='Dinle ve anla').click()
+   assert pilot.locator('[lang=ar]').count()==0 and 'yüz' not in pilot.inner_text() and pilot.locator('img').count()==0
+   assert reveal.is_disabled() and not pilot.get_by_role('button',name='Hatırladım').count()
+   pilot.get_by_role('button',name='Sesi dinle').click()
+   pilot.get_by_role('button',name='Bilmiyorum').click();reveal.click()
+   assert pilot.locator('.pilot-answer').inner_text().startswith('yüz') and not pilot.get_by_role('button',name='Hatırladım').count()
+   pilot.get_by_role('button',name='Resimsiz anlam yoklaması').click()
+   assert pilot.locator('img').count()==0 and pilot.locator('[lang=ar]').inner_text()=='وَجْه'
+   assert not pilot.get_by_role('button',name='Görsel ipucu').count() and not pilot.get_by_role('button',name='Sesi dinle').count()
+   pilot.get_by_role('button',name='Bilmiyorum').click();reveal.click()
+   assert pilot.locator('img').count()==0 and not pilot.get_by_role('button',name='Sesi dinle').count()
+   pilot.get_by_role('button',name='Tekrar',exact=True).click()
+   assert pg.evaluate("""() => localStorage.getItem('arapca-learning-path-v1')==='{"version":1,"records":{}}' && localStorage.getItem('arapca-learning-path-v2:event:sentinel')==='{"sentinel":true}'""")
+   events=pg.evaluate("""() => Object.keys(localStorage).filter(k=>k.startsWith('arapca-comic-pilot-v1:event:')).map(k=>JSON.parse(localStorage[k]))""")
+   assert sum(e['event']=='first_answer' and e.get('answer')=='yüz' for e in events)==1
+   assert len({e['sessionId'] for e in events})>=3
+   assert not any(e['event']=='self_evaluation' and e.get('mode')=='listen' for e in events)
+   pilot.get_by_role('button',name='Sonraki kart').click()
+   for _ in range(11):pilot.get_by_role('button',name='Atla',exact=True).click()
+   assert 'Atlanan: 11 / 12' in pilot.inner_text()
+   pilot.get_by_role('button',name='Baştan başlat').click()
+   assert '1 / 12' in pilot.inner_text()
+   pilot.get_by_role('button',name='Kapat').click()
+   assert pg.locator('section.story').is_visible() and pg.evaluate('document.activeElement.id==="kerem-calis-btn"')
+   print(f'Kerem pilot {width}px: offline three modes, cue gates, events, themes and completion PASS')
    assert not errors,errors
    ctx.close();print(f'Chromium {width}px: 12 stories, images, light/dark, offline, manual same-page playback PASS')
   b.close()

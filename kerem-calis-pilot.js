@@ -42,7 +42,7 @@
 
   function makeSession(mode, seq) {
     return {
-      sessionId: "s-" + seq + "-" + Date.now().toString(36),
+      sessionId: "s-" + seq + "-" + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2)),
       mode,
       firstAnswer: "",
       firstAnswerLocked: false,
@@ -56,7 +56,7 @@
   }
 
   function canRequestHint(session) {
-    return session.mode === MODES.RECALL && !session.hintUsed && (session.firstAnswerLocked || session.dontKnow);
+    return session.mode === MODES.RECALL && !session.hintUsed && !session.revealed && (session.firstAnswerLocked || session.dontKnow);
   }
 
   function canRevealAnswer(session) {
@@ -97,12 +97,13 @@
   }
 
   function emitEvent(storage, sessionId, wordId, eventType, extra) {
-    if (!storage || typeof storage.setItem !== "function") return;
+    if (!storage || typeof storage.setItem !== "function") return false;
     try {
       const key = EVENT_PREFIX + sessionId + ":" + eventType + ":" + Date.now() + ":" + Math.random().toString(36).slice(2, 7);
       const body = Object.assign({ schema: "arapca-comic-pilot-v1", sessionId, wordId, event: eventType, ts: Date.now() }, extra || {});
       storage.setItem(key, JSON.stringify(body));
-    } catch (_) { /* localStorage erişim/kota hatası UI'ı durdurmaz */ }
+      return true;
+    } catch (_) { return false; }
   }
 
   function stopAudioEl(el) {
@@ -123,7 +124,7 @@
     const pilotAudio = typeof Audio === "function" ? new Audio() : null;
     if (pilotAudio) pilotAudio.preload = "none";
 
-    let open = false, idx = 0, seq = 1, completedAll = false, errMsg = "", statusMsg = "";
+    let open = false, idx = 0, seq = 1, completedAll = false, skipped = 0, errMsg = "", statusMsg = "", storageFailed = false;
     let session = makeSession(MODES.RECALL, seq++);
 
     const panel = doc.createElement("section");
@@ -137,6 +138,7 @@
     function stopAllAudio() {
       stopAudioEl(pilotAudio);
       stopAudioEl(comicAudio);
+      for (const b of storyEl.querySelectorAll(".arabic-audio[aria-pressed=true]")) { b.setAttribute("aria-pressed", "false"); const s=b.querySelector(".speaker"); if(s) s.textContent="▶"; }
     }
 
     function setStoryHidden(flag) {
@@ -148,7 +150,7 @@
     function recordOnce(flagName, eventType, data) {
       if (session.recorded[flagName]) return false;
       session.recorded = Object.freeze(Object.assign({}, session.recorded, { [flagName]: true }));
-      emitEvent(storage, session.sessionId, items[idx].wordId, eventType, data);
+      if (!emitEvent(storage, session.sessionId, items[idx].wordId, eventType, data)) storageFailed = true;
       return true;
     }
 
@@ -157,9 +159,11 @@
       stopAudioEl(comicAudio);
       stopAudioEl(pilotAudio);
       pilotAudio.src = src;
+      const playingSession=session.sessionId;
       const res = typeof pilotAudio.play === "function" ? pilotAudio.play() : null;
       if (res && typeof res.catch === "function") {
         res.catch(() => {
+          if (!open || session.sessionId!==playingSession) return;
           errMsg = "Ses oynatılamadı; bağlantıyı veya tarayıcı ses iznini kontrol edin.";
           render();
         });
@@ -167,14 +171,14 @@
     }
 
     function openPanel() {
-      if (items.length !== 12) {
-        errMsg = "12 panel verisi doğrulanamadı.";
-        render();
+      if (items.length !== 12 || items.some(x=>!x.arabicText||!x.turkishMeaning||!x.imageSrc||!x.audioSrc)) {
+        trigger.textContent = "Çalış (12 panel doğrulanamadı)";
         return;
       }
       stopAllAudio();
       open = true;
       completedAll = false;
+      skipped = 0;
       errMsg = "";
       statusMsg = "";
       idx = 0;
@@ -216,13 +220,14 @@
         const doneBox = doc.createElement("div");
         doneBox.className = "pilot-card";
         const p = doc.createElement("p");
-        p.textContent = "12 kart tamamlandı.";
+        p.textContent = skipped ? "Oturum tamamlandı. Atlanan: " + skipped + " / 12." : "12 kart tamamlandı.";
         const restartBtn = doc.createElement("button");
         restartBtn.type = "button";
         restartBtn.className = "pilot-btn pilot-btn--primary";
         restartBtn.textContent = "Baştan başlat";
         restartBtn.addEventListener("click", () => {
           completedAll = false;
+          skipped = 0;
           idx = 0;
           session = makeSession(session.mode, seq++);
           errMsg = "";
@@ -231,6 +236,7 @@
         });
         doneBox.append(p, restartBtn);
         panel.appendChild(doneBox);
+        restartBtn.focus();
         return;
       }
 
@@ -253,6 +259,8 @@
         b.setAttribute("aria-pressed", String(session.mode === m.id));
         b.textContent = m.label;
         b.addEventListener("click", () => {
+          if (session.mode===m.id) return;
+          idx=0; skipped=0;
           stopAllAudio();
           errMsg = "";
           statusMsg = "";
@@ -333,6 +341,7 @@
       dkBtn.textContent = "Bilmiyorum";
       dkBtn.addEventListener("click", () => {
         session.dontKnow = true;
+        session.firstAnswer = "";
         errMsg = "";
         statusMsg = "Bilmiyorum kaydedildi.";
         recordOnce("first", "dont_know", { mode: session.mode });
@@ -364,6 +373,7 @@
       revBtn.disabled = !canRevealAnswer(session) || session.revealed;
       revBtn.textContent = "Cevabı aç";
       revBtn.addEventListener("click", () => {
+        if (session.revealed) return;
         if (!canRevealAnswer(session)) {
           errMsg = "Önce ilk yanıtı kaydedin veya Bilmiyorum seçin.";
           render("#pilot-ans-input");
@@ -372,7 +382,7 @@
         session.revealed = true;
         errMsg = "";
         recordOnce("reveal", "answer_revealed", { mode: session.mode });
-        render();
+        render("[data-revealed-answer]");
       });
       act.appendChild(revBtn);
 
@@ -380,9 +390,11 @@
       skipBtn.type = "button";
       skipBtn.className = "pilot-btn";
       skipBtn.textContent = "Atla";
+      skipBtn.disabled = canAdvanceNext(session);
       skipBtn.addEventListener("click", () => {
         stopAllAudio();
         session.skipped = true;
+        skipped++;
         emitEvent(storage, session.sessionId, item.wordId, "card_skipped", { mode: session.mode });
         if (idx + 1 >= items.length) {
           completedAll = true;
@@ -401,6 +413,7 @@
       nextBtn.type = "button";
       nextBtn.className = "pilot-btn";
       nextBtn.disabled = !canAdvanceNext(session);
+      nextBtn.setAttribute("data-next-btn","1");
       nextBtn.textContent = "Sonraki kart";
       nextBtn.addEventListener("click", () => {
         if (!canAdvanceNext(session)) return;
@@ -433,6 +446,7 @@
         box.className = "pilot-answer";
         const trP = doc.createElement("p");
         trP.textContent = item.turkishMeaning;
+        trP.setAttribute("data-revealed-answer", "1"); trP.tabIndex=-1;
         box.appendChild(trP);
 
         if (session.mode === MODES.LISTEN && item.arabicText) {
@@ -481,8 +495,8 @@
             eb.addEventListener("click", () => {
               session.selfEvalSaved = true;
               statusMsg = "Öz değerlendirme kaydedildi.";
-              recordOnce("eval", "self_evaluation", { mode: session.mode, remembered: opt.ok });
-              render();
+              recordOnce("eval", "self_evaluation", { mode: session.mode, remembered: opt.ok, hintUsed: session.hintUsed, dontKnow: session.dontKnow });
+              render("[data-next-btn]");
             });
             evRow.appendChild(eb);
           });
@@ -506,6 +520,7 @@
         card.appendChild(sp);
       }
 
+      if (storageFailed) { const warning=doc.createElement("p"); warning.className="pilot-error"; warning.setAttribute("role","alert"); warning.textContent="İlerleme bu cihazda kaydedilemedi; bu oturumda çalışabilirsin."; card.appendChild(warning); }
       panel.appendChild(card);
 
       const foot = doc.createElement("footer");
@@ -513,7 +528,7 @@
       const cSpan = doc.createElement("span");
       cSpan.textContent = (idx + 1) + " / " + items.length;
       const pSpan = doc.createElement("span");
-      pSpan.textContent = "1 · 3 · 7 gün";
+      pSpan.textContent = "Pilot · ana tekrar geçmişi ayrı";
       foot.append(cSpan, pSpan);
       panel.appendChild(foot);
 
@@ -535,11 +550,8 @@
   }
 
   if (typeof document !== "undefined") {
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => initPilot(document, globalThis.localStorage));
-    } else {
-      initPilot(document, globalThis.localStorage);
-    }
+    const boot=()=>{let storage=null;try{storage=globalThis.localStorage}catch{}initPilot(document,storage)};
+    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
   }
 
   if (typeof module !== "undefined" && module.exports) {

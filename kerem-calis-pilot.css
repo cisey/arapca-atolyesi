@@ -1,0 +1,237 @@
+/* Kerem'in İyilik Günü - Çalış Pilotu (mevcut tema değişkenleriyle uyumlu) */
+:root {
+  --pilot-surface: var(--paper, #fbf8f1);
+  --pilot-soft: var(--bg, #f3efe4);
+  --pilot-ink: var(--ink, #1b241f);
+  --pilot-muted: var(--muted, #4f5e55);
+  --pilot-line: var(--line, #d5cfc2);
+  --pilot-accent: var(--accent, #1f6f4a);
+  --pilot-selected: var(--selected, #e3f1ea);
+  --pilot-focus: var(--focus, #175639);
+  --pilot-error: var(--error, #9b2c2c);
+}
+
+:root[data-theme="dark"] {
+  --pilot-surface: var(--paper, #17211c);
+  --pilot-soft: var(--bg, #111814);
+  --pilot-ink: var(--ink, #eef4f0);
+  --pilot-muted: var(--muted, #a4b5ab);
+  --pilot-line: var(--line, #2b3a32);
+  --pilot-accent: var(--accent, #3ca372);
+  --pilot-selected: var(--selected, #1d3328);
+  --pilot-focus: var(--focus, #66c798);
+  --pilot-error: var(--error, #f28b82);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.pilot-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.65rem 1.2rem;
+  margin: 0.75rem 0;
+  border: 1px solid var(--pilot-accent);
+  border-radius: 0.65rem;
+  background: var(--pilot-accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.pilot-launch-btn:hover {
+  background: var(--pilot-focus);
+  border-color: var(--pilot-focus);
+}
+
+.pilot-launch-btn:focus-visible,
+.pilot-btn:focus-visible,
+.pilot-mode-btn:focus-visible,
+.pilot-input:focus-visible {
+  outline: 3px solid var(--pilot-focus);
+  outline-offset: 2px;
+}
+
+.pilot-panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 680px;
+  margin: 0.75rem 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--pilot-line);
+  border-radius: 0.85rem;
+  background: var(--pilot-surface);
+  color: var(--pilot-ink);
+  overflow-wrap: anywhere;
+}
+
+.pilot-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.pilot-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.pilot-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.pilot-mode-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--pilot-line);
+  border-radius: 0.55rem;
+  background: var(--pilot-soft);
+  color: var(--pilot-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.pilot-mode-btn[aria-pressed="true"] {
+  border-color: var(--pilot-accent);
+  background: var(--pilot-selected);
+  font-weight: 600;
+}
+
+.pilot-card {
+  padding: 0.9rem;
+  border: 1px solid var(--pilot-line);
+  border-radius: 0.75rem;
+  background: var(--pilot-soft);
+}
+
+.pilot-meta {
+  font-size: 0.85rem;
+  color: var(--pilot-muted);
+  margin-bottom: 0.4rem;
+}
+
+.pilot-ar {
+  margin: 0.5rem 0 0.85rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--pilot-surface);
+  font-size: clamp(1.45rem, 4.5vw, 2rem);
+  line-height: 1.75;
+  text-align: right;
+}
+
+.pilot-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.pilot-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--pilot-line);
+  border-radius: 0.5rem;
+  background: var(--pilot-surface);
+  color: var(--pilot-ink);
+  font: inherit;
+}
+
+.pilot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.pilot-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--pilot-line);
+  border-radius: 0.5rem;
+  background: var(--pilot-surface);
+  color: var(--pilot-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.pilot-btn--primary {
+  border-color: var(--pilot-accent);
+  background: var(--pilot-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pilot-note {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--pilot-muted);
+}
+
+.pilot-error {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--pilot-error);
+  font-weight: 600;
+}
+
+.pilot-art {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 240px;
+  margin-top: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.pilot-answer {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--pilot-line);
+}
+
+.pilot-eval {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.pilot-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--pilot-line);
+  font-size: 0.88rem;
+  color: var(--pilot-muted);
+}
+
+:root[data-theme="dark"] .pilot-launch-btn, :root[data-theme="dark"] .pilot-btn--primary {color:var(--bg);}
+.pilot-btn:disabled,.pilot-mode-btn:disabled {opacity:.55;cursor:default;}
+.pilot-panel{margin-left:auto;margin-right:auto;}
